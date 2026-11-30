@@ -100,6 +100,7 @@ def main():
     parser.add_argument("--constrained_network_mode", type=lambda x: str(x).lower() == "true", default=True, help="Enable constrained network mode")
     parser.add_argument("--death_masking", type=lambda x: str(x).lower() == "true", default=True, help="Enable death masking")
     parser.add_argument("--type_conditioning", type=lambda x: str(x).lower() == "true", default=True, help="Enable semantic ECU type conditioning (False = blind/type-ablated)")
+    parser.add_argument("--agent_id_conditioning", type=lambda x: str(x).lower() == "true", default=False, help="Include one-hot agent_id in observations (REV-02 2x2 factorial)")
     parser.add_argument("--coupled_channel", type=lambda x: str(x).lower() == "true", default=False, help="Enable shared gateway bandwidth contention (coupled channel mode)")
     parser.add_argument("--gateway_bw_mbps", type=float, default=50.0, help="Total gateway downlink bandwidth (Mbps) in coupled mode")
     parser.add_argument("--compare_algorithm", type=str, default="", help="Compare results against this algorithm")
@@ -112,6 +113,7 @@ def main():
     print(f"  Algorithm:  {args.algorithm.upper()}")
     print(f"  Safety:     {args.safety}")
     print(f"  TypeCond:   {args.type_conditioning}")
+    print(f"  AgentID:    {args.agent_id_conditioning}")
     print(f"  Coupled:    {args.coupled_channel} (Gateway: {args.gateway_bw_mbps} Mbps)")
     print(f"  Seeds:      {args.seeds}")
     print(f"  Agents:     {args.n_agents} | Blocks: {args.n_blocks}")
@@ -129,8 +131,9 @@ def main():
     raw_results_file  = results_dir / "raw_seed_returns.json"
     leaderboard_path  = results_dir / "leaderboard.csv"
     type_suffix       = "" if args.type_conditioning else "_Blind"
+    agentid_suffix    = "_AgentID" if args.agent_id_conditioning else ""
     coupled_suffix    = "_Coupled" if args.coupled_channel else ""
-    entry_name        = f"{args.algorithm.upper()}{type_suffix}{coupled_suffix}_Safety_{args.safety}"
+    entry_name        = f"{args.algorithm.upper()}{agentid_suffix}{type_suffix}{coupled_suffix}_Safety_{args.safety}"
     experiment_dir    = results_dir / "marl_models" / entry_name
 
     # ── Load existing raw returns so p-value comparisons stay intact ─────────
@@ -169,6 +172,7 @@ def main():
                 device            = args.device,
                 death_masking     = args.death_masking,
                 type_conditioning = args.type_conditioning,
+                agent_id_conditioning = args.agent_id_conditioning,
                 coupled_channel   = args.coupled_channel,
                 gateway_bw_mbps   = args.gateway_bw_mbps,
                 seed              = seed,
@@ -191,6 +195,7 @@ def main():
                 safety            = args.safety,
                 constrained_network_mode           = args.constrained_network_mode,
                 type_conditioning = args.type_conditioning,
+                agent_id_conditioning = args.agent_id_conditioning,
                 coupled_channel   = args.coupled_channel,
                 gateway_bw_mbps   = args.gateway_bw_mbps,
                 verbose           = True,
@@ -248,7 +253,7 @@ def main():
 
         # ── Log to training registry ─────────────────────────────────────────
         run_id = log_run(
-            algorithm   = f"{args.algorithm.upper()}{type_suffix}{coupled_suffix}",
+            algorithm   = f"{args.algorithm.upper()}{agentid_suffix}{type_suffix}{coupled_suffix}",
             safety      = args.safety,
             n_seeds     = args.seeds,
             timesteps   = args.timesteps,
@@ -317,6 +322,7 @@ def main():
                 safety            = args.safety,
                 constrained_network_mode           = args.constrained_network_mode,
                 type_conditioning = args.type_conditioning,
+                agent_id_conditioning = args.agent_id_conditioning,
                 coupled_channel   = args.coupled_channel,
                 gateway_bw_mbps   = args.gateway_bw_mbps,
                 verbose           = True,

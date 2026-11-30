@@ -116,14 +116,16 @@ class MultiAgentOTAEnv(ParallelEnv):
         ecu_types: Optional[Dict[str, str]] = None,
         safety_shield: bool = True,
         type_conditioning: bool = True,
+        agent_id_conditioning: bool = False,
         coupled_channel: bool = False,
         gateway_bw_mbps: float = 50.0,
         fleet_preset: Optional[Union[str, int, Dict[str, int]]] = None,
     ):
         super().__init__()
 
-        self.safety_shield      = safety_shield
-        self.type_conditioning  = type_conditioning
+        self.safety_shield         = safety_shield
+        self.type_conditioning     = type_conditioning
+        self.agent_id_conditioning = agent_id_conditioning
         self.coupled_channel    = coupled_channel
         self.gateway_bw_mbps   = gateway_bw_mbps
         self.render_mode        = render_mode
@@ -233,7 +235,7 @@ class MultiAgentOTAEnv(ParallelEnv):
           state            : Box(state_dim,) — global state representation
         """
         state_dim = self.n_agents_total * (self.n_blocks + 4) + (1 if self.coupled_channel else 0)
-        return spaces.Dict({
+        obs_dict = {
             "mask":             spaces.MultiBinary(self.n_blocks),
             "cum_encoding_cost": spaces.Box(0, np.inf, (1,), dtype=np.float32),
             "cum_tx_cost":       spaces.Box(0, np.inf, (1,), dtype=np.float32),
@@ -241,7 +243,10 @@ class MultiAgentOTAEnv(ParallelEnv):
             "step":              spaces.Box(0, self.n_blocks + 10, (1,), dtype=np.int32),
             "ecu_type":          spaces.Box(0, 1.0, (4,), dtype=np.float32),
             "state":             spaces.Box(-np.inf, np.inf, (state_dim,), dtype=np.float32),
-        })
+        }
+        if self.agent_id_conditioning:
+            obs_dict["agent_id"] = spaces.Box(0, 1.0, (self.n_agents_total,), dtype=np.float32)
+        return spaces.Dict(obs_dict)
 
     def _get_global_state(self) -> np.ndarray:
         state_parts = []
@@ -366,8 +371,8 @@ class MultiAgentOTAEnv(ParallelEnv):
         state = self._get_global_state()
 
         if self.terminations[agent] or self.truncations[agent]:
-            # ── DEATH MASK: zero everything except ecu_type ──
-            return {
+            # ── DEATH MASK: zero everything except ecu_type (and agent_id if enabled) ──
+            obs = {
                 "mask":              np.zeros(self.n_blocks, dtype=np.int8),
                 "cum_encoding_cost": np.zeros(1, dtype=np.float32),
                 "cum_tx_cost":       np.zeros(1, dtype=np.float32),
@@ -376,12 +381,17 @@ class MultiAgentOTAEnv(ParallelEnv):
                 "ecu_type":          ecu_type_vec,
                 "state":             state,
             }
+            if self.agent_id_conditioning:
+                agent_id_vec = np.zeros(self.n_agents_total, dtype=np.float32)
+                agent_id_vec[self.possible_agents.index(agent)] = 1.0
+                obs["agent_id"] = agent_id_vec
+            return obs
 
         # ── Normal observation ──
         mem_budget = self.net_params.get("memory_budget_fraction", 1.0)
         mem_cap    = self.n_blocks * self.block_size * 2.0 * mem_budget  # approx max memory
 
-        return {
+        obs = {
             "mask":              self.masks[agent].copy(),
             "cum_encoding_cost": np.array([self.cum_enc_cost[agent]], dtype=np.float32),
             "cum_tx_cost":       np.array([self.cum_tx_cost[agent]],  dtype=np.float32),
@@ -393,6 +403,11 @@ class MultiAgentOTAEnv(ParallelEnv):
             "ecu_type":          ecu_type_vec,
             "state":             state,
         }
+        if self.agent_id_conditioning:
+            agent_id_vec = np.zeros(self.n_agents_total, dtype=np.float32)
+            agent_id_vec[self.possible_agents.index(agent)] = 1.0
+            obs["agent_id"] = agent_id_vec
+        return obs
 
     # ──────────────────────────────────────────────────────────
     #  Step

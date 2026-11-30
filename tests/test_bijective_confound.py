@@ -230,5 +230,18 @@ class TestBijectiveConfound(unittest.TestCase):
             self.assertEqual(len(env.possible_agents), n)
         print("[PASS] Step 9: Confirmed scaled N=8 and N=12 coupled-channel step rollouts execute cleanly.")
 
+    def test_agent_id_conditioning_toggle(self):
+        """Verify REV-02 2x2 factorial switch: agent_id_conditioning=True adds one-hot agent_id."""
+        env_off = MultiAgentOTAEnv(n_agents=4, n_blocks=16, agent_id_conditioning=False)
+        obs_off, _ = env_off.reset(seed=42)
+        self.assertNotIn("agent_id", obs_off["ecu_0"])
+
+        env_on = MultiAgentOTAEnv(n_agents=4, n_blocks=16, agent_id_conditioning=True)
+        obs_on, _ = env_on.reset(seed=42)
+        self.assertIn("agent_id", obs_on["ecu_0"])
+        np.testing.assert_array_equal(obs_on["ecu_0"]["agent_id"], np.array([1, 0, 0, 0], dtype=np.float32))
+        np.testing.assert_array_equal(obs_on["ecu_2"]["agent_id"], np.array([0, 0, 1, 0], dtype=np.float32))
+        print("[PASS] Step 10: Confirmed REV-02 agent_id_conditioning toggle works cleanly.")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

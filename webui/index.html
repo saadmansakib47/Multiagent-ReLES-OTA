@@ -124,6 +124,10 @@
               <input name="type_conditioning" type="checkbox" checked>
               <span>Type Conditioning</span>
             </label>
+            <label title="Includes one-hot agent_id in observations for the 2x2 confound isolation factorial (REV-02). Keep unticked for zero-leakage runs.">
+              <input name="agent_id_conditioning" type="checkbox">
+              <span>Agent ID</span>
+            </label>
             <label title="Enables shared gateway bandwidth contention. All ECUs compete for a single finite downlink channel. Forces temporal coordination and exposes IPPO's non-stationarity weakness vs FP3O's coordinated scheduling.">
               <input name="coupled_channel" id="coupled_channel" type="checkbox">
               <span>Coupled Channel</span>

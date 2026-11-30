@@ -226,6 +226,8 @@ def build_command(payload: dict) -> list[str]:
         bool_arg(payload.get("death_masking", True)),
         "--type_conditioning",
         bool_arg(payload.get("type_conditioning", True)),
+        "--agent_id_conditioning",
+        bool_arg(payload.get("agent_id_conditioning", False)),
         "--coupled_channel",
         bool_arg(payload.get("coupled_channel", False)),
         "--gateway_bw_mbps",

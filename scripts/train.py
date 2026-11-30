@@ -142,6 +142,7 @@ def train_algorithm(
     device: str          = "auto",
     death_masking: bool  = True,
     type_conditioning: bool = True,
+    agent_id_conditioning: bool = False,
     coupled_channel: bool   = False,
     gateway_bw_mbps: float  = 50.0,
     fleet_preset: Optional[str] = None,
@@ -301,6 +302,7 @@ def train_algorithm(
             constrained_network_mode=constrained_network_mode, stochastic_latency=constrained_network_mode,
             safety_shield=safety,
             type_conditioning=type_conditioning,
+            agent_id_conditioning=agent_id_conditioning,
             coupled_channel=coupled_channel,
             gateway_bw_mbps=gateway_bw_mbps,
             fleet_preset=fleet_preset,
@@ -498,6 +500,8 @@ def main():
                         help="Total gateway downlink bandwidth (Mbps) shared by all ECUs in coupled mode")
     parser.add_argument("--type_conditioning", type=lambda x: str(x).lower() == 'true', default=True,
                         help="Enable semantic ECU type conditioning (False = blind/type-ablated)")
+    parser.add_argument("--agent_id_conditioning", type=lambda x: str(x).lower() == 'true', default=False,
+                        help="Include one-hot agent_id in observations (REV-02 2x2 factorial)")
     parser.add_argument("--episodes",   type=int, default=20,      help="Episodes for random baseline")
     args = parser.parse_args()
 
@@ -535,6 +539,7 @@ def main():
             device            = args.device,
             death_masking     = args.death_masking,
             type_conditioning = args.type_conditioning,
+            agent_id_conditioning = args.agent_id_conditioning,
             coupled_channel   = args.coupled_channel,
             gateway_bw_mbps   = args.gateway_bw_mbps,
         )
