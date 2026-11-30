@@ -349,7 +349,9 @@ def train_algorithm(
     # ── PPO model ──
     policy_kwargs = make_fp3o_policy_kwargs(
         n_blocks=n_blocks,
-        ecu_type="generic"
+        ecu_type="generic",
+        algorithm=algorithm,
+        n_agents_total=n_agents,
     )
     policy_kwargs["algorithm"] = algorithm
     policy_kwargs["share_features_extractor"] = False
@@ -480,7 +482,7 @@ def main():
     parser = argparse.ArgumentParser(description="Phase 2 MARL Training — OTA Update Environment")
     parser.add_argument("--mode",       choices=["random", "train"], default="train",
                         help="Training mode: 'random' for baseline, 'train' for learning")
-    parser.add_argument("--algorithm",  choices=["ippo", "mappo", "fp3o"], default="fp3o",
+    parser.add_argument("--algorithm",  choices=["ippo", "mappo", "fp3o", "unshared_ippo", "seps"], default="fp3o",
                         help="MARL algorithm to train")
     parser.add_argument("--n_agents",   type=int, default=4,       help="Number of ECU agents")
     parser.add_argument("--fleet_preset", type=str, default=None, help="Fleet composition preset (e.g. balanced_8, safety_heavy_8)")

@@ -34,6 +34,19 @@ Architecture overview
  │  z → 128 → logits│
  └───────────────────┘
 
+Supported algorithms (REV-04 additions)
+----------------------------------------
+• "fp3o"           — shared backbone + per-ECU-TYPE specialized heads (default)
+• "ippo"           — shared backbone + single shared head (all agents)
+• "mappo"          — same as ippo but with centralized critic during training
+• "unshared_ippo"  — N fully independent backbones+heads, one per AGENT INDEX.
+                     Requires agent_id_conditioning=True (one-hot agent_id obs).
+                     Zero parameter sharing — true baseline for REV-04.
+• "seps"           — Selective Parameter Sharing: M independent backbones+heads,
+                     one per ECU TYPE (SePS-style). No cross-type weight sharing.
+                     Routes by argmax(obs["ecu_type"]) like FP3O but each type
+                     has its own private backbone. REV-04 heterogeneous baseline.
+
 Key design decisions
 --------------------
 1. Shared backbone: all agents share weights for global firmware semantics
@@ -55,6 +68,7 @@ References
 - FP3O: arXiv:2310.05053
 - MAPPO-PIS: arXiv:2408.06656
 - PopArt (value normalization): Hessel et al., 2019
+- SePS (Christianos et al., 2021): arXiv:2102.07475
 """
 
 # pyrefly: ignore [missing-import]
@@ -252,28 +266,38 @@ class FP3OFeaturesExtractor(BaseFeaturesExtractor):
     3. Returns the latent code z for downstream actor/critic heads.
 
     Registered with SB3 via policy_kwargs["features_extractor_class"].
+
+    Note: "agent_id" and "state" keys are excluded from local-obs flattening
+    ("agent_id" is used only for routing in unshared_ippo, not as a feature).
     """
+
+    # Keys excluded from the feature vector regardless of critic mode
+    _ROUTING_KEYS = frozenset({"agent_id"})
 
     def __init__(self, observation_space: spaces.Dict, latent_dim: int = 128, is_critic: bool = False, algorithm: str = "fp3o"):
         self.use_global = is_critic and (algorithm in ["mappo", "fp3o"])
-        
+
         flat_dim = 0
         for key, space in observation_space.spaces.items():
+            if key in self._ROUTING_KEYS:
+                continue   # agent_id is routing-only, never a feature
             if self.use_global:
                 if key == "state":
                     flat_dim += int(np.prod(space.shape))
             else:
                 if key != "state":
                     flat_dim += int(np.prod(space.shape))
-                    
+
         super().__init__(observation_space, features_dim=latent_dim)
 
-        self.flatten     = nn.Flatten()
-        self.backbone    = SharedBackbone(obs_dim=flat_dim, latent_dim=latent_dim)
+        self.flatten  = nn.Flatten()
+        self.backbone = SharedBackbone(obs_dim=flat_dim, latent_dim=latent_dim)
 
     def forward(self, observations: Dict[str, torch.Tensor]) -> torch.Tensor:
         parts = []
         for key in sorted(observations.keys()):   # deterministic ordering
+            if key in self._ROUTING_KEYS:
+                continue   # skip agent_id — routing only
             if self.use_global and key != "state":
                 continue
             if not self.use_global and key == "state":
@@ -310,6 +334,8 @@ class FP3OPolicy(ActorCriticPolicy):
         ecu_type_idx: int = 3,        # 3 = "generic" (safe default)
         latent_dim: int   = 128,
         algorithm: str    = "fp3o",
+        # REV-04: Unshared IPPO needs N independent networks (one per agent)
+        n_agents_total: int = 4,
         # Value normalizer hypers
         vn_momentum: float = 0.01,
         vn_clip:     float = 10.0,
@@ -320,24 +346,27 @@ class FP3OPolicy(ActorCriticPolicy):
         kwargs.setdefault("features_extractor_class", FP3OFeaturesExtractor)
         kwargs.setdefault("features_extractor_kwargs", {"latent_dim": latent_dim})
 
-        self.n_blocks     = n_blocks
-        self.ecu_type_idx = ecu_type_idx
-        self.latent_dim   = latent_dim
-        self.algorithm    = algorithm
-        self.vn_momentum  = vn_momentum
-        self.vn_clip      = vn_clip
-        
+        self.n_blocks       = n_blocks
+        self.ecu_type_idx   = ecu_type_idx
+        self.latent_dim     = latent_dim
+        self.algorithm      = algorithm
+        self.n_agents_total = n_agents_total
+        self.vn_momentum    = vn_momentum
+        self.vn_clip        = vn_clip
+
         if "share_features_extractor" not in kwargs:
             kwargs["share_features_extractor"] = False
         self.share_features_extractor = kwargs["share_features_extractor"]
 
         super().__init__(observation_space, action_space, lr_schedule, **kwargs)
 
-        # Overwrite features extractors with correct flags
+        # Overwrite features extractors with correct flags.
+        # For unshared_ippo and seps the main pi_features_extractor is a
+        # placeholder; actual routing uses per-agent/per-type backbones below.
         self.pi_features_extractor = FP3OFeaturesExtractor(
             self.observation_space, latent_dim=self.latent_dim, is_critic=False, algorithm=self.algorithm
         ).to(self.device)
-        
+
         if self.share_features_extractor:
             self.vf_features_extractor = self.pi_features_extractor
         else:
@@ -361,10 +390,16 @@ class FP3OPolicy(ActorCriticPolicy):
         Override SB3's default MLP extractor construction.
         FP3O uses specialized heads instead of a single shared MLP.
         We build the heads here after the features extractor is ready.
+
+        REV-04 additions:
+        - unshared_ippo: N independent (backbone, action_head, position_head)
+          triples — one per agent index. Zero parameter sharing.
+        - seps: M=4 independent (backbone, action_head, position_head) triples
+          — one per ECU type. Cross-type isolation, within-type sharing.
         """
         latent_dim = self.latent_dim
 
-        # ── Specialized actor heads (ECU-type-specific) ──────────────────────
+        # ── Specialized actor heads (ECU-type-specific) for fp3o/ippo/mappo ──
         # Each ECU type gets its own pair of heads. We instantiate ALL types so
         # that the same policy class can be used across different ECU types just
         # by changing ecu_type_idx at instantiation time.
@@ -376,6 +411,40 @@ class FP3OPolicy(ActorCriticPolicy):
             PositionHead(latent_dim=latent_dim, n_blocks=self.n_blocks)
             for _ in ECU_TYPES
         ])
+
+        # ── REV-04: Unshared IPPO — N independent networks (one per agent) ──
+        # Each agent gets its own private (backbone, action_head, position_head).
+        # agent_id one-hot from obs["agent_id"] is used for routing (not as feature).
+        if self.algorithm == "unshared_ippo":
+            self.agent_backbones: nn.ModuleList = nn.ModuleList([
+                SharedBackbone(obs_dim=self.pi_features_extractor.backbone.net[0].in_features, latent_dim=latent_dim)
+                for _ in range(self.n_agents_total)
+            ])
+            self.agent_action_heads: nn.ModuleList = nn.ModuleList([
+                ActionHead(latent_dim=latent_dim, n_operations=3)
+                for _ in range(self.n_agents_total)
+            ])
+            self.agent_position_heads: nn.ModuleList = nn.ModuleList([
+                PositionHead(latent_dim=latent_dim, n_blocks=self.n_blocks)
+                for _ in range(self.n_agents_total)
+            ])
+
+        # ── REV-04: SePS — M=4 independent networks (one per ECU type) ──
+        # Unlike FP3O (shared backbone, type-specific heads), SePS gives each
+        # ECU type its own private backbone — no cross-type weight sharing at all.
+        elif self.algorithm == "seps":
+            self.type_backbones: nn.ModuleList = nn.ModuleList([
+                SharedBackbone(obs_dim=self.pi_features_extractor.backbone.net[0].in_features, latent_dim=latent_dim)
+                for _ in ECU_TYPES
+            ])
+            self.type_action_heads: nn.ModuleList = nn.ModuleList([
+                ActionHead(latent_dim=latent_dim, n_operations=3)
+                for _ in ECU_TYPES
+            ])
+            self.type_position_heads: nn.ModuleList = nn.ModuleList([
+                PositionHead(latent_dim=latent_dim, n_blocks=self.n_blocks)
+                for _ in ECU_TYPES
+            ])
 
         # ── Centralized critic head ───────────────────────────────────────────
         self.critic_head = CriticHead(latent_dim=latent_dim)
@@ -436,28 +505,123 @@ class FP3OPolicy(ActorCriticPolicy):
     ) -> MaskableMultiCategoricalDistribution:
         """
         Override: compute action distribution from the shared latent code.
-        Selects the ECU-type-specific action head and position head.
+
+        Routing strategy by algorithm:
+        - "ippo" / "mappo"    : all agents share action_heads[0]/position_heads[0]
+        - "fp3o"              : routes by argmax(obs["ecu_type"]) → type-specific head
+                                using the shared backbone latent
+        - "unshared_ippo"     : routes by argmax(obs["agent_id"]) → agent-specific
+                                (backbone, action_head, position_head). The latent_pi
+                                passed in is from the shared pi_features_extractor and
+                                is NOT used — each agent re-runs its own private backbone
+                                on the flattened obs features.
+        - "seps"              : routes by argmax(obs["ecu_type"]) → type-specific
+                                (backbone, action_head, position_head). Each ECU type
+                                has its own private backbone (SePS-style).
+
         Applies action masking from obs["mask"] (no ActionMasker needed).
         """
-        if self.algorithm in ["ippo", "mappo"]:
-            # Shared head for all agents
+        batch_size = latent_pi.shape[0]
+        device     = latent_pi.device
+
+        # ── Unshared IPPO: per-agent private backbone+heads ──────────────────
+        if self.algorithm == "unshared_ippo":
+            if obs is None or "agent_id" not in obs:
+                raise ValueError(
+                    "unshared_ippo requires obs['agent_id'] (one-hot). "
+                    "Enable agent_id_conditioning=True in the environment."
+                )
+            agent_id_batch = obs["agent_id"]  # (batch, n_agents_total)
+            agent_indices  = agent_id_batch.argmax(dim=-1)  # (batch,)
+
+            # Re-extract flat features (excluding agent_id and state)
+            feat_parts = []
+            for key in sorted(obs.keys()):
+                if key in FP3OFeaturesExtractor._ROUTING_KEYS or key == "state":
+                    continue
+                v = obs[key]
+                if v.dtype in (torch.int32, torch.int64):
+                    v = v.float()
+                feat_parts.append(v.reshape(batch_size, -1))
+            flat_obs = torch.cat(feat_parts, dim=1)  # (batch, obs_dim)
+
+            # Route each sample through its agent's private backbone+heads
+            action_logits_list   = []
+            position_logits_list = []
+            for i in range(self.n_agents_total):
+                mask_i   = (agent_indices == i)                   # (batch,) bool
+                if mask_i.any():
+                    z_i  = self.agent_backbones[i](flat_obs[mask_i])
+                    al_i = self.agent_action_heads[i](z_i)
+                    pl_i = self.agent_position_heads[i](z_i)
+                    action_logits_list.append((mask_i, al_i))
+                    position_logits_list.append((mask_i, pl_i))
+
+            # Re-assemble in original batch order
+            al_full = torch.zeros(batch_size, 3,              device=device)
+            pl_full = torch.zeros(batch_size, self.n_blocks,  device=device)
+            for (mask_i, al_i), (_, pl_i) in zip(action_logits_list, position_logits_list):
+                al_full[mask_i] = al_i
+                pl_full[mask_i] = pl_i
+
+            action_logits   = al_full
+            position_logits = pl_full
+
+        # ── SePS: per-ECU-type private backbone+heads ─────────────────────────
+        elif self.algorithm == "seps":
+            if obs is None or "ecu_type" not in obs:
+                raise ValueError(
+                    "seps requires obs['ecu_type'] (one-hot). "
+                    "Enable type_conditioning=True in the environment."
+                )
+            ecu_type_batch = obs["ecu_type"]                # (batch, 4)
+            type_indices   = ecu_type_batch.argmax(dim=-1)  # (batch,)
+
+            # Re-extract flat features (excluding agent_id and state)
+            feat_parts = []
+            for key in sorted(obs.keys()):
+                if key in FP3OFeaturesExtractor._ROUTING_KEYS or key == "state":
+                    continue
+                v = obs[key]
+                if v.dtype in (torch.int32, torch.int64):
+                    v = v.float()
+                feat_parts.append(v.reshape(batch_size, -1))
+            flat_obs = torch.cat(feat_parts, dim=1)  # (batch, obs_dim)
+
+            # Route each sample through its type's private backbone+heads
+            al_full = torch.zeros(batch_size, 3,             device=device)
+            pl_full = torch.zeros(batch_size, self.n_blocks, device=device)
+            for t_idx in range(len(ECU_TYPES)):
+                mask_t = (type_indices == t_idx)
+                if mask_t.any():
+                    z_t  = self.type_backbones[t_idx](flat_obs[mask_t])
+                    al_full[mask_t] = self.type_action_heads[t_idx](z_t)
+                    pl_full[mask_t] = self.type_position_heads[t_idx](z_t)
+
+            action_logits   = al_full
+            position_logits = pl_full
+
+        # ── IPPO / MAPPO: single shared head ──────────────────────────────────
+        elif self.algorithm in ["ippo", "mappo"]:
             action_logits   = self.action_heads[0](latent_pi)
             position_logits = self.position_heads[0](latent_pi)
+
+        # ── FP3O: shared backbone, per-type heads ─────────────────────────────
         elif obs is not None and isinstance(obs, dict) and "ecu_type" in obs:
-            ecu_type_batch = obs["ecu_type"]  # shape: (batch_size, 4)
-            batch_ecu_type_indices = ecu_type_batch.argmax(dim=-1)  # shape: (batch_size,)
+            ecu_type_batch         = obs["ecu_type"]
+            batch_ecu_type_indices = ecu_type_batch.argmax(dim=-1)
 
             action_logits_stacked = torch.stack([
                 head(latent_pi) for head in self.action_heads
-            ], dim=1)  # shape: (batch_size, 4, 3)
-
+            ], dim=1)  # (batch, 4, 3)
             position_logits_stacked = torch.stack([
                 head(latent_pi) for head in self.position_heads
-            ], dim=1)  # shape: (batch_size, 4, n_blocks)
+            ], dim=1)  # (batch, 4, n_blocks)
 
-            batch_indices = torch.arange(latent_pi.shape[0], device=latent_pi.device)
+            batch_indices   = torch.arange(batch_size, device=device)
             action_logits   = action_logits_stacked[batch_indices, batch_ecu_type_indices]
             position_logits = position_logits_stacked[batch_indices, batch_ecu_type_indices]
+
         else:
             # Fallback to static ecu_type_idx
             action_logits   = self.action_heads[self.ecu_type_idx](latent_pi)
@@ -602,28 +766,34 @@ def make_fp3o_policy_kwargs(
     latent_dim: int = 128,
     vn_momentum: float = 0.01,
     vn_clip: float = 10.0,
+    algorithm: str = "fp3o",
+    n_agents_total: int = 4,
 ) -> dict:
     """
     Build the policy_kwargs dict to pass to PPO() when using FP3OPolicy.
 
     Parameters
     ----------
-    n_blocks    : number of firmware blocks in the environment
-    ecu_type    : ECU type string ("engine", "braking", "infotainment", "generic")
-    latent_dim  : backbone latent dimension
-    vn_momentum : EMA momentum for value normalizer stats update
-    vn_clip     : clip range for normalized value targets
+    n_blocks        : number of firmware blocks in the environment
+    ecu_type        : ECU type string ("engine", "braking", "infotainment", "generic")
+    latent_dim      : backbone latent dimension
+    vn_momentum     : EMA momentum for value normalizer stats update
+    vn_clip         : clip range for normalized value targets
+    algorithm       : one of "fp3o", "ippo", "mappo", "unshared_ippo", "seps"
+    n_agents_total  : total number of agents (required for unshared_ippo routing)
 
     Returns
     -------
     dict : suitable for PPO(..., policy_kwargs=make_fp3o_policy_kwargs(...))
     """
     return {
-        "n_blocks":     n_blocks,
-        "ecu_type_idx": ecu_type_to_idx(ecu_type),
-        "latent_dim":   latent_dim,
-        "vn_momentum":  vn_momentum,
-        "vn_clip":      vn_clip,
+        "n_blocks":       n_blocks,
+        "ecu_type_idx":   ecu_type_to_idx(ecu_type),
+        "latent_dim":     latent_dim,
+        "vn_momentum":    vn_momentum,
+        "vn_clip":        vn_clip,
+        "algorithm":      algorithm,
+        "n_agents_total": n_agents_total,
     }
 
 

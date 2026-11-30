@@ -82,7 +82,7 @@ def main():
     parser = argparse.ArgumentParser(description="Multi-Agent OTA ReLES Pipeline")
     parser.add_argument("--mode",      choices=["train", "test"], default="train",
                         help="'train' to run training + eval; 'test' to eval existing saved models only")
-    parser.add_argument("--algorithm", choices=["ippo", "mappo", "fp3o"], default="fp3o",
+    parser.add_argument("--algorithm", choices=["ippo", "mappo", "fp3o", "unshared_ippo", "seps"], default="fp3o",
                         help="Algorithm to run")
     parser.add_argument("--safety",    type=lambda x: str(x).lower() == "true", default=True,
                         help="Enable Safety Shield (CBF)")
