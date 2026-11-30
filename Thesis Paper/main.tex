@@ -48,7 +48,7 @@
     \abbr{PPO}{Proximal Policy Optimization}
     \abbr{IPPO}{Independent Proximal Policy Optimization}
     \abbr{MAPPO}{Multi-Agent Proximal Policy Optimization}
-    \abbr{FP3O}{Full-Pipeline Proximal Policy Optimization}
+    \abbr{FP3O}{FP3O-style Partial Parameter Sharing (Shared-Backbone Multi-Head PPO)}
     \abbr{CTDE}{Centralized Training, Decentralized Execution}
     \abbr{CBF}{Control Barrier Function}
     \abbr{UDS}{Unified Diagnostic Services}
@@ -298,8 +298,8 @@ IPPO uses a shared actor representation and independent PPO learning across the 
 \subsection{MAPPO}
 MAPPO uses the same basic actor representation as the shared IPPO condition but provides a centralized critic with access to the joint state during training. This follows the CTDE design that has been shown to be a strong cooperative MARL baseline \parencite{yu2022surprising}.
 
-\subsection{FP3O}
-FP3O uses a shared backbone followed by type-specific policy heads. The implementation uses a three-layer backbone with widths $256\rightarrow256\rightarrow128$ and separate action and position heads for the four ECU types. A centralized critic is retained. Thus, FP3O shares lower-level representation parameters but reduces parameter sharing at the final action-distribution stage \parencite{feng2023fp3o}.
+\subsection{FP3O-Style Partial Parameter Sharing}
+Throughout this paper, we use \emph{FP3O} as shorthand for an \emph{FP3O-style partial parameter sharing} architecture (shared-backbone, multi-head PPO) \parencite{feng2023fp3o}, rather than FP3O's full factorized optimization pipeline. Specifically, this architecture uses a shared three-layer backbone with widths $256\rightarrow256\rightarrow128$ followed by type-specific action and position heads for the four ECU types, while retaining a centralized critic and training with standard clipped PPO. Thus, it shares lower-level representation parameters but decouples policy specialization at the final action-distribution stage.
 
 The key representational distinction is
 \begin{equation}
