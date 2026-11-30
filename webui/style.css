@@ -182,7 +182,7 @@ h3 {
 
 .two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -192,18 +192,26 @@ label {
   gap: 6px;
   font-weight: 800;
   font-size: 0.9rem;
+  min-width: 0;
 }
 
 input,
 select,
 button {
   min-height: 42px;
+  max-width: 100%;
   border: 2px solid var(--line);
   background: #fff;
   color: var(--fg);
   font: inherit;
   font-weight: 700;
   padding: 8px 10px;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
 }
 
 button {
