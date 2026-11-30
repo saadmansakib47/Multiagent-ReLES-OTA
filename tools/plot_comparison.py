@@ -119,7 +119,7 @@ def plot_pair(
                  ecolor=ERROR_COLOR, elinewidth=2, capsize=6, capthick=2)
 
     # Target line
-    target = BENCHMARK_CFG["target_return_bd"]
+    target = BENCHMARK_CFG.get("target_return_constrained", BENCHMARK_CFG.get("target_return_bd", -40.0))
     ax0.axhline(target, color=TARGET_COLOR, linestyle="--", linewidth=1.4,
                 label=f"Target ≥ {target}")
     ax0.legend(fontsize=9)
