@@ -154,6 +154,7 @@ def evaluate_trained_model(
     episode_returns:       list[float] = []
     episode_payload_costs: list[float] = []
     episode_shield_rates:  list[float] = []
+    type_op_counts: dict[str, list[int]] = {t: [0, 0, 0] for t in eval_env.ecu_types_list}
 
     for ep in range(n_eval_episodes):
         obs_dict, _ = eval_env.reset(seed=1000 + ep)  # deterministic eval seeds
@@ -181,10 +182,20 @@ def evaluate_trained_model(
             ep_return  += sum(rewards.values())
             total_steps += 1
 
-            # Track shield activations
+            # Track shield activations and per-ECU-type operation frequencies (REV-10)
             for agent, info in infos.items():
                 if info.get("shielded", False):
                     shield_steps += 1
+                if agent in actions and not (
+                    info.get("dead", False)
+                    or info.get("invalid_action", False)
+                    or info.get("step_limit", False)
+                    or info.get("shielded", False)
+                ):
+                    op = int(actions[agent][1])
+                    if 0 <= op < 3:
+                        ecu_t = eval_env.ecu_types.get(agent, "generic")
+                        type_op_counts.setdefault(ecu_t, [0, 0, 0])[op] += 1
 
         # Accumulate fleet payload cost from final agent states
         fleet_payload = sum(
@@ -208,6 +219,17 @@ def evaluate_trained_model(
 
     eval_env.close()
 
+    action_distribution = {}
+    for ecu_t, counts in type_op_counts.items():
+        tot = sum(counts)
+        action_distribution[ecu_t] = {
+            "copy": counts[0] / tot if tot > 0 else 0.0,
+            "modify": counts[1] / tot if tot > 0 else 0.0,
+            "mb": counts[2] / tot if tot > 0 else 0.0,
+            "counts": counts,
+            "total": tot,
+        }
+
     result = {
         "mean_return":       float(np.mean(episode_returns)),
         "std_return":        float(np.std(episode_returns)),
@@ -217,6 +239,7 @@ def evaluate_trained_model(
         "n_eval_episodes":   n_eval_episodes,
         "model_path":        model_path,
         "algorithm":         algorithm,
+        "action_distribution": action_distribution,
     }
 
     if verbose:

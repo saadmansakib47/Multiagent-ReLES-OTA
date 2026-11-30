@@ -149,6 +149,7 @@ def main():
         final_returns:       list[float] = []
         final_payload_costs: list[float] = []
         final_shield_rates:  list[float] = []
+        final_action_dists:  list[dict]  = []
 
         for seed in range(args.seeds):
             print(f"\n[Seed {seed + 1}/{args.seeds}] Starting training for {entry_name}...")
@@ -215,11 +216,34 @@ def main():
             final_returns.append(perf)
             final_payload_costs.append(payload_cost)
             final_shield_rates.append(shield_rate)
+            if "action_distribution" in eval_result:
+                final_action_dists.append(eval_result["action_distribution"])
 
         # ── Persist raw per-seed returns ─────────────────────────────────────
         raw_results[entry_name] = final_returns
         with open(raw_results_file, "w") as f:
             json.dump(raw_results, f, indent=2)
+
+        # ── Persist per-ECU-type action distributions (REV-10) ───────────────
+        if final_action_dists:
+            action_dist_file = results_dir / "action_distributions.json"
+            all_dists: dict = {}
+            if action_dist_file.exists():
+                with open(action_dist_file, "r") as f:
+                    all_dists = json.load(f)
+            ecu_types_keys = list(final_action_dists[0].keys())
+            mean_dist = {}
+            for ecu_t in ecu_types_keys:
+                mean_dist[ecu_t] = {
+                    op_name: round(float(np.mean([d[ecu_t][op_name] for d in final_action_dists if ecu_t in d])), 4)
+                    for op_name in ("copy", "modify", "mb")
+                }
+            all_dists[entry_name] = {
+                "mean_proportions": mean_dist,
+                "per_seed": final_action_dists,
+            }
+            with open(action_dist_file, "w") as f:
+                json.dump(all_dists, f, indent=2)
 
         # ── Summary statistics ───────────────────────────────────────────────
         mean_ret,     ci_ret     = _compute_ci(final_returns)
@@ -266,8 +290,9 @@ def main():
                 "mean_payload_cost":  round(mean_payload, 1),
                 "shield_rate":        round(mean_shield, 4),
                 "eval_episodes":      args.eval_episodes,
-                "type_conditioning":  args.type_conditioning,
-                "coupled_channel":    args.coupled_channel,
+                "type_conditioning":     args.type_conditioning,
+                "agent_id_conditioning": args.agent_id_conditioning,
+                "coupled_channel":       args.coupled_channel,
                 "gateway_bw_mbps":    args.gateway_bw_mbps,
             },
         )

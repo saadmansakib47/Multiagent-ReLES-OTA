@@ -53,6 +53,7 @@ def evaluate_policy(model, env: MultiAgentOTAEnv, n_eval_episodes: int = 20) -> 
     payloads = []
     shield_interventions = 0
     total_steps = 0
+    type_op_counts = {t: [0, 0, 0] for t in env.ecu_types_list}
 
     for ep in range(n_eval_episodes):
         obs, _ = env.reset(seed=1000 + ep)
@@ -72,6 +73,16 @@ def evaluate_policy(model, env: MultiAgentOTAEnv, n_eval_episodes: int = 20) -> 
                 info = infos.get(a, {})
                 if info.get("shielded", False):
                     shield_interventions += 1
+                if a in actions and not (
+                    info.get("dead", False)
+                    or info.get("invalid_action", False)
+                    or info.get("step_limit", False)
+                    or info.get("shielded", False)
+                ):
+                    op = int(actions[a][1])
+                    if 0 <= op < 3:
+                        ecu_t = env.ecu_types.get(a, "generic")
+                        type_op_counts.setdefault(ecu_t, [0, 0, 0])[op] += 1
 
         total_payload = sum(env.cum_enc_cost[a] + env.cum_tx_cost[a] for a in env.possible_agents)
         returns.append(ep_ret)
@@ -79,13 +90,25 @@ def evaluate_policy(model, env: MultiAgentOTAEnv, n_eval_episodes: int = 20) -> 
 
     shield_rate = (shield_interventions / max(total_steps, 1)) if total_steps > 0 else 0.0
 
+    action_distribution = {}
+    for ecu_t, counts in type_op_counts.items():
+        tot = sum(counts)
+        action_distribution[ecu_t] = {
+            "copy": counts[0] / tot if tot > 0 else 0.0,
+            "modify": counts[1] / tot if tot > 0 else 0.0,
+            "mb": counts[2] / tot if tot > 0 else 0.0,
+            "counts": counts,
+            "total": tot,
+        }
+
     return {
         "mean_return": float(np.mean(returns)),
         "std_return": float(np.std(returns)),
         "mean_payload": float(np.mean(payloads)),
         "std_payload": float(np.std(payloads)),
         "shield_rate": float(shield_rate),
-        "eval_episodes": n_eval_episodes
+        "eval_episodes": n_eval_episodes,
+        "action_distribution": action_distribution,
     }
 
 
