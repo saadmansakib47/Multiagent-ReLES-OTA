@@ -88,3 +88,22 @@ To address every single reviewer critique with undeniable empirical and theoreti
    - Add citations to Fu et al. (2022), Christianos et al. (2021), and Alshiekh et al. (2018).
 
 ---
+
+### 3. Execution Log (Detailed Audit & Fixes)
+
+#### 2026-12-01 — REV-05 Code Audit: `FP3OPolicy` Scope & Critical Optimizer Bug Fix
+- **Scope Finding (Architectural vs. Algorithmic Fidelity)**:
+  - Audited `marl_ota/policies/fp3o_policy.py` and `scripts/train.py`.
+  - Confirmed that `FP3OPolicy` implements FP3O's **architectural inductive bias** (a `SharedBackbone` `obs_dim -> 256 -> 256 -> 128`, per-ECU-type specialized `ActionHead` and `PositionHead`, and a centralized `CriticHead`) trained using **stock Stable-Baselines3 clipped PPO** (`PPO(policy=FP3OPolicy, ...)`), **not** FP3O's separate factorized optimization/update rule.
+  - *Blind-Mode Note*: When `type_conditioning=False`, `obs["ecu_type"]` is `[0, 0, 0, 0]`, so `argmax(dim=-1)` routes all agents to head `0` (`engine`), making `FP3O_BLIND` behave as a single shared head (consistent with `IPPO`/`MAPPO`) while heads `1..3` remain unused.
+  - Updated `marl_ota/policies/fp3o_policy.py` docstring to document this architectural scope explicitly.
+- **Critical Bug Found — Frozen `SharedBackbone` (`self.optimizer` Desynchronization)**:
+  - *Root Cause*: In `FP3OPolicy.__init__`, `super().__init__(...)` built `self.optimizer` over the initial default extractors, and immediately afterward lines 330–339 **overwrote** `self.pi_features_extractor` and `self.vf_features_extractor` with new `FP3OFeaturesExtractor` instances (`is_critic=False/True`) **without rebuilding `self.optimizer`**.
+  - *Observed Symptom*: Parameter membership check returned `pi_features_extractor in optimizer: False | vf_features_extractor in optimizer: False`. Across all prior runs, the `SharedBackbone` (`obs_dim -> 256 -> 256 -> 128`) was frozen at random initialization and received zero gradient updates; only the downstream 128-dim heads were trained.
+  - *Fix Applied*: Rebuilt `self.optimizer = self.optimizer_class(self.parameters(), lr=lr_schedule(1), **self.optimizer_kwargs)` in `FP3OPolicy.__init__` immediately after replacing `pi_features_extractor` and `vf_features_extractor`.
+- **Verification Results**:
+  - Optimizer parameter-group check: `OPTIMIZER CHECK PASSED: pi= True vf= True`
+  - `python tests/test_fp3o.py`: **PASS**
+  - `python tests/test_bijective_confound.py`: **9/9 tests OK (0.080s)**
+
+---
