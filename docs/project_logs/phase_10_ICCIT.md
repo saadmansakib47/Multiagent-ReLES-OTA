@@ -147,3 +147,40 @@ To address every single reviewer critique with undeniable empirical and theoreti
 - Updated Web UI & fallback defaults to match paper hyperparameters: `n_envs=4`, `n_steps=256`, `batch_size=128`, `gateway_bw_mbps=25`.
 
 ---
+
+#### 2026-12-01 — Web UI Multi-Algorithm Sequential Queue
+- Replaced `Algorithm` / `Compare with` dropdowns in `webui/index.html` with a 5-algorithm checkbox queue (`FP3O`, `MAPPO`, `IPPO`, `Unshared IPPO`, `SePS`) styled in `webui/style.css` (`.algo-checks`).
+- Updated `webui/app.js` (`readPayload()`) and `scripts/web_ui.py` (`build_command()`, `run_training()`) to execute all checked algorithms sequentially in a single Web UI submission, halting on non-zero exit codes.
+
+---
+
+### 4. Stage B Execution Plan (10-Seed Experimental Sweep)
+
+#### Fixed Common Hyperparameters & Environment Settings
+- **Device**: `auto` (CUDA)
+- **Rollout & PPO**: `n_envs = 4`, `n_steps = 256`, `batch_size = 128`, `timesteps = 100,000`, `seeds = 10`, `n_epochs = 10`, `ent_coef = 0.01`
+- **Environment**: `n_blocks = 16`, `constrained_network_mode = True`, `death_masking = True`, `coupled_channel = True`, `gateway_bw_mbps = 25.0`
+- **Mode**: `train` (`20` deterministic evaluation episodes per seed; `results/action_distributions.json` and `results/raw_seed_returns.json` updated automatically)
+
+#### Full 41-Run Matrix (13 Web UI Submissions)
+
+| Sub # | Batch / Purpose | Fleet Preset (`n_agents`) | Safety | Type Cond | Agent ID | Algorithms Queued | Runs |
+| :---: | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
+| **1** | **B1**: REV-02 $2\times 2$ (`balanced_4`) | `balanced_4` (`4`) | On | On | Off | `FP3O`, `MAPPO`, `IPPO`, `SePS` | 4 |
+| **2** | **B1**: REV-02 Blind baseline | `balanced_4` (`4`) | On | Off | Off | `FP3O`, `MAPPO`, `IPPO` | 3 |
+| **3** | **B1**: REV-02 Agent-ID only | `balanced_4` (`4`) | On | Off | On | `FP3O`, `MAPPO`, `IPPO`, `Unshared IPPO` | 4 |
+| **4** | **B1**: REV-02 Both active | `balanced_4` (`4`) | On | On | On | `FP3O`, `MAPPO`, `IPPO` | 3 |
+| **5** | **B2**: REV-01/04 Scaled $N=8$ | `balanced_8` (`8`) | On | On | Off | `FP3O`, `MAPPO`, `IPPO`, `SePS` | 4 |
+| **6** | **B2**: REV-01/04 Blind $N=8$ | `balanced_8` (`8`) | On | Off | Off | `FP3O`, `MAPPO`, `IPPO` | 3 |
+| **7** | **B2**: REV-04 Unshared $N=8$ | `balanced_8` (`8`) | On | On | On | `Unshared IPPO` | 1 |
+| **8** | **B2**: REV-01/04 Scaled $N=12$ | `balanced_12` (`12`) | On | On | Off | `FP3O`, `MAPPO`, `IPPO`, `SePS` | 4 |
+| **9** | **B2**: REV-01/04 Blind $N=12$ | `balanced_12` (`12`) | On | Off | Off | `FP3O`, `MAPPO`, `IPPO` | 3 |
+| **10** | **B2**: REV-04 Unshared $N=12$ | `balanced_12` (`12`) | On | On | On | `Unshared IPPO` | 1 |
+| **11** | **B3**: Asymmetric Safety-Heavy | `safety_heavy_8` (`8`) | On | On | Off | `FP3O`, `MAPPO`, `IPPO`, `SePS` | 4 |
+| **12** | **B3**: Asymmetric Infotainment-Heavy | `infotainment_heavy_8` (`8`) | On | On | Off | `FP3O`, `MAPPO`, `IPPO`, `SePS` | 4 |
+| **13** | **B3**: REV-11 Unshielded Ablation | `balanced_4` (`4`) | **Off** | On | Off | `FP3O`, `MAPPO`, `IPPO` | 3 |
+
+- **Total**: **41 training runs** across **13 Web UI submissions** ($41 \times 10 = 410$ trained seeds).
+- **Post-Training (Eval-Only / Stage B-C)**: Heuristic baselines (`random`, `sequential`, `greedy`), zero-shot OOD fleet evaluation (`balanced_8` models evaluated on `safety_heavy_8`/`infotainment_heavy_8`), exact vs. MC Shapley credit-assignment ablation (`REV-12`), and `tools/statistical_battery.py` (`REV-07`).
+
+---
