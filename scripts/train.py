@@ -338,12 +338,11 @@ def train_algorithm(
     # Dummy seed stub required by older SB3 internals.
     env.seed = lambda seed=None: None
     
-    # Apply native SB3 Normalization BEFORE VecMonitor
-    # We set norm_obs=False because the Dict space contains MultiBinary masks.
-    # The network's internal LayerNorm handles observation scaling perfectly.
-    env = VecNormalize(env, norm_obs=False, norm_reward=True, clip_reward=10.0)
-    
+    # Wrap VecMonitor BEFORE VecNormalize so TensorBoard rollout/ep_rew_mean
+    # logs raw (un-normalized) per-agent episode returns, matching eval units
+    # while PPO still trains on VecNormalize-scaled rewards (REV-08 fix).
     env = VecMonitor(env)
+    env = VecNormalize(env, norm_obs=False, norm_reward=True, clip_reward=10.0)
 
     # ── PPO model ──
     policy_kwargs = make_fp3o_policy_kwargs(

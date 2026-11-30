@@ -86,6 +86,7 @@ def evaluate_trained_model(
     type_conditioning: bool = True,
     coupled_channel: bool = False,
     gateway_bw_mbps: float = 50.0,
+    fleet_preset: Optional[str] = None,
     verbose: bool         = False,
     bd_mode: bool         = None,
 ) -> dict:
@@ -145,6 +146,7 @@ def evaluate_trained_model(
         type_conditioning = type_conditioning,
         coupled_channel   = coupled_channel,
         gateway_bw_mbps   = gateway_bw_mbps,
+        fleet_preset      = fleet_preset,
     )
 
     episode_returns:       list[float] = []
@@ -283,9 +285,12 @@ def evaluate_all_seeds(
                 n_blocks          = n_blocks,
                 n_eval_episodes   = n_eval_episodes,
                 safety            = safety,
-                bd_mode           = bd_mode,
+                constrained_network_mode = constrained_network_mode,
                 type_conditioning = type_conditioning,
+                coupled_channel   = coupled_channel,
+                gateway_bw_mbps   = gateway_bw_mbps,
                 verbose           = verbose,
+                bd_mode           = bd_mode,
             )
             per_seed_results.append(res)
             all_returns.append(res["mean_return"])
@@ -302,6 +307,86 @@ def evaluate_all_seeds(
         "all_returns":      all_returns,
         "mean_return":      float(np.mean(all_returns)),
         "std_return":       float(np.std(all_returns)),
+    }
+
+
+def evaluate_heuristic_baseline(
+    heuristic: str = "random",
+    n_agents: int = 4,
+    n_blocks: int = 16,
+    n_eval_episodes: int = 20,
+    safety: bool = True,
+    constrained_network_mode: bool = True,
+    coupled_channel: bool = False,
+    gateway_bw_mbps: float = 50.0,
+    fleet_preset: Optional[str] = None,
+) -> dict:
+    """
+    Evaluate a non-learning heuristic ('random', 'sequential', or 'greedy')
+    under the exact same MultiAgentOTAEnv evaluation protocol (REV-08).
+    """
+    from marl_ota.envs import MultiAgentOTAEnv  # pyrefly: ignore [missing-import]
+
+    eval_env = MultiAgentOTAEnv(
+        n_agents=n_agents,
+        n_blocks=n_blocks,
+        constrained_network_mode=constrained_network_mode,
+        stochastic_latency=True,
+        safety_shield=safety,
+        type_conditioning=True,
+        coupled_channel=coupled_channel,
+        gateway_bw_mbps=gateway_bw_mbps,
+        fleet_preset=fleet_preset,
+    )
+
+    rng = np.random.default_rng(42)
+    preferred_op = {"engine": 2, "braking": 2, "infotainment": 0, "generic": 0}
+    episode_returns, episode_payloads, episode_shields = [], [], []
+
+    for ep in range(n_eval_episodes):
+        obs_dict, _ = eval_env.reset(seed=1000 + ep)
+        ep_return = 0.0
+        total_steps = 0
+        shield_steps = 0
+
+        while eval_env.agents:
+            actions = {}
+            for agent in eval_env.agents:
+                mask = obs_dict[agent]["mask"]
+                valid_blocks = np.where(mask == 1)[0]
+                if heuristic == "random":
+                    b = int(rng.integers(0, n_blocks))
+                    op = int(rng.integers(0, 3))
+                elif heuristic == "sequential":
+                    b = int(valid_blocks[0]) if len(valid_blocks) > 0 else 0
+                    op = 0  # Copy-only sequential
+                elif heuristic == "greedy":
+                    b = int(valid_blocks[0]) if len(valid_blocks) > 0 else 0
+                    ecu_t = eval_env.ecu_types.get(agent, "generic")
+                    op = preferred_op.get(ecu_t, 0)
+                else:
+                    raise ValueError(f"Unknown heuristic: {heuristic}")
+                actions[agent] = np.array([b, op], dtype=np.int64)
+
+            obs_dict, rewards, _, _, infos = eval_env.step(actions)
+            ep_return += sum(rewards.values())
+            total_steps += 1
+            shield_steps += sum(1 for info in infos.values() if info.get("shielded", False))
+
+        fleet_payload = sum(eval_env.cum_enc_cost[a] + eval_env.cum_tx_cost[a] for a in eval_env.possible_agents)
+        episode_returns.append(ep_return)
+        episode_payloads.append(fleet_payload)
+        episode_shields.append(shield_steps / max(total_steps * n_agents, 1))
+
+    eval_env.close()
+    return {
+        "heuristic": heuristic,
+        "mean_return": float(np.mean(episode_returns)),
+        "std_return": float(np.std(episode_returns)),
+        "mean_payload_cost": float(np.mean(episode_payloads)),
+        "std_payload_cost": float(np.std(episode_payloads)),
+        "mean_shield_rate": float(np.mean(episode_shields)),
+        "n_eval_episodes": n_eval_episodes,
     }
 
 

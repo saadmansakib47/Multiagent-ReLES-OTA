@@ -70,7 +70,7 @@ def evaluate_policy(model, env: MultiAgentOTAEnv, n_eval_episodes: int = 20) -> 
 
             for a in env.agents:
                 info = infos.get(a, {})
-                if info.get("shield_active", False) or info.get("safety_override", False):
+                if info.get("shielded", False):
                     shield_interventions += 1
 
         total_payload = sum(env.cum_enc_cost[a] + env.cum_tx_cost[a] for a in env.possible_agents)
@@ -147,6 +147,7 @@ def run_seed_benchmark(
                 algorithm=algo.lower(),
                 n_agents=n_agents,
                 n_blocks=16,
+                constrained_network_mode=True,
                 safety=True,
                 total_timesteps=timesteps,
                 type_conditioning=type_conditioning,
@@ -166,6 +167,7 @@ def run_seed_benchmark(
             eval_env = MultiAgentOTAEnv(
                 n_agents=n_agents,
                 n_blocks=16,
+                constrained_network_mode=True,
                 safety_shield=True,
                 type_conditioning=type_conditioning,
                 coupled_channel=coupled_channel,
