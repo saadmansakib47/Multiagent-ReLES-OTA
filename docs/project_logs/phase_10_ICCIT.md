@@ -140,3 +140,10 @@ To address every single reviewer critique with undeniable empirical and theoreti
   - Smoke tests (`256` timesteps, CUDA): `unshared_ippo` (`agent_id_conditioning=True`) and `seps` (`type_conditioning=True`) both completed cleanly with `invalid_action_rate=0`.
 
 ---
+
+
+#### 2026-12-01 — Web UI `fleet_preset` & Paper-Aligned Defaults
+- Added `Fleet Preset` selector (`""`, `balanced_4`, `balanced_8`, `balanced_12`, `safety_heavy_8`, `infotainment_heavy_8`) to `webui/index.html` and wired `fleet_preset` through `webui/app.js`, `scripts/web_ui.py`, `scripts/run_benchmark.py` (appending preset suffix to `entry_name` and logging `"fleet_preset"` in `training_registry.json`), and `scripts/train.py`.
+- Updated Web UI & fallback defaults to match paper hyperparameters: `n_envs=4`, `n_steps=256`, `batch_size=128`, `gateway_bw_mbps=25`.
+
+---
