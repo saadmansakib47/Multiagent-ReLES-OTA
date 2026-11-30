@@ -90,29 +90,13 @@
           </select>
         </label>
 
-        <div class="two">
-          <label title="Choose the main MARL algorithm for this run.">
-            Algorithm
-            <select name="algorithm">
-              <option value="fp3o">FP3O</option>
-              <option value="mappo">MAPPO</option>
-              <option value="ippo">IPPO</option>
-              <option value="unshared_ippo">Unshared IPPO (REV-04)</option>
-              <option value="seps">SePS (REV-04)</option>
-            </select>
-          </label>
-          <label
-            title="Optional second algorithm. When selected, it runs after the first and creates a comparison chart if possible.">
-            Compare with
-            <select name="compare_algorithm">
-              <option value="">None</option>
-              <option value="ippo">IPPO</option>
-              <option value="mappo">MAPPO</option>
-              <option value="fp3o">FP3O</option>
-              <option value="unshared_ippo">Unshared IPPO (REV-04)</option>
-              <option value="seps">SePS (REV-04)</option>
-            </select>
-          </label>
+        <div class="algo-checks" title="Select one or more algorithms to run sequentially in the chosen order.">
+          <span class="algo-checks-title">Algorithms (run sequentially)</span>
+          <label><input type="checkbox" name="algorithms" value="fp3o" checked><span>FP3O</span></label>
+          <label><input type="checkbox" name="algorithms" value="mappo"><span>MAPPO</span></label>
+          <label><input type="checkbox" name="algorithms" value="ippo"><span>IPPO</span></label>
+          <label><input type="checkbox" name="algorithms" value="unshared_ippo"><span>Unshared IPPO (REV-04)</span></label>
+          <label><input type="checkbox" name="algorithms" value="seps"><span>SePS (REV-04)</span></label>
         </div>
 
         <div class="two">

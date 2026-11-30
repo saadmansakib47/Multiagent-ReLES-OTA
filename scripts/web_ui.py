@@ -186,9 +186,8 @@ def bool_arg(value) -> str:
     return "True" if bool(value) else "False"
 
 
-def build_command(payload: dict) -> list[str]:
-    algorithm = payload.get("algorithm", "fp3o")
-    compare = payload.get("compare_algorithm", "")
+def build_command(payload: dict, algorithm: str | None = None) -> list[str]:
+    algo = algorithm or payload.get("algorithm", "fp3o")
     mode = payload.get("mode", "train")
     command = [
         RUNNER_PYTHON,
@@ -197,7 +196,7 @@ def build_command(payload: dict) -> list[str]:
         "--mode",
         mode,
         "--algorithm",
-        algorithm,
+        algo,
         "--safety",
         bool_arg(payload.get("safety", True)),
         "--n_agents",
@@ -236,15 +235,24 @@ def build_command(payload: dict) -> list[str]:
     fleet_preset = payload.get("fleet_preset", "")
     if fleet_preset:
         command.extend(["--fleet_preset", str(fleet_preset)])
-    if compare and compare != algorithm:
-        command.extend(["--compare_algorithm", compare])
     return command
 
 
 def run_training(payload: dict) -> tuple[bool, str]:
+    raw_algos = payload.get("algorithms")
+    if isinstance(raw_algos, list):
+        algorithms = [str(a).strip() for a in raw_algos if str(a).strip()]
+    else:
+        fallback = str(payload.get("algorithm", "")).strip()
+        algorithms = [fallback] if fallback else []
+
+    if not algorithms:
+        return False, "Select at least one algorithm."
+
     with STATE_LOCK:
         if STATE["running"]:
             return False, "A training run is already active."
+        commands = [(algo, build_command(payload, algorithm=algo)) for algo in algorithms]
         STATE.update({
             "running": True,
             "started_at": time.time(),
@@ -255,37 +263,49 @@ def run_training(payload: dict) -> tuple[bool, str]:
             "progress": 0,
             "current_seed": "",
             "error": "",
+            "command": commands[0][1],
         })
-        command = build_command(payload)
-        STATE["command"] = command
 
     def worker() -> None:
         creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        final_code = 0
+        error_msg = ""
         try:
-            process = subprocess.Popen(
-                command,
-                cwd=str(ROOT),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                bufsize=1,
-                creationflags=creationflags,
-            )
-            PROCESS["handle"] = process
-            assert process.stdout is not None
-            for line in process.stdout:
-                append_log(line)
-            code = process.wait()
+            total_algos = len(commands)
+            for idx, (algo, cmd) in enumerate(commands, 1):
+                with STATE_LOCK:
+                    STATE["command"] = cmd
+                    STATE["progress"] = 0
+                    STATE["current_seed"] = ""
+                append_log(f"\n=== [Queue {idx}/{total_algos}] Starting {algo.upper()} ===\n")
+                process = subprocess.Popen(
+                    cmd,
+                    cwd=str(ROOT),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    bufsize=1,
+                    creationflags=creationflags,
+                )
+                PROCESS["handle"] = process
+                assert process.stdout is not None
+                for line in process.stdout:
+                    append_log(line)
+                code = process.wait()
+                final_code = code
+                if code != 0:
+                    error_msg = f"Training exited with code {code} during {algo.upper()}."
+                    break
             with STATE_LOCK:
                 STATE["running"] = False
                 STATE["ended_at"] = time.time()
-                STATE["returncode"] = code
-                if code == 0:
+                STATE["returncode"] = final_code
+                if final_code == 0:
                     STATE["progress"] = 100
                 else:
-                    STATE["error"] = f"Training exited with code {code}."
+                    STATE["error"] = error_msg
         except Exception as exc:
             with STATE_LOCK:
                 STATE["running"] = False
@@ -296,7 +316,7 @@ def run_training(payload: dict) -> tuple[bool, str]:
             PROCESS["handle"] = None
 
     threading.Thread(target=worker, daemon=True).start()
-    return True, "Training started."
+    return True, f"Training started ({', '.join(a.upper() for a in algorithms)})."
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -276,6 +276,35 @@ input:hover {
   accent-color: #000;
 }
 
+.algo-checks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  border: 2px solid var(--line);
+  padding: 12px;
+}
+
+.algo-checks-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.algo-checks label {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.algo-checks input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+  accent-color: #000;
+}
+
 .recommendation {
   min-height: 36px;
   color: var(--muted);
