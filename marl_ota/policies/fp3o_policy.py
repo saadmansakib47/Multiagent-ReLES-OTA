@@ -1,9 +1,16 @@
 """
-fp3o_policy.py — FP3O Shared Backbone + Specialized Heads Policy
-=================================================================
-Implements Partial Parameter Sharing (FP3O) for heterogeneous ECU agents
-following the architecture in:
+fp3o_policy.py — FP3O-Style Partial Parameter Sharing Policy (Architecture)
+===========================================================================
+Implements the Partial Parameter Sharing architecture inspired by:
   • FP3O (arXiv:2310.05053) — Flexible Parameter-sharing for PPO in MARL
+
+Note (REV-05 Architectural vs. Algorithmic Scope):
+------------------------------------------------
+This module implements FP3O's *architectural* inductive bias (a shared
+representation backbone paired with per-ECU-type specialized actor heads and
+a centralized critic) trained under standard clipped PPO (Stable-Baselines3).
+It does NOT implement FP3O's separate factorized optimization / trust-region
+update rule.
 
 Architecture overview
 ---------------------
@@ -337,6 +344,15 @@ class FP3OPolicy(ActorCriticPolicy):
             self.vf_features_extractor = FP3OFeaturesExtractor(
                 self.observation_space, latent_dim=self.latent_dim, is_critic=True, algorithm=self.algorithm
             ).to(self.device)
+
+        # Rebuild optimizer so the overwritten pi/vf features extractors
+        # are included in optimizer.param_groups (super().__init__ built
+        # self.optimizer before they were replaced).
+        self.optimizer = self.optimizer_class(
+            self.parameters(),
+            lr=lr_schedule(1),
+            **self.optimizer_kwargs,
+        )
 
 
 
