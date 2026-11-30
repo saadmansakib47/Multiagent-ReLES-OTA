@@ -231,8 +231,11 @@ def build_command(payload: dict) -> list[str]:
         "--coupled_channel",
         bool_arg(payload.get("coupled_channel", False)),
         "--gateway_bw_mbps",
-        str(float(payload.get("gateway_bw_mbps", 50.0))),
+        str(float(payload.get("gateway_bw_mbps", 25.0))),
     ]
+    fleet_preset = payload.get("fleet_preset", "")
+    if fleet_preset:
+        command.extend(["--fleet_preset", str(fleet_preset)])
     if compare and compare != algorithm:
         command.extend(["--compare_algorithm", compare])
     return command

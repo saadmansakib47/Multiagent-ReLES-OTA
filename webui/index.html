@@ -43,11 +43,11 @@
           <div class="two">
             <label title="Number of parallel environments used for rollout collection. Higher values collect more samples at once.">
               n_env
-              <input name="n_envs" type="number" min="1" max="64" value="10">
+              <input name="n_envs" type="number" min="1" max="64" value="4">
             </label>
             <label title="PPO rollout horizon per environment. Product n_steps x n_env controls batch size before updates.">
               n_steps
-              <input name="n_steps" type="number" min="64" step="64" value="2048">
+              <input name="n_steps" type="number" min="64" step="64" value="256">
             </label>
           </div>
 
@@ -72,6 +72,18 @@
               <input name="n_blocks" type="number" min="2" max="128" value="16">
             </label>
           </div>
+
+          <label title="Optional fleet ECU-type composition preset (overrides n_agents when set).">
+            Fleet Preset
+            <select name="fleet_preset">
+              <option value="">Auto (by n_agent)</option>
+              <option value="balanced_4">balanced_4 (4 ECUs: 1/type)</option>
+              <option value="balanced_8">balanced_8 (8 ECUs: 2/type)</option>
+              <option value="balanced_12">balanced_12 (12 ECUs: 3/type)</option>
+              <option value="safety_heavy_8">safety_heavy_8 (8 ECUs: 6 safety)</option>
+              <option value="infotainment_heavy_8">infotainment_heavy_8 (8 ECUs: 6 info/gen)</option>
+            </select>
+          </label>
 
           <div class="two">
             <label title="Choose the main MARL algorithm for this run.">
@@ -107,7 +119,7 @@
             </label>
             <label title="PPO minibatch size used during training updates.">
               Batch size
-              <input name="batch_size" type="number" min="8" step="8" value="64">
+              <input name="batch_size" type="number" min="8" step="8" value="128">
             </label>
           </div>
 
@@ -141,7 +153,7 @@
           <div class="two" id="gatewayBwGroup" style="display: none; margin-top: 10px;">
             <label title="Total gateway downlink bandwidth (Mbps) shared by all ECUs when coupled channel is enabled.">
               Gateway BW (Mbps)
-              <input name="gateway_bw_mbps" type="number" min="5" max="500" step="5" value="50">
+              <input name="gateway_bw_mbps" type="number" min="5" max="500" step="5" value="25">
             </label>
           </div>
 

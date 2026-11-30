@@ -532,6 +532,7 @@ def main():
             algorithm         = args.algorithm,
             n_agents          = args.n_agents,
             n_blocks          = args.n_blocks,
+            fleet_preset      = args.fleet_preset,
             constrained_network_mode           = args.constrained_network_mode,
             safety            = args.safety,
             total_timesteps   = args.timesteps,

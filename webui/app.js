@@ -35,6 +35,7 @@ function readPayload() {
     seeds: Number(data.get("seeds")),
     n_agents: Number(data.get("n_agents")),
     n_blocks: Number(data.get("n_blocks")),
+    fleet_preset: data.get("fleet_preset") || "",
     algorithm: data.get("algorithm"),
     compare_algorithm: data.get("compare_algorithm"),
     mode: data.get("mode"),
@@ -45,7 +46,7 @@ function readPayload() {
     type_conditioning: field("type_conditioning").checked,
     agent_id_conditioning: field("agent_id_conditioning").checked,
     coupled_channel: field("coupled_channel").checked,
-    gateway_bw_mbps: Number(field("gateway_bw_mbps").value) || 50.0,
+    gateway_bw_mbps: Number(field("gateway_bw_mbps").value) || 25.0,
   };
 }
 

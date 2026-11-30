@@ -87,6 +87,7 @@ def main():
     parser.add_argument("--safety",    type=lambda x: str(x).lower() == "true", default=True,
                         help="Enable Safety Shield (CBF)")
     parser.add_argument("--n_agents",  type=int, default=4,        help="Number of ECU agents")
+    parser.add_argument("--fleet_preset", type=str, default="",    help="Optional fleet composition preset (e.g. balanced_8, safety_heavy_8)")
     parser.add_argument("--n_blocks",  type=int, default=16,       help="Firmware blocks per agent")
     parser.add_argument("--timesteps", type=int, default=100_000,  help="Timesteps per seed (train mode)")
     parser.add_argument("--seeds",     type=int, default=10,       help="Number of seeds to run (train mode)")
@@ -130,10 +131,12 @@ def main():
     results_dir.mkdir(parents=True, exist_ok=True)
     raw_results_file  = results_dir / "raw_seed_returns.json"
     leaderboard_path  = results_dir / "leaderboard.csv"
+    fleet_preset_val  = args.fleet_preset.strip() or None
     type_suffix       = "" if args.type_conditioning else "_Blind"
     agentid_suffix    = "_AgentID" if args.agent_id_conditioning else ""
     coupled_suffix    = "_Coupled" if args.coupled_channel else ""
-    entry_name        = f"{args.algorithm.upper()}{agentid_suffix}{type_suffix}{coupled_suffix}_Safety_{args.safety}"
+    preset_suffix     = f"_{fleet_preset_val}" if fleet_preset_val else ""
+    entry_name        = f"{args.algorithm.upper()}{preset_suffix}{agentid_suffix}{type_suffix}{coupled_suffix}_Safety_{args.safety}"
     experiment_dir    = results_dir / "marl_models" / entry_name
 
     # ── Load existing raw returns so p-value comparisons stay intact ─────────
@@ -161,6 +164,7 @@ def main():
                 algorithm         = args.algorithm,
                 n_agents          = args.n_agents,
                 n_blocks          = args.n_blocks,
+                fleet_preset      = fleet_preset_val,
                 constrained_network_mode           = args.constrained_network_mode,
                 safety            = args.safety,
                 total_timesteps   = args.timesteps,
@@ -192,6 +196,7 @@ def main():
                 algorithm         = args.algorithm,
                 n_agents          = args.n_agents,
                 n_blocks          = args.n_blocks,
+                fleet_preset      = fleet_preset_val,
                 n_eval_episodes   = args.eval_episodes,
                 safety            = args.safety,
                 constrained_network_mode           = args.constrained_network_mode,
@@ -286,6 +291,7 @@ def main():
             p_value     = str(p_val) if p_val is not None else "N/A",
             extra       = {
                 "n_agents":           args.n_agents,
+                "fleet_preset":       fleet_preset_val or "auto",
                 "n_blocks":           args.n_blocks,
                 "mean_payload_cost":  round(mean_payload, 1),
                 "shield_rate":        round(mean_shield, 4),
@@ -343,6 +349,7 @@ def main():
                 algorithm         = args.algorithm,
                 n_agents          = args.n_agents,
                 n_blocks          = args.n_blocks,
+                fleet_preset      = fleet_preset_val,
                 n_eval_episodes   = args.eval_episodes,
                 safety            = args.safety,
                 constrained_network_mode           = args.constrained_network_mode,
