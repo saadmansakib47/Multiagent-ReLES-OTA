@@ -21,3 +21,4 @@ FP3O_balanced_4_AgentID_Blind_Coupled_Safety_True,-62.36,78.5,0.0487,72980.0,0.1
 MAPPO_balanced_4_AgentID_Blind_Coupled_Safety_True,-125.25,90.39,0.0062,95722.4,0.3941,4,16,100353,10
 IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True,-60.51,88.94,0.0811,68248.1,0.2448,4,16,100353,10
 UNSHARED_IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True,-108.56,53.21,0.0005,103199.4,0.1567,4,16,100353,10
+FP3O_balanced_4_AgentID_Coupled_Safety_True,-91.94,59.44,0.0025,93773.1,0.1255,4,16,100353,10

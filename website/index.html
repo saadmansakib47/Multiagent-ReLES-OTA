@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MA-ReLES-OTA — Parameter Sharing vs. Specialization in Automotive OTA</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <!-- 1. HERO HEADER -->
+      <header class="hero panel">
+        <p class="kicker">ICCIT 2026 Research Project · MA-ReLES-OTA</p>
+        <h1>Parameter Sharing vs. Specialization for Safety-Constrained Heterogeneous Automotive OTA Update Scheduling</h1>
+        <p class="authors">Saadman Sakib · Software &amp; Systems Lab</p>
+        <p class="subtitle">
+          An empirical investigation of five parameter-sharing regimes across coupled 25 Mbps vehicular gateways,
+          projection-based safety shielding, and non-bijective fleet scaling.
+        </p>
+        <div class="hero-links">
+          <a class="btn primary" href="../Thesis%20Paper/Thesis.pdf" target="_blank" rel="noopener">Paper PDF</a>
+          <a class="btn" href="https://github.com/saadmansakib47/Multiagent-ReLES-OTA" target="_blank" rel="noopener">Code (GitHub)</a>
+          <a class="btn" href="../docs/ICCIT_10Seeds_run_registry.md" target="_blank" rel="noopener">10-Seed Registry</a>
+          <a class="btn" href="#bibtex">BibTeX</a>
+        </div>
+      </header>
+
+      <!-- 2. KEY HIGHLIGHTS STRIP -->
+      <section class="metric-strip" aria-label="Study Overview">
+        <div>
+          <span>Architectural Spectrum</span>
+          <strong>5 MARL Regimes</strong>
+          <small>IPPO · MAPPO · FP3O-PPS · SePS · Unshared IPPO</small>
+        </div>
+        <div>
+          <span>Experimental Scale</span>
+          <strong id="progressCount">7 / 41 Runs</strong>
+          <small>10 seeds/config · 100k steps · RTX 3060</small>
+        </div>
+        <div>
+          <span>Network &amp; Safety</span>
+          <strong>25 Mbps Coupled</strong>
+          <small>Shared gateway contention + supervisory shield</small>
+        </div>
+        <div>
+          <span>Statistical Rigor</span>
+          <strong>IQM + TOST + CP</strong>
+          <small>10,000 bootstrap CIs &amp; exact binomial bounds</small>
+        </div>
+      </section>
+
+      <!-- 3. 5-REGIME PARAMETER-SHARING SPECTRUM -->
+      <section class="panel section">
+        <div class="section-head">
+          <h2>Parameter-Sharing Spectrum (REV-04 / REV-05)</h2>
+          <span class="badge">Architecture Comparison</span>
+        </div>
+        <p class="lead">
+          All five regimes share an identical clipped-PPO update rule and safety shield, isolating the causal effect of
+          backbone and head weight sharing across heterogeneous ECUs.
+        </p>
+        <div class="spectrum-grid">
+          <article class="card">
+            <span class="kicker">Full Sharing · Decentralized Critic</span>
+            <h3>IPPO</h3>
+            <p>Single shared backbone and single shared actor/critic head across all ECUs.</p>
+          </article>
+          <article class="card">
+            <span class="kicker">Full Sharing · Centralized Critic</span>
+            <h3>MAPPO</h3>
+            <p>Shared actor backbone/head paired with a global-state centralized critic <code>V(s)</code>.</p>
+          </article>
+          <article class="card">
+            <span class="kicker">Partial Sharing · Type Heads</span>
+            <h3>FP3O-PPS</h3>
+            <p>Shared representation backbone with per-ECU-type specialized actor heads and centralized critic.</p>
+          </article>
+          <article class="card">
+            <span class="kicker">Type-Isolated Sharing</span>
+            <h3>SePS</h3>
+            <p>Four independent backbone+head networks (one per ECU type), eliminating cross-type gradient interference.</p>
+          </article>
+          <article class="card">
+            <span class="kicker">Zero Parameter Sharing</span>
+            <h3>Unshared IPPO</h3>
+            <p>N completely independent networks routed by one-hot <code>agent_id</code>; cannot generalize zero-shot to larger N.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE BENCHMARK DASHBOARD -->
+      <section class="panel section" id="dashboard">
+        <div class="section-head">
+          <h2>Empirical Benchmark Dashboard</h2>
+          <span class="badge" id="dataTimestamp">Live Stage B Data</span>
+        </div>
+        <div class="toolbar">
+          <div class="btn-group" id="batchTabs" role="tablist" aria-label="Batch filter">
+            <button type="button" class="tab active" data-batch="all">All Completed</button>
+            <button type="button" class="tab" data-batch="b1_type_on">B1: Type On (N=4)</button>
+            <button type="button" class="tab" data-batch="b1_blind">B1: Blind (N=4)</button>
+            <button type="button" class="tab" data-batch="b2_scaled">B2: Scaled N=8/12</button>
+            <button type="button" class="tab" data-batch="b3_ablation">B3: Asymmetric &amp; Safety</button>
+          </div>
+          <div class="btn-group" id="metricTabs" role="tablist" aria-label="Metric selector">
+            <button type="button" class="tab active" data-metric="mean_return">Mean Return</button>
+            <button type="button" class="tab" data-metric="mean_payload_cost">Payload (Bytes)</button>
+            <button type="button" class="tab" data-metric="shield_rate_pct">Shield Rate (%)</button>
+          </div>
+        </div>
+
+        <div id="chartArea" class="chart-box"></div>
+
+        <div class="table-wrap">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Algorithm</th>
+                <th>Preset</th>
+                <th>Type</th>
+                <th>Agent ID</th>
+                <th>Mean Return ± 95% CI</th>
+                <th>Payload (B)</th>
+                <th>Shield Rate</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. CONFOUND ISOLATION & SPECIALIZATION -->
+      <div class="two-col">
+        <section class="panel section">
+          <div class="section-head">
+            <h2>2×2 Confound &amp; Fleet Scaling (REV-01 / REV-02)</h2>
+            <span class="badge">Methodology</span>
+          </div>
+          <p class="lead">
+            With <code>N=4</code> ECUs and 4 ECU types (1 agent/type), one-hot type conditioning is bijective with
+            agent identity. Our <code>2×2</code> factorial isolates <code>{Agent ID: On/Off} × {Type: On/Off}</code>,
+            while <code>N=8</code> (2/type) and <code>N=12</code> (3/type) break the bijection directly.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-box"><strong>N = 4</strong><span>Bijective (1/type) · 2×2 Factorial</span></div>
+            <div class="mini-box"><strong>N = 8</strong><span>2 interchangeable ECUs/type</span></div>
+            <div class="mini-box"><strong>N = 12</strong><span>3 interchangeable ECUs/type</span></div>
+            <div class="mini-box"><strong>Asymmetric</strong><span>Safety-heavy &amp; Infotainment-heavy</span></div>
+          </div>
+        </section>
+
+        <section class="panel section">
+          <div class="section-head">
+            <h2>Policy Divergence &amp; Safety Shield (REV-10 / REV-11)</h2>
+            <span class="badge">Stage B–C Pending</span>
+          </div>
+          <p class="lead">
+            Per-ECU-type operation frequencies (<code>Copy</code>, <code>Modify</code>, <code>Modify+Backup</code>)
+            are recorded on every evaluation run to test specialization via χ² and Jensen-Shannon divergence, alongside
+            projection-based supervisory shield intervention rates and unshielded crash ablations.
+          </p>
+          <div class="placeholder-note">
+            Full χ² / JSD divergence charts and IQM + TOST tables will populate automatically from
+            <code>results/statistical_report.json</code> once Stage B completes.
+          </div>
+        </section>
+      </div>
+
+      <!-- 6. BIBTEX -->
+      <section class="panel section" id="bibtex">
+        <div class="section-head">
+          <h2>Citation (BibTeX)</h2>
+          <button type="button" class="btn" id="copyBibtexBtn">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex-box" id="bibtexText">@inproceedings{sakib2026mareles,
+  title     = {Parameter Sharing vs. Specialization for Safety-Constrained Heterogeneous Automotive OTA Update Scheduling},
+  author    = {Sakib, Saadman},
+  booktitle = {International Conference on Computer and Information Technology (ICCIT)},
+  year      = {2026},
+  note      = {Software \& Systems Lab}
+}</pre>
+      </section>
+
+      <footer class="footer">
+        <span>MA-ReLES-OTA · Software &amp; Systems Lab</span>
+        <span>Static Project Page · Black &amp; White Minimalist Theme</span>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

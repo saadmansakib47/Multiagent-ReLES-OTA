@@ -43,6 +43,13 @@ Execute full factorial multi-seed training and automated evaluation across indep
 python scripts/run_benchmark.py --algorithm fp3o --seeds 10 --timesteps 100000
 ```
 
+### 5. Launch Public Research Website (Local Preview)
+Preview the static project webpage locally (GitHub Pages ready):
+```bash
+python -m http.server 8080 --directory website
+```
+*Open your browser at `http://localhost:8080`.*
+
 ---
 
 ## Repository Architecture
@@ -81,6 +88,7 @@ MA-ReLES-OTA/
 ├── tests/                      # Unified automated test suite
 ├── tools/                      # Multi-seed tracking, evaluation, and statistical battery
 ├── webui/                      # Web dashboard frontend (HTML, CSS, JS)
+├── website/                    # Public-facing static research project website (GitHub Pages)
 ├── results/                    # Saved models, training logs, and publication figures
 ├── Thesis Paper/               # LaTeX thesis & conference manuscript assets
 ├── network_params.json         # Root vehicular channel parameter profile
