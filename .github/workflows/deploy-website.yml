@@ -5,24 +5,21 @@ on:
     branches: ["main", "master"]
     paths:
       - "website/**"
+      - "tests/test_website.py"
+      - "tools/export_website_data.py"
       - ".github/workflows/deploy-website.yml"
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 jobs:
-  test-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,8 +29,22 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Run website validation tests
-        run: python tests/test_website.py
+      - name: Run website validation suite (warnings as errors)
+        run: python -W error tests/test_website.py
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

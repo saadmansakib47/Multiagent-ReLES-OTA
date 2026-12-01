@@ -64,7 +64,8 @@ def export_summary(
     stats_path: Path = Path("results/statistical_report.json"),
     out_path: Path = Path("website/data/summary.json"),
 ) -> dict:
-    reg = json.load(open(registry_path, "r", encoding="utf-8"))
+    with open(registry_path, "r", encoding="utf-8") as f:
+        reg = json.load(f)
     raw_runs: List[dict] = reg if isinstance(reg, list) else reg.get("runs", [])
 
     # Stage B runs start at run_id >= 49; deduplicate by entry_name keeping latest
@@ -75,7 +76,11 @@ def export_summary(
         key = _entry_key(r)
         by_key[key] = r
 
-    stats_data = json.load(open(stats_path, "r", encoding="utf-8")) if stats_path.exists() else {}
+    if stats_path.exists():
+        with open(stats_path, "r", encoding="utf-8") as f:
+            stats_data = json.load(f)
+    else:
+        stats_data = {}
     summaries = stats_data.get("summaries", {})
     action_div = stats_data.get("action_divergence", {})
 
@@ -109,7 +114,8 @@ def export_summary(
 
     actions_out: Dict[str, dict] = {}
     if actions_path.exists():
-        raw_actions = json.load(open(actions_path, "r", encoding="utf-8"))
+        with open(actions_path, "r", encoding="utf-8") as f:
+            raw_actions = json.load(f)
         for key, entry in raw_actions.items():
             if key == "FP3O_Coupled_Safety_True":
                 continue  # pre-preset legacy key
