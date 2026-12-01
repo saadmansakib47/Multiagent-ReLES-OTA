@@ -25,3 +25,6 @@ FP3O_balanced_4_AgentID_Coupled_Safety_True,-91.94,59.44,0.0025,93773.1,0.1255,4
 MAPPO_balanced_4_AgentID_Coupled_Safety_True,-23.78,46.74,0.0816,59775.4,0.0,4,16,100353,10
 IPPO_balanced_4_AgentID_Coupled_Safety_True,-36.46,65.53,0.0996,62971.1,0.0815,4,16,100353,10
 FP3O_balanced_8_Coupled_Safety_True,-285.42,138.85,0.0008,237355.2,0.2614,8,16,100353,10
+MAPPO_balanced_8_Coupled_Safety_True,-207.98,165.43,0.0133,185957.9,0.2406,8,16,100353,10
+IPPO_balanced_8_Coupled_Safety_True,-76.55,129.94,0.1389,128667.2,0.0798,8,16,100353,10
+SEPS_balanced_8_Coupled_Safety_True,-151.55,119.85,0.0113,182491.3,0.0601,8,16,100353,10
