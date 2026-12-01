@@ -1183,5 +1183,27 @@
     "agent_id_conditioning": true,
     "coupled_channel": true,
     "gateway_bw_mbps": 25.0
+  },
+  {
+    "run_id": 63,
+    "timestamp": "2026-12-01T14:25:50.973259+00:00",
+    "algorithm": "FP3O_COUPLED",
+    "safety": true,
+    "n_seeds": 10,
+    "timesteps_per_seed": 100353,
+    "total_env_steps": 1003530,
+    "mean_return": -285.4154,
+    "ci_95": 138.846,
+    "p_value_vs_ippo": "0.0008",
+    "n_agents": 8,
+    "fleet_preset": "balanced_8",
+    "n_blocks": 16,
+    "mean_payload_cost": 237355.2,
+    "shield_rate": 0.2614,
+    "eval_episodes": 20,
+    "type_conditioning": true,
+    "agent_id_conditioning": false,
+    "coupled_channel": true,
+    "gateway_bw_mbps": 25.0
   }
 ]
