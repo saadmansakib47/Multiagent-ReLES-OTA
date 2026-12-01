@@ -46,9 +46,9 @@ python scripts/run_benchmark.py --algorithm fp3o --seeds 10 --timesteps 100000
 ### 5. Launch Public Research Website (Local Preview)
 Preview the static project webpage locally (GitHub Pages ready):
 ```bash
-python -m http.server 8080 --directory website
+python -m http.server 8080 --bind 127.0.0.1 --directory website
 ```
-*Open your browser at `http://localhost:8080`.*
+*Open your browser at `http://127.0.0.1:8080`.*
 
 ---
 
