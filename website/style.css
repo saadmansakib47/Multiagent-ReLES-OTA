@@ -295,6 +295,67 @@ th {
   font-size: 0.88rem;
 }
 
+.explainer-box {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1.5px solid var(--gray-line);
+  background: var(--soft);
+  overflow-x: auto;
+}
+
+.explainer-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.inline-select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  max-width: 100%;
+}
+
+.legend-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border: 1px solid var(--line);
+}
+
+.swatch-copy { background: #0b0b0b; }
+.swatch-mod  { background: #7a7a7a; }
+.swatch-mb   { background: #e5e5e5; }
+
+.stack-track {
+  height: 22px;
+  display: flex;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.stack-seg-copy { background: #0b0b0b; }
+.stack-seg-mod  { background: #7a7a7a; }
+.stack-seg-mb   { background: #e5e5e5; }
+
 .bibtex-box {
   margin: 14px 0 0;
   padding: 14px;

@@ -1,141 +1,620 @@
 {
-  "updated_at": "2026-12-01 (Stage B Batch 1: 7/41 Complete)",
+  "updated_at": "2026-12-01 19:20",
   "total_planned": 41,
+  "completed_count": 13,
   "runs": [
     {
       "run_index": 1,
-      "batch": "b1_type_on",
-      "run_id": 52,
-      "algorithm": "FP3O",
-      "fleet_preset": "balanced_4",
-      "type_cond": true,
-      "agent_id": false,
-      "safety": true,
-      "mean_return": -96.2165,
-      "ci_95": 59.0093,
-      "mean_payload_cost": 95807.6,
-      "shield_rate": 0.1095,
-      "status": "DONE"
-    },
-    {
-      "run_index": 2,
-      "batch": "b1_type_on",
-      "run_id": 53,
-      "algorithm": "MAPPO",
-      "fleet_preset": "balanced_4",
-      "type_cond": true,
-      "agent_id": false,
-      "safety": true,
-      "mean_return": -23.7821,
-      "ci_95": 46.7385,
-      "mean_payload_cost": 59775.7,
-      "shield_rate": 0.0,
-      "status": "DONE"
-    },
-    {
-      "run_index": 3,
-      "batch": "b1_type_on",
-      "run_id": 54,
-      "algorithm": "IPPO",
-      "fleet_preset": "balanced_4",
-      "type_cond": true,
-      "agent_id": false,
-      "safety": true,
-      "mean_return": -36.4573,
-      "ci_95": 65.5297,
-      "mean_payload_cost": 62971.1,
-      "shield_rate": 0.0815,
-      "status": "DONE"
-    },
-    {
-      "run_index": 4,
-      "batch": "b1_type_on",
-      "run_id": 55,
-      "algorithm": "SePS",
-      "fleet_preset": "balanced_4",
-      "type_cond": true,
-      "agent_id": false,
-      "safety": true,
-      "mean_return": -35.9435,
-      "ci_95": 37.6946,
-      "mean_payload_cost": 73468.5,
-      "shield_rate": 0.0123,
-      "status": "DONE"
-    },
-    {
-      "run_index": 5,
-      "batch": "b1_blind",
       "run_id": 49,
+      "entry_name": "FP3O_balanced_4_Blind_Coupled_Safety_True",
+      "batch": "b1_blind",
       "algorithm": "FP3O",
       "fleet_preset": "balanced_4",
+      "n_agents": 4,
       "type_cond": false,
       "agent_id": false,
       "safety": true,
       "mean_return": -62.0891,
       "ci_95": 78.1432,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
       "mean_payload_cost": 73019.7,
       "shield_rate": 0.1622,
       "status": "DONE"
     },
     {
-      "run_index": 6,
-      "batch": "b1_blind",
+      "run_index": 2,
       "run_id": 50,
+      "entry_name": "MAPPO_balanced_4_Blind_Coupled_Safety_True",
+      "batch": "b1_blind",
       "algorithm": "MAPPO",
       "fleet_preset": "balanced_4",
+      "n_agents": 4,
       "type_cond": false,
       "agent_id": false,
       "safety": true,
       "mean_return": -72.3362,
       "ci_95": 84.7615,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
       "mean_payload_cost": 75551.0,
       "shield_rate": 0.2196,
       "status": "DONE"
     },
     {
-      "run_index": 7,
-      "batch": "b1_blind",
+      "run_index": 3,
       "run_id": 51,
+      "entry_name": "IPPO_balanced_4_Blind_Coupled_Safety_True",
+      "batch": "b1_blind",
       "algorithm": "IPPO",
       "fleet_preset": "balanced_4",
+      "n_agents": 4,
       "type_cond": false,
       "agent_id": false,
       "safety": true,
       "mean_return": -60.3421,
       "ci_95": 88.7589,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
       "mean_payload_cost": 68330.9,
       "shield_rate": 0.2447,
       "status": "DONE"
     },
     {
-      "run_index": 15,
-      "batch": "b2_scaled",
+      "run_index": 4,
+      "run_id": 52,
+      "entry_name": "FP3O_balanced_4_Coupled_Safety_True",
+      "batch": "b1_type_on",
       "algorithm": "FP3O",
-      "fleet_preset": "balanced_8",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
       "type_cond": true,
       "agent_id": false,
       "safety": true,
-      "status": "PENDING"
+      "mean_return": -96.2165,
+      "ci_95": 59.0093,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 95807.6,
+      "shield_rate": 0.1095,
+      "status": "DONE"
     },
     {
-      "run_index": 23,
-      "batch": "b2_scaled",
-      "algorithm": "FP3O",
-      "fleet_preset": "balanced_12",
+      "run_index": 5,
+      "run_id": 53,
+      "entry_name": "MAPPO_balanced_4_Coupled_Safety_True",
+      "batch": "b1_type_on",
+      "algorithm": "MAPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
       "type_cond": true,
       "agent_id": false,
       "safety": true,
-      "status": "PENDING"
+      "mean_return": -23.7821,
+      "ci_95": 46.7385,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 59775.7,
+      "shield_rate": 0.0,
+      "status": "DONE"
     },
     {
-      "run_index": 31,
-      "batch": "b3_ablation",
-      "algorithm": "FP3O",
-      "fleet_preset": "safety_heavy_8",
+      "run_index": 6,
+      "run_id": 54,
+      "entry_name": "IPPO_balanced_4_Coupled_Safety_True",
+      "batch": "b1_type_on",
+      "algorithm": "IPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
       "type_cond": true,
       "agent_id": false,
       "safety": true,
-      "status": "PENDING"
+      "mean_return": -36.4573,
+      "ci_95": 65.5297,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 62971.1,
+      "shield_rate": 0.0815,
+      "status": "DONE"
+    },
+    {
+      "run_index": 7,
+      "run_id": 55,
+      "entry_name": "SEPS_balanced_4_Coupled_Safety_True",
+      "batch": "b1_type_on",
+      "algorithm": "SePS",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": true,
+      "agent_id": false,
+      "safety": true,
+      "mean_return": -35.9435,
+      "ci_95": 37.6946,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 73468.5,
+      "shield_rate": 0.0123,
+      "status": "DONE"
+    },
+    {
+      "run_index": 8,
+      "run_id": 56,
+      "entry_name": "FP3O_balanced_4_AgentID_Blind_Coupled_Safety_True",
+      "batch": "b1_id_only",
+      "algorithm": "FP3O",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": false,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -62.3609,
+      "ci_95": 78.4979,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 72980.0,
+      "shield_rate": 0.1634,
+      "status": "DONE"
+    },
+    {
+      "run_index": 9,
+      "run_id": 57,
+      "entry_name": "MAPPO_balanced_4_AgentID_Blind_Coupled_Safety_True",
+      "batch": "b1_id_only",
+      "algorithm": "MAPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": false,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -125.2477,
+      "ci_95": 90.3915,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 95722.4,
+      "shield_rate": 0.3941,
+      "status": "DONE"
+    },
+    {
+      "run_index": 10,
+      "run_id": 58,
+      "entry_name": "IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True",
+      "batch": "b1_id_only",
+      "algorithm": "IPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": false,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -60.5052,
+      "ci_95": 88.9442,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 68248.1,
+      "shield_rate": 0.2448,
+      "status": "DONE"
+    },
+    {
+      "run_index": 11,
+      "run_id": 59,
+      "entry_name": "UNSHARED_IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True",
+      "batch": "b1_id_only",
+      "algorithm": "Unshared IPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": false,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -108.5597,
+      "ci_95": 53.2116,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 103199.4,
+      "shield_rate": 0.1567,
+      "status": "DONE"
+    },
+    {
+      "run_index": 12,
+      "run_id": 60,
+      "entry_name": "FP3O_balanced_4_AgentID_Coupled_Safety_True",
+      "batch": "b1_both",
+      "algorithm": "FP3O",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": true,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -91.9391,
+      "ci_95": 59.4409,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 93773.1,
+      "shield_rate": 0.1255,
+      "status": "DONE"
+    },
+    {
+      "run_index": 13,
+      "run_id": 61,
+      "entry_name": "MAPPO_balanced_4_AgentID_Coupled_Safety_True",
+      "batch": "b1_both",
+      "algorithm": "MAPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": true,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -23.7815,
+      "ci_95": 46.7379,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 59775.4,
+      "shield_rate": 0.0,
+      "status": "DONE"
     }
-  ]
+  ],
+  "action_distributions": {
+    "MAPPO_balanced_4_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        },
+        "braking": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        },
+        "generic": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "IPPO_balanced_4_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        },
+        "braking": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        },
+        "generic": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "SEPS_balanced_4_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.8063,
+          "modify": 0.0,
+          "mb": 0.1938
+        },
+        "braking": {
+          "copy": 0.5,
+          "modify": 0.4,
+          "mb": 0.1
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.3,
+          "mb": 0.0
+        },
+        "generic": {
+          "copy": 0.5062,
+          "modify": 0.4938,
+          "mb": 0.0
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "FP3O_balanced_4_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.6,
+          "modify": 0.2056,
+          "mb": 0.1944
+        },
+        "braking": {
+          "copy": 0.6,
+          "modify": 0.2047,
+          "mb": 0.1953
+        },
+        "infotainment": {
+          "copy": 0.6,
+          "modify": 0.2062,
+          "mb": 0.1938
+        },
+        "generic": {
+          "copy": 0.6,
+          "modify": 0.2051,
+          "mb": 0.1949
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "MAPPO_balanced_4_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.6616,
+          "modify": 0.1352,
+          "mb": 0.2031
+        },
+        "braking": {
+          "copy": 0.6735,
+          "modify": 0.135,
+          "mb": 0.1915
+        },
+        "infotainment": {
+          "copy": 0.6603,
+          "modify": 0.1356,
+          "mb": 0.2041
+        },
+        "generic": {
+          "copy": 0.652,
+          "modify": 0.1366,
+          "mb": 0.2114
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "IPPO_balanced_4_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        },
+        "braking": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        },
+        "generic": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "FP3O_balanced_4_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.6918,
+          "modify": 0.2125,
+          "mb": 0.0957
+        },
+        "braking": {
+          "copy": 0.3122,
+          "modify": 0.4912,
+          "mb": 0.1966
+        },
+        "infotainment": {
+          "copy": 0.5165,
+          "modify": 0.2898,
+          "mb": 0.1938
+        },
+        "generic": {
+          "copy": 0.2115,
+          "modify": 0.5102,
+          "mb": 0.2783
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "FP3O_balanced_4_AgentID_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.6,
+          "modify": 0.1938,
+          "mb": 0.2062
+        },
+        "braking": {
+          "copy": 0.6,
+          "modify": 0.1938,
+          "mb": 0.2062
+        },
+        "infotainment": {
+          "copy": 0.6,
+          "modify": 0.1938,
+          "mb": 0.2062
+        },
+        "generic": {
+          "copy": 0.6,
+          "modify": 0.1938,
+          "mb": 0.2062
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "MAPPO_balanced_4_AgentID_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.4399,
+          "modify": 0.1468,
+          "mb": 0.4133
+        },
+        "braking": {
+          "copy": 0.444,
+          "modify": 0.1479,
+          "mb": 0.4081
+        },
+        "infotainment": {
+          "copy": 0.4356,
+          "modify": 0.1492,
+          "mb": 0.4152
+        },
+        "generic": {
+          "copy": 0.4332,
+          "modify": 0.1484,
+          "mb": 0.4184
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        },
+        "braking": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        },
+        "generic": {
+          "copy": 0.7,
+          "modify": 0.0,
+          "mb": 0.3
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "UNSHARED_IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.2,
+          "modify": 0.4,
+          "mb": 0.4
+        },
+        "braking": {
+          "copy": 0.5051,
+          "modify": 0.2949,
+          "mb": 0.2
+        },
+        "infotainment": {
+          "copy": 0.7036,
+          "modify": 0.1062,
+          "mb": 0.1901
+        },
+        "generic": {
+          "copy": 0.2324,
+          "modify": 0.5709,
+          "mb": 0.1967
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "FP3O_balanced_4_AgentID_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.6918,
+          "modify": 0.2125,
+          "mb": 0.0957
+        },
+        "braking": {
+          "copy": 0.3059,
+          "modify": 0.4037,
+          "mb": 0.2903
+        },
+        "infotainment": {
+          "copy": 0.6,
+          "modify": 0.2135,
+          "mb": 0.1865
+        },
+        "generic": {
+          "copy": 0.2062,
+          "modify": 0.5195,
+          "mb": 0.2742
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "MAPPO_balanced_4_AgentID_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        },
+        "braking": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        },
+        "generic": {
+          "copy": 0.7,
+          "modify": 0.2938,
+          "mb": 0.0063
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    }
+  }
 }
