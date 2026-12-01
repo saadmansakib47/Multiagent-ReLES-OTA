@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-01 19:20",
+  "updated_at": "2026-12-01 19:56",
   "total_planned": 41,
-  "completed_count": 13,
+  "completed_count": 14,
   "runs": [
     {
       "run_index": 1,
@@ -261,6 +261,26 @@
       "collapse_rate": null,
       "mean_payload_cost": 59775.4,
       "shield_rate": 0.0,
+      "status": "DONE"
+    },
+    {
+      "run_index": 14,
+      "run_id": 62,
+      "entry_name": "IPPO_balanced_4_AgentID_Coupled_Safety_True",
+      "batch": "b1_both",
+      "algorithm": "IPPO",
+      "fleet_preset": "balanced_4",
+      "n_agents": 4,
+      "type_cond": true,
+      "agent_id": true,
+      "safety": true,
+      "mean_return": -36.4573,
+      "ci_95": 65.5297,
+      "iqm": null,
+      "iqm_ci95": null,
+      "collapse_rate": null,
+      "mean_payload_cost": 62971.1,
+      "shield_rate": 0.0815,
       "status": "DONE"
     }
   ],
@@ -610,6 +630,33 @@
           "copy": 0.7,
           "modify": 0.2938,
           "mb": 0.0063
+        }
+      },
+      "chi2": null,
+      "p_chi2": null,
+      "max_jsd": null
+    },
+    "IPPO_balanced_4_AgentID_Coupled_Safety_True": {
+      "mean_proportions": {
+        "engine": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        },
+        "braking": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        },
+        "infotainment": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
+        },
+        "generic": {
+          "copy": 0.7,
+          "modify": 0.1938,
+          "mb": 0.1062
         }
       },
       "chi2": null,

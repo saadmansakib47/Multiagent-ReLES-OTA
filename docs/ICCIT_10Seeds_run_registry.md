@@ -15,7 +15,7 @@ Master reproducibility ledger mapping all **41 planned training runs** (13 Web U
 | **Budget & Seeds** | `timesteps=100,000` (`100,353` env steps/seed), `seeds=10` (`0..9`), `eval_episodes=20` (deterministic, fixed eval seeds) |
 | **Environment** | `n_blocks=16`, `constrained_network_mode=True`, `death_masking=True`, `coupled_channel=True`, `gateway_bw_mbps=25.0` |
 
-**Progress**: **7 / 41** runs completed (`70 / 410` seeds).
+**Progress**: **14 / 41** runs completed (`140 / 410` seeds) — **Batch 1 complete**.
 
 ---
 
@@ -30,13 +30,13 @@ Master reproducibility ledger mapping all **41 planned training runs** (13 Web U
 | **5** | 2 | `FP3O` | Off | Off | On | `49` | `FP3O_balanced_4_Blind_Coupled_Safety_True` | `-62.09 ± 78.14` | `73,019.7` | `16.22%` | **DONE** |
 | **6** | 2 | `MAPPO` | Off | Off | On | `50` | `MAPPO_balanced_4_Blind_Coupled_Safety_True` | `-72.34 ± 84.76` | `75,551.0` | `21.96%` | **DONE** |
 | **7** | 2 | `IPPO` | Off | Off | On | `51` | `IPPO_balanced_4_Blind_Coupled_Safety_True` | `-60.34 ± 88.76` | `68,330.9` | `24.47%` | **DONE** |
-| **8** | 3 | `FP3O` | Off | On | On | — | `FP3O_balanced_4_AgentID_Blind_Coupled_Safety_True` | — | — | — | PENDING |
-| **9** | 3 | `MAPPO` | Off | On | On | — | `MAPPO_balanced_4_AgentID_Blind_Coupled_Safety_True` | — | — | — | PENDING |
-| **10** | 3 | `IPPO` | Off | On | On | — | `IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True` | — | — | — | PENDING |
-| **11** | 3 | `Unshared IPPO` | Off | On | On | — | `UNSHARED_IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True` | — | — | — | PENDING |
-| **12** | 4 | `FP3O` | On | On | On | — | `FP3O_balanced_4_AgentID_Coupled_Safety_True` | — | — | — | PENDING |
-| **13** | 4 | `MAPPO` | On | On | On | — | `MAPPO_balanced_4_AgentID_Coupled_Safety_True` | — | — | — | PENDING |
-| **14** | 4 | `IPPO` | On | On | On | — | `IPPO_balanced_4_AgentID_Coupled_Safety_True` | — | — | — | PENDING |
+| **8** | 3 | `FP3O` | Off | On | On | `56` | `FP3O_balanced_4_AgentID_Blind_Coupled_Safety_True` | `-62.36 ± 78.50` | `72,980.0` | `16.34%` | **DONE** |
+| **9** | 3 | `MAPPO` | Off | On | On | `57` | `MAPPO_balanced_4_AgentID_Blind_Coupled_Safety_True` | `-125.25 ± 90.39` | `95,722.4` | `39.41%` | **DONE** |
+| **10** | 3 | `IPPO` | Off | On | On | `58` | `IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True` | `-60.51 ± 88.94` | `68,248.1` | `24.48%` | **DONE** |
+| **11** | 3 | `Unshared IPPO` | Off | On | On | `59` | `UNSHARED_IPPO_balanced_4_AgentID_Blind_Coupled_Safety_True` | `-108.56 ± 53.21` | `103,199.4` | `15.67%` | **DONE** |
+| **12** | 4 | `FP3O` | On | On | On | `60` | `FP3O_balanced_4_AgentID_Coupled_Safety_True` | `-91.94 ± 59.44` | `93,773.1` | `12.55%` | **DONE** |
+| **13** | 4 | `MAPPO` | On | On | On | `61` | `MAPPO_balanced_4_AgentID_Coupled_Safety_True` | `-23.78 ± 46.74` | `59,775.4` | `0.00%` | **DONE** |
+| **14** | 4 | `IPPO` | On | On | On | `62` | `IPPO_balanced_4_AgentID_Coupled_Safety_True` | `-36.46 ± 65.53` | `62,971.1` | `8.15%` | **DONE** |
 
 ---
 
