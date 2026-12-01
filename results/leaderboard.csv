@@ -10,3 +10,10 @@ MAPPO_Blind_Coupled_Safety_True,-135.7,172.42,0.0701,98363.8,0.4841,4,16,100353,
 IPPO_Coupled_Safety_True,-112.64,160.46,0.0888,91953.5,0.324,4,16,100353,5
 IPPO_Blind_Coupled_Safety_True,-85.27,173.39,0.1778,78239.5,0.3266,4,16,100353,5
 FP3O_Coupled_Safety_True,-91.94,59.44,0.0025,93773.1,0.1255,4,16,100353,10
+FP3O_balanced_4_Blind_Coupled_Safety_True,-62.09,78.14,0.0485,73019.7,0.1622,4,16,100353,10
+MAPPO_balanced_4_Blind_Coupled_Safety_True,-72.34,84.76,0.0415,75551.0,0.2196,4,16,100353,10
+IPPO_balanced_4_Blind_Coupled_Safety_True,-60.34,88.76,0.0811,68330.9,0.2447,4,16,100353,10
+FP3O_balanced_4_Coupled_Safety_True,-96.22,59.01,0.0019,95807.6,0.1095,4,16,100353,10
+MAPPO_balanced_4_Coupled_Safety_True,-23.78,46.74,0.0816,59775.7,0.0,4,16,100353,10
+IPPO_balanced_4_Coupled_Safety_True,-36.46,65.53,0.0996,62971.1,0.0815,4,16,100353,10
+SEPS_balanced_4_Coupled_Safety_True,-35.94,37.69,0.0115,73468.5,0.0123,4,16,100353,10

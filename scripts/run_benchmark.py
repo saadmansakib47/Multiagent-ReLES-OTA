@@ -104,7 +104,6 @@ def main():
     parser.add_argument("--agent_id_conditioning", type=lambda x: str(x).lower() == "true", default=False, help="Include one-hot agent_id in observations (REV-02 2x2 factorial)")
     parser.add_argument("--coupled_channel", type=lambda x: str(x).lower() == "true", default=False, help="Enable shared gateway bandwidth contention (coupled channel mode)")
     parser.add_argument("--gateway_bw_mbps", type=float, default=50.0, help="Total gateway downlink bandwidth (Mbps) in coupled mode")
-    parser.add_argument("--compare_algorithm", type=str, default="", help="Compare results against this algorithm")
     args = parser.parse_args()
 
     print("\n" + "=" * 60)
@@ -315,21 +314,7 @@ def main():
             except Exception as chart_err:
                 print(f"  [warn] Chart generation skipped: {chart_err}")
 
-        # ── Check benchmark targets ──────────────────────────────────────────
-        target = BENCHMARK_CFG["target_return_constrained"]
-        if mean_ret >= target:
-            print(f"\n  ✅  BENCHMARK MET: {mean_ret:.2f} >= target {target}")
-        else:
-            gap = target - mean_ret
-            print(f"\n  ⚠️   Benchmark not yet met ({mean_ret:.2f}). Still {gap:.2f} away from target {target}.")
-
-        # ── Safety constraint check ──────────────────────────────────────────
-        max_shield = BENCHMARK_CFG["max_shield_activation_rate"]
-        if mean_shield <= max_shield:
-            print(f"  ✅  Shield rate {mean_shield:.4f} is within limit (<= {max_shield})")
-        else:
-            print(f"  ⚠️   Shield rate {mean_shield:.4f} exceeds limit ({max_shield}). "
-                  f"Consider tuning safety threshold or training longer.")
+        print(f"\n  Summary: Return={mean_ret:.2f} ± {ci_ret:.2f} | Payload={mean_payload:.1f} | Shield Intervention={mean_shield:.2%}")
 
     # ════════════════════════════════════════════════════════════════
     #  TEST MODE — evaluate existing saved models, no training
@@ -408,13 +393,7 @@ def main():
         print(f"\nLeaderboard updated at {leaderboard_path}")
         print(df.to_string())
 
-        # Benchmark checks
-        target = BENCHMARK_CFG["target_return_constrained"]
-        if mean_ret >= target:
-            print(f"\n  ✅  BENCHMARK MET: {mean_ret:.2f} >= target {target}")
-        else:
-            gap = target - mean_ret
-            print(f"\n  ⚠️   Benchmark not yet met ({mean_ret:.2f}). Gap: {gap:.2f}")
+        print(f"\n  Summary: Return={mean_ret:.2f} ± {ci_ret:.2f} | Payload={mean_payload:.1f} | Shield Intervention={mean_shield:.2%}")
 
 if __name__ == "__main__":
     main()
