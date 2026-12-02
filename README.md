@@ -60,11 +60,13 @@ The codebase follows the packaging standards of premier AI and cyber-physical re
 MA-ReLES-OTA/
 ├── docs/                       # Research papers, empirical findings, and modular logs
 │   ├── project_logs/
-│   │   ├── phase_10_iccit_audit.md   # Active peer review audit & remediation roadmap
-│   │   └── phases_01_to_09.md        # Archived historical engineering logs
+│   │   ├── phase_01_Baseline.md .. phase_09_TMLR.md   # Modular historical engineering logs
+│   │   └── phase_10_ICCIT.md         # Active peer review audit & remediation roadmap
+│   ├── ICCIT_10Seeds_run_registry.md # 41-run / 410-seed Stage B execution ledger
+│   ├── Stage_C_Evaluation_Report.md  # Heuristics, unshielded crashes, Shapley & zero-shot OOD
 │   ├── research_explanation.md       # Comprehensive domain & systems overview
-│   ├── research_findings.md          # Detailed empirical analysis
-│   └── interpretation.md             # Practical engineering implications
+│   ├── research_findings.md          # Detailed empirical analysis (Phase 4 & Stage B)
+│   └── interpretation.md             # Practical pipeline & statistical interpretation guide
 ├── marl_ota/                   # Core Python package (pip install -e .)
 │   ├── __init__.py                   # Top-level package exports
 │   ├── config.py                     # Central hyperparameters & fleet presets
