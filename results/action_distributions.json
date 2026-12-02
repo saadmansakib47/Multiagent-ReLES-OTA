@@ -9232,5 +9232,2435 @@
         }
       }
     ]
+  },
+  "FP3O_balanced_8_Blind_Coupled_Safety_True": {
+    "mean_proportions": {
+      "engine": {
+        "copy": 0.3991,
+        "modify": 0.2119,
+        "mb": 0.389
+      },
+      "braking": {
+        "copy": 0.3984,
+        "modify": 0.2125,
+        "mb": 0.3891
+      },
+      "infotainment": {
+        "copy": 0.4005,
+        "modify": 0.2105,
+        "mb": 0.3891
+      },
+      "generic": {
+        "copy": 0.3951,
+        "modify": 0.2159,
+        "mb": 0.389
+      }
+    },
+    "per_seed": [
+      {
+        "engine": {
+          "copy": 0.1095890410958904,
+          "modify": 0.0,
+          "mb": 0.8904109589041096,
+          "counts": [
+            40,
+            0,
+            325
+          ],
+          "total": 365
+        },
+        "braking": {
+          "copy": 0.10899182561307902,
+          "modify": 0.0,
+          "mb": 0.8910081743869209,
+          "counts": [
+            40,
+            0,
+            327
+          ],
+          "total": 367
+        },
+        "infotainment": {
+          "copy": 0.1092896174863388,
+          "modify": 0.0,
+          "mb": 0.8907103825136612,
+          "counts": [
+            40,
+            0,
+            326
+          ],
+          "total": 366
+        },
+        "generic": {
+          "copy": 0.11049723756906077,
+          "modify": 0.0,
+          "mb": 0.8895027624309392,
+          "counts": [
+            40,
+            0,
+            322
+          ],
+          "total": 362
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            334
+          ],
+          "total": 334
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            321
+          ],
+          "total": 321
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            353
+          ],
+          "total": 353
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            322
+          ],
+          "total": 322
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            333
+          ],
+          "total": 333
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            333
+          ],
+          "total": 333
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            327
+          ],
+          "total": 327
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            324
+          ],
+          "total": 324
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.88125,
+          "modify": 0.11875,
+          "mb": 0.0,
+          "counts": [
+            564,
+            76,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.875,
+          "modify": 0.125,
+          "mb": 0.0,
+          "counts": [
+            560,
+            80,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.8953125,
+          "modify": 0.1046875,
+          "mb": 0.0,
+          "counts": [
+            573,
+            67,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.840625,
+          "modify": 0.159375,
+          "mb": 0.0,
+          "counts": [
+            538,
+            102,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            322
+          ],
+          "total": 322
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            330
+          ],
+          "total": 330
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            333
+          ],
+          "total": 333
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            327
+          ],
+          "total": 327
+        }
+      }
+    ]
+  },
+  "MAPPO_balanced_8_Blind_Coupled_Safety_True": {
+    "mean_proportions": {
+      "engine": {
+        "copy": 0.3,
+        "modify": 0.3,
+        "mb": 0.4
+      },
+      "braking": {
+        "copy": 0.3,
+        "modify": 0.3,
+        "mb": 0.4
+      },
+      "infotainment": {
+        "copy": 0.3,
+        "modify": 0.3,
+        "mb": 0.4
+      },
+      "generic": {
+        "copy": 0.3,
+        "modify": 0.3,
+        "mb": 0.4
+      }
+    },
+    "per_seed": [
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            336
+          ],
+          "total": 336
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            339
+          ],
+          "total": 339
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            322
+          ],
+          "total": 322
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            314
+          ],
+          "total": 314
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            319
+          ],
+          "total": 319
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            344
+          ],
+          "total": 344
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            342
+          ],
+          "total": 342
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            309
+          ],
+          "total": 309
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0625,
+          "modify": 0.9375,
+          "mb": 0.0,
+          "counts": [
+            40,
+            600,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0625,
+          "modify": 0.9375,
+          "mb": 0.0,
+          "counts": [
+            40,
+            600,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0625,
+          "modify": 0.9375,
+          "mb": 0.0,
+          "counts": [
+            40,
+            600,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0625,
+          "modify": 0.9375,
+          "mb": 0.0,
+          "counts": [
+            40,
+            600,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            325
+          ],
+          "total": 325
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            330
+          ],
+          "total": 330
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            327
+          ],
+          "total": 327
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            337
+          ],
+          "total": 337
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            330
+          ],
+          "total": 330
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            322
+          ],
+          "total": 322
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            334
+          ],
+          "total": 334
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            321
+          ],
+          "total": 321
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            600,
+            40,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            600,
+            40,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            600,
+            40,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            600,
+            40,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      }
+    ]
+  },
+  "IPPO_balanced_8_Blind_Coupled_Safety_True": {
+    "mean_proportions": {
+      "engine": {
+        "copy": 0.4938,
+        "modify": 0.3074,
+        "mb": 0.1989
+      },
+      "braking": {
+        "copy": 0.4938,
+        "modify": 0.3071,
+        "mb": 0.1991
+      },
+      "infotainment": {
+        "copy": 0.4938,
+        "modify": 0.31,
+        "mb": 0.1963
+      },
+      "generic": {
+        "copy": 0.4938,
+        "modify": 0.3072,
+        "mb": 0.199
+      }
+    },
+    "per_seed": [
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.9375,
+          "mb": 0.0625,
+          "counts": [
+            0,
+            600,
+            40
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.9375,
+          "mb": 0.0625,
+          "counts": [
+            0,
+            600,
+            40
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.9375,
+          "mb": 0.0625,
+          "counts": [
+            0,
+            600,
+            40
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.9375,
+          "mb": 0.0625,
+          "counts": [
+            0,
+            600,
+            40
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            337
+          ],
+          "total": 337
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            341
+          ],
+          "total": 341
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            323
+          ],
+          "total": 323
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            320
+          ],
+          "total": 320
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.13636363636363635,
+          "mb": 0.8636363636363636,
+          "counts": [
+            0,
+            51,
+            323
+          ],
+          "total": 374
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.13368983957219252,
+          "mb": 0.8663101604278075,
+          "counts": [
+            0,
+            50,
+            324
+          ],
+          "total": 374
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.16231884057971013,
+          "mb": 0.8376811594202899,
+          "counts": [
+            0,
+            56,
+            289
+          ],
+          "total": 345
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.1349862258953168,
+          "mb": 0.8650137741046832,
+          "counts": [
+            0,
+            49,
+            314
+          ],
+          "total": 363
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.9375,
+          "modify": 0.0,
+          "mb": 0.0625,
+          "counts": [
+            600,
+            0,
+            40
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.9375,
+          "modify": 0.0,
+          "mb": 0.0625,
+          "counts": [
+            600,
+            0,
+            40
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.9375,
+          "modify": 0.0,
+          "mb": 0.0625,
+          "counts": [
+            600,
+            0,
+            40
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.9375,
+          "modify": 0.0,
+          "mb": 0.0625,
+          "counts": [
+            600,
+            0,
+            40
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      }
+    ]
+  },
+  "UNSHARED_IPPO_balanced_8_AgentID_Coupled_Safety_True": {
+    "mean_proportions": {
+      "engine": {
+        "copy": 0.2574,
+        "modify": 0.3654,
+        "mb": 0.3773
+      },
+      "braking": {
+        "copy": 0.5551,
+        "modify": 0.1158,
+        "mb": 0.3292
+      },
+      "infotainment": {
+        "copy": 0.3593,
+        "modify": 0.3999,
+        "mb": 0.2408
+      },
+      "generic": {
+        "copy": 0.4684,
+        "modify": 0.2003,
+        "mb": 0.3312
+      }
+    },
+    "per_seed": [
+      {
+        "engine": {
+          "copy": 0.5116696588868941,
+          "modify": 0.06104129263913824,
+          "mb": 0.4272890484739677,
+          "counts": [
+            285,
+            34,
+            238
+          ],
+          "total": 557
+        },
+        "braking": {
+          "copy": 0.5768535262206148,
+          "modify": 0.0,
+          "mb": 0.4231464737793852,
+          "counts": [
+            319,
+            0,
+            234
+          ],
+          "total": 553
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            469
+          ],
+          "total": 469
+        },
+        "generic": {
+          "copy": 0.5828779599271403,
+          "modify": 0.0,
+          "mb": 0.41712204007285975,
+          "counts": [
+            320,
+            0,
+            229
+          ],
+          "total": 549
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.4125,
+          "modify": 0.0,
+          "mb": 0.5875,
+          "counts": [
+            264,
+            0,
+            376
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.5,
+          "mb": 0.5,
+          "counts": [
+            0,
+            320,
+            320
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.5,
+          "modify": 0.5,
+          "mb": 0.0,
+          "counts": [
+            320,
+            320,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.5015673981191222,
+          "modify": 0.0,
+          "mb": 0.49843260188087773,
+          "counts": [
+            320,
+            0,
+            318
+          ],
+          "total": 638
+        },
+        "braking": {
+          "copy": 0.4694835680751174,
+          "modify": 0.03129890453834116,
+          "mb": 0.49921752738654146,
+          "counts": [
+            300,
+            20,
+            319
+          ],
+          "total": 639
+        },
+        "infotainment": {
+          "copy": 0.5015673981191222,
+          "modify": 0.0,
+          "mb": 0.49843260188087773,
+          "counts": [
+            320,
+            0,
+            318
+          ],
+          "total": 638
+        },
+        "generic": {
+          "copy": 0.5,
+          "modify": 0.46875,
+          "mb": 0.03125,
+          "counts": [
+            320,
+            300,
+            20
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            534
+          ],
+          "total": 534
+        },
+        "braking": {
+          "copy": 0.5526770293609672,
+          "modify": 0.0,
+          "mb": 0.4473229706390328,
+          "counts": [
+            320,
+            0,
+            259
+          ],
+          "total": 579
+        },
+        "infotainment": {
+          "copy": 0.5007824726134585,
+          "modify": 0.49921752738654146,
+          "mb": 0.0,
+          "counts": [
+            320,
+            319,
+            0
+          ],
+          "total": 639
+        },
+        "generic": {
+          "copy": 0.5470085470085471,
+          "modify": 0.0,
+          "mb": 0.452991452991453,
+          "counts": [
+            320,
+            0,
+            265
+          ],
+          "total": 585
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.5435203094777563,
+          "mb": 0.4564796905222437,
+          "counts": [
+            0,
+            281,
+            236
+          ],
+          "total": 517
+        },
+        "braking": {
+          "copy": 0.6015037593984962,
+          "modify": 0.0,
+          "mb": 0.39849624060150374,
+          "counts": [
+            320,
+            0,
+            212
+          ],
+          "total": 532
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.5350701402805611,
+          "mb": 0.4649298597194389,
+          "counts": [
+            0,
+            267,
+            232
+          ],
+          "total": 499
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            416
+          ],
+          "total": 416
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.548951048951049,
+          "mb": 0.45104895104895104,
+          "counts": [
+            0,
+            314,
+            258
+          ],
+          "total": 572
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.5536028119507909,
+          "mb": 0.44639718804920914,
+          "counts": [
+            0,
+            315,
+            254
+          ],
+          "total": 569
+        },
+        "infotainment": {
+          "copy": 0.5555555555555556,
+          "modify": 0.0,
+          "mb": 0.4444444444444444,
+          "counts": [
+            320,
+            0,
+            256
+          ],
+          "total": 576
+        },
+        "generic": {
+          "copy": 0.5545927209705372,
+          "modify": 0.03466204506065858,
+          "mb": 0.41074523396880414,
+          "counts": [
+            320,
+            20,
+            237
+          ],
+          "total": 577
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            640,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 0.9375,
+          "modify": 0.03125,
+          "mb": 0.03125,
+          "counts": [
+            600,
+            20,
+            20
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 0.03125,
+          "modify": 0.96875,
+          "mb": 0.0,
+          "counts": [
+            20,
+            620,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 0.5,
+          "modify": 0.5,
+          "mb": 0.0,
+          "counts": [
+            320,
+            320,
+            0
+          ],
+          "total": 640
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.5604203152364273,
+          "modify": 0.0,
+          "mb": 0.4395796847635727,
+          "counts": [
+            320,
+            0,
+            251
+          ],
+          "total": 571
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.5418118466898955,
+          "mb": 0.45818815331010454,
+          "counts": [
+            0,
+            311,
+            263
+          ],
+          "total": 574
+        },
+        "infotainment": {
+          "copy": 0.5039370078740157,
+          "modify": 0.49606299212598426,
+          "mb": 0.0,
+          "counts": [
+            320,
+            315,
+            0
+          ],
+          "total": 635
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            497
+          ],
+          "total": 497
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            640,
+            0,
+            0
+          ],
+          "total": 640
+        }
+      }
+    ]
+  },
+  "FP3O_balanced_12_Coupled_Safety_True": {
+    "mean_proportions": {
+      "engine": {
+        "copy": 0.3053,
+        "modify": 0.2012,
+        "mb": 0.4935
+      },
+      "braking": {
+        "copy": 0.3989,
+        "modify": 0.2235,
+        "mb": 0.3777
+      },
+      "infotainment": {
+        "copy": 0.3366,
+        "modify": 0.2941,
+        "mb": 0.3693
+      },
+      "generic": {
+        "copy": 0.212,
+        "modify": 0.2432,
+        "mb": 0.5448
+      }
+    },
+    "per_seed": [
+      {
+        "engine": {
+          "copy": 0.11516314779270634,
+          "modify": 0.0,
+          "mb": 0.8848368522072937,
+          "counts": [
+            60,
+            0,
+            461
+          ],
+          "total": 521
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.10968921389396709,
+          "mb": 0.8903107861060329,
+          "counts": [
+            0,
+            60,
+            487
+          ],
+          "total": 547
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            518
+          ],
+          "total": 518
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            505
+          ],
+          "total": 505
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            538
+          ],
+          "total": 538
+        },
+        "braking": {
+          "copy": 0.11363636363636363,
+          "modify": 0.0,
+          "mb": 0.8863636363636364,
+          "counts": [
+            60,
+            0,
+            468
+          ],
+          "total": 528
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 0.1147227533460803,
+          "mb": 0.8852772466539197,
+          "counts": [
+            0,
+            60,
+            463
+          ],
+          "total": 523
+        },
+        "generic": {
+          "copy": 0.11131725417439703,
+          "modify": 0.0,
+          "mb": 0.8886827458256029,
+          "counts": [
+            60,
+            0,
+            479
+          ],
+          "total": 539
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            960,
+            0,
+            0
+          ],
+          "total": 960
+        },
+        "braking": {
+          "copy": 0.9375,
+          "modify": 0.0,
+          "mb": 0.0625,
+          "counts": [
+            900,
+            0,
+            60
+          ],
+          "total": 960
+        },
+        "infotainment": {
+          "copy": 0.17395833333333333,
+          "modify": 0.8260416666666667,
+          "mb": 0.0,
+          "counts": [
+            167,
+            793,
+            0
+          ],
+          "total": 960
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.17916666666666667,
+          "mb": 0.8208333333333333,
+          "counts": [
+            0,
+            172,
+            788
+          ],
+          "total": 960
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            960,
+            0
+          ],
+          "total": 960
+        },
+        "braking": {
+          "copy": 0.06256517205422316,
+          "modify": 0.0,
+          "mb": 0.9374348279457768,
+          "counts": [
+            60,
+            0,
+            899
+          ],
+          "total": 959
+        },
+        "infotainment": {
+          "copy": 0.0625,
+          "modify": 0.9375,
+          "mb": 0.0,
+          "counts": [
+            60,
+            900,
+            0
+          ],
+          "total": 960
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            960,
+            0
+          ],
+          "total": 960
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            718
+          ],
+          "total": 718
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            890,
+            0
+          ],
+          "total": 890
+        },
+        "infotainment": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            898,
+            0
+          ],
+          "total": 898
+        },
+        "generic": {
+          "copy": 0.08403361344537816,
+          "modify": 0.0,
+          "mb": 0.9159663865546218,
+          "counts": [
+            60,
+            0,
+            654
+          ],
+          "total": 714
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            518
+          ],
+          "total": 518
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 0.0,
+          "mb": 1.0,
+          "counts": [
+            0,
+            0,
+            532
+          ],
+          "total": 532
+        },
+        "infotainment": {
+          "copy": 0.11627906976744186,
+          "modify": 0.0,
+          "mb": 0.8837209302325582,
+          "counts": [
+            60,
+            0,
+            456
+          ],
+          "total": 516
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.11538461538461539,
+          "mb": 0.8846153846153846,
+          "counts": [
+            0,
+            60,
+            460
+          ],
+          "total": 520
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.074719800747198,
+          "mb": 0.925280199252802,
+          "counts": [
+            0,
+            60,
+            743
+          ],
+          "total": 803
+        },
+        "braking": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            955,
+            0
+          ],
+          "total": 955
+        },
+        "infotainment": {
+          "copy": 0.07614213197969544,
+          "modify": 0.0,
+          "mb": 0.9238578680203046,
+          "counts": [
+            60,
+            0,
+            728
+          ],
+          "total": 788
+        },
+        "generic": {
+          "copy": 0.925,
+          "modify": 0.075,
+          "mb": 0.0,
+          "counts": [
+            888,
+            72,
+            0
+          ],
+          "total": 960
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.9375,
+          "modify": 0.0,
+          "mb": 0.0625,
+          "counts": [
+            900,
+            0,
+            60
+          ],
+          "total": 960
+        },
+        "braking": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            960,
+            0,
+            0
+          ],
+          "total": 960
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            960,
+            0,
+            0
+          ],
+          "total": 960
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 0.0625,
+          "mb": 0.9375,
+          "counts": [
+            0,
+            60,
+            900
+          ],
+          "total": 960
+        }
+      },
+      {
+        "engine": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            960,
+            0,
+            0
+          ],
+          "total": 960
+        },
+        "braking": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            900,
+            60,
+            0
+          ],
+          "total": 960
+        },
+        "infotainment": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            900,
+            60,
+            0
+          ],
+          "total": 960
+        },
+        "generic": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            960,
+            0,
+            0
+          ],
+          "total": 960
+        }
+      },
+      {
+        "engine": {
+          "copy": 0.0,
+          "modify": 0.9375,
+          "mb": 0.0625,
+          "counts": [
+            0,
+            900,
+            60
+          ],
+          "total": 960
+        },
+        "braking": {
+          "copy": 0.9375,
+          "modify": 0.0625,
+          "mb": 0.0,
+          "counts": [
+            900,
+            60,
+            0
+          ],
+          "total": 960
+        },
+        "infotainment": {
+          "copy": 1.0,
+          "modify": 0.0,
+          "mb": 0.0,
+          "counts": [
+            960,
+            0,
+            0
+          ],
+          "total": 960
+        },
+        "generic": {
+          "copy": 0.0,
+          "modify": 1.0,
+          "mb": 0.0,
+          "counts": [
+            0,
+            960,
+            0
+          ],
+          "total": 960
+        }
+      }
+    ]
   }
 }
