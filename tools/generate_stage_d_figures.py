@@ -57,6 +57,91 @@ ALGO_STYLE = {
 }
 
 
+def make_fig0_architecture() -> None:
+    """Publication-grade system & 5-regime parameter-sharing diagram."""
+    from matplotlib.patches import FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.1))
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(0, 4.1)
+    ax.axis("off")
+
+    def box(x, y, w, h, title, body, fc="#ffffff", ec="#111111", lw=1.2, title_col="#111111"):
+        p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.06,rounding_size=0.08",
+                           facecolor=fc, edgecolor=ec, linewidth=lw)
+        ax.add_patch(p)
+        ax.text(x + w / 2, y + h - 0.22, title, ha="center", va="top",
+                fontsize=8.5, fontweight="bold", color=title_col)
+        if body:
+            ax.text(x + w / 2, y + h / 2 - 0.12, body, ha="center", va="center",
+                    fontsize=7.3, color="#333333", linespacing=1.25)
+
+    def arrow(x1, y1, x2, y2, lbl=""):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle="-|>,head_width=0.18,head_length=0.25",
+                                    color="#222222", lw=1.1))
+        if lbl:
+            ax.text((x1 + x2) / 2, (y1 + y2) / 2 + 0.09, lbl, ha="center", va="bottom",
+                    fontsize=7.0, color="#444444", fontweight="bold")
+
+    # Left: Five-Regime Spectrum
+    box(0.15, 2.35, 3.05, 1.55, "5-Regime Parameter-Sharing Spectrum",
+        "1. IPPO: Shared backbone + 1 head, local V\n"
+        "2. MAPPO: Shared backbone + 1 head, global V(s)\n"
+        "3. FP3O-PPS: Shared backbone + 4 type heads\n"
+        "4. SePS: 4 type-isolated backbones + heads\n"
+        "5. Unshared IPPO: N private nets (agent_id)",
+        fc="#f7f9fc", ec="#0072B2", lw=1.3, title_col="#0072B2")
+
+    # Bottom Left: Observations & Masking
+    box(0.15, 0.25, 3.05, 1.65, "PettingZoo Parallel Observations",
+        "• Block mask m_i (B=16) + invalid-action mask\n"
+        "• Memory headroom & stochastic latency\n"
+        "• Death masking for finished ECUs\n"
+        "• Type one-hot τ_i ∈ R^4 / Agent ID e_i ∈ R^N",
+        fc="#ffffff", ec="#333333")
+
+    arrow(1.67, 1.93, 1.67, 2.32, "o_{i,t}")
+
+    # Middle: Supervisory Safety Shield & Coupled Gateway
+    box(3.85, 2.35, 3.10, 1.55, "Supervisory Safety Shield (REV-11)",
+        "Check Σ ΔM_i ≤ α(0.85·M_budget − M_curr)\n"
+        "Iterative projection of highest-ΔM ECUs\n"
+        "to safe fallback (α=0.5) → shielded=True\n"
+        "(Unshielded M > M_limit → crash=True, −20)",
+        fc="#fff8f2", ec="#D55E00", lw=1.3, title_col="#D55E00")
+
+    box(3.85, 0.25, 3.10, 1.65, "25 Mbps Coupled Gateway (REV-09)",
+        "Shared downlink bandwidth contention\n"
+        "Effective TX scales with Σ bytes(a_{i,t})\n"
+        "Per-ECU cost multipliers μ(τ_i, u_i):\n"
+        "Engine/Braking → MB | Infotain → Copy",
+        fc="#ffffff", ec="#333333")
+
+    arrow(3.23, 3.12, 3.82, 3.12, "a_{i,t}")
+    arrow(5.40, 2.32, 5.40, 1.93, "safe a'_{i,t}")
+
+    # Right: Shapley & Statistical Battery
+    box(7.55, 2.35, 2.80, 1.55, "Shapley Credit Assignment",
+        "Exact (N≤4, 4!=24 perms, 0.565 ms)\n"
+        "MC (N≥8, M=10 perms, 1.290 ms)\n"
+        "Marginal φ_i = E[v(S∪{i}) − v(S)]\n"
+        "→ VecNormalize(VecMonitor)",
+        fc="#f3faf7", ec="#009E73", lw=1.3, title_col="#009E73")
+
+    box(7.55, 0.25, 2.80, 1.65, "PPO Update & Eval Battery",
+        "Clipped PPO (lr=3e-4, 100k steps)\n"
+        "10 seeds/config (410 total runs)\n"
+        "IQM, 10k Boot CI, TOST, CP CI\n"
+        "χ² / JSD Action Divergence",
+        fc="#ffffff", ec="#333333")
+
+    arrow(6.98, 1.08, 7.52, 3.05, "costs")
+    arrow(8.95, 2.32, 8.95, 1.93, "r_{i,t}")
+
+    _save_fig(fig, "fig0_architecture")
+
+
 def _save_fig(fig: plt.Figure, stem: str) -> None:
     pdf_path = FIG_DIR / f"{stem}.pdf"
     png_path = FIG_DIR / f"{stem}.png"
@@ -317,6 +402,7 @@ def main() -> None:
     reg_runs = reg if isinstance(reg, list) else reg["runs"]
     stage_c = json.loads((ROOT / "results" / "stage_c_evals.json").read_text(encoding="utf-8"))
 
+    make_fig0_architecture()
     make_fig1_learning_and_entropy()
     make_fig2_scaling_and_factorial(stats_rep)
     make_fig3_action_divergence(actions_data, stats_rep)
