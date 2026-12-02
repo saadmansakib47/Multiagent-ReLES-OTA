@@ -134,5 +134,67 @@
       "steps": 490,
       "ms_per_step": 1.29
     }
+  },
+  "zero_shot_ood": {
+    "safety_heavy_8": {
+      "FP3O": {
+        "n_seeds": 10,
+        "mean_return": -295.89,
+        "std_return": 159.34,
+        "mean_payload_cost": 250482.2,
+        "shield_rate": 0.2496
+      },
+      "MAPPO": {
+        "n_seeds": 10,
+        "mean_return": -207.0,
+        "std_return": 218.32,
+        "mean_payload_cost": 186019.8,
+        "shield_rate": 0.2406
+      },
+      "IPPO": {
+        "n_seeds": 10,
+        "mean_return": -81.4,
+        "std_return": 177.32,
+        "mean_payload_cost": 128667.2,
+        "shield_rate": 0.0798
+      },
+      "SEPS": {
+        "n_seeds": 10,
+        "mean_return": -156.53,
+        "std_return": 151.24,
+        "mean_payload_cost": 186523.4,
+        "shield_rate": 0.0501
+      }
+    },
+    "infotainment_heavy_8": {
+      "FP3O": {
+        "n_seeds": 10,
+        "mean_return": -262.39,
+        "std_return": 228.39,
+        "mean_payload_cost": 219487.7,
+        "shield_rate": 0.2408
+      },
+      "MAPPO": {
+        "n_seeds": 10,
+        "mean_return": -213.24,
+        "std_return": 256.31,
+        "mean_payload_cost": 186024.1,
+        "shield_rate": 0.2405
+      },
+      "IPPO": {
+        "n_seeds": 10,
+        "mean_return": -70.14,
+        "std_return": 193.0,
+        "mean_payload_cost": 128667.2,
+        "shield_rate": 0.0798
+      },
+      "SEPS": {
+        "n_seeds": 10,
+        "mean_return": -136.78,
+        "std_return": 184.7,
+        "mean_payload_cost": 172866.7,
+        "shield_rate": 0.0709
+      }
+    }
   }
 }
