@@ -48,5 +48,21 @@ Evaluated across **200 episodes per algorithm** (`10` trained seeds $\times$ `20
 
 ## 4. Zero-Shot OOD Generalization (`balanced_8` $\to$ Asymmetric Presets, `REV-01/03`)
 
-- **Command to execute**: `python -u tools/run_stage_c_evals.py --only ood`
-- **Status**: *Pending* (evaluates 80 saved `balanced_8` models across `safety_heavy_8` and `infotainment_heavy_8`).
+All `balanced_8` models (`10` seeds $\times$ `20` episodes = `200` episodes per cell) were evaluated **zero-shot without retraining** on unseen asymmetric fleet compositions:
+
+| Target OOD Preset | Algorithm | `n_seeds` | Zero-Shot Return $\pm$ SD | Payload (B) | Shield Rate | In-Dist. Trained Baseline |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `safety_heavy_8` | **`IPPO`** | `10` | **`-81.40 ± 177.32`** | `128,667.2` | `7.98%` | `-73.21` |
+| `safety_heavy_8` | `SePS` | `10` | `-156.53 ± 151.24` | `186,523.4` | `5.01%` | `-221.33` |
+| `safety_heavy_8` | `MAPPO` | `10` | `-207.00 ± 218.32` | `186,019.8` | `24.06%` | `-261.00` |
+| `safety_heavy_8` | `FP3O` | `10` | `-295.89 ± 159.34` | `250,482.2` | `24.96%` | `-234.09` |
+| `infotainment_heavy_8` | **`IPPO`** | `10` | **`-70.14 ± 193.00`** | `128,667.2` | `7.98%` | `-116.41` |
+| `infotainment_heavy_8` | `SePS` | `10` | `-136.78 ± 184.70` | `172,866.7` | `7.09%` | `-139.65` |
+| `infotainment_heavy_8` | `MAPPO` | `10` | `-213.24 ± 256.31` | `186,024.1` | `24.05%` | `-418.42` |
+| `infotainment_heavy_8` | `FP3O` | `10` | `-262.39 ± 228.39` | `219,487.7` | `24.08%` | `-331.57` |
+
+### Key Takeaway
+- **Type-conditioned & shared architectures transfer cleanly zero-shot (`REV-03`)**: `IPPO` and `SePS` trained on `balanced_8` retain near-identical (or better) returns on both `safety_heavy_8` and `infotainment_heavy_8` without retraining (`-81.40` / `-70.14` for `IPPO`; `-156.53` / `-136.78` for `SePS`).
+- Even `MAPPO` and `FP3O` generalize better from `balanced_8` to `infotainment_heavy_8` (`-213.24`, `-262.39`) than policies trained directly on `infotainment_heavy_8` (`-418.42`, `-331.57`), because balanced training prevents single-class gradient skew.
+- Conversely, `Unshared IPPO` is bound to `agent_id` slots and cannot generalize zero-shot to arbitrary fleet compositions.
+
