@@ -78,11 +78,33 @@ Automotive Over-the-Air (OTA) firmware updating is a constrained cyber-physical 
 % ==============================================================================
 \section{Empirical Results \& Ablations}
 % ==============================================================================
-% TODO (Stage D Step 2+):
-% - Table 1: Batch 1 (2x2 factorial at N=4) + Batch 2 (N=8, N=12) IQM & Bootstrap CIs
-% - Figure 1: Raw learning curves & entropy diagnostics (REV-08, REV-13, REV-15)
-% - Figure 2: Per-ECU-type action distribution histograms & chi2/JSD proof (REV-10)
-% - Table 2: Stage C ablations — Heuristics (random, sequential, greedy), Zero-shot OOD, Unshielded crashes (REV-03, REV-08, REV-11, REV-12)
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_raw_learning_and_entropy.pdf}
+\caption{Raw training episode return (a) and policy entropy decay in nats (b) on \textit{balanced\_8} ($10$ seeds, $95\%$ CI shaded).}
+\label{fig:learning_entropy}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_scaling_and_factorial.pdf}
+\caption{Interquartile Mean (IQM $\pm 95\%$ bootstrap CI) across the $2\times2$ confound factorial at $N=4$ (a) and fleet scaling across $N=4, 8, 12$ and asymmetric compositions (b).}
+\label{fig:scaling_factorial}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_action_divergence.pdf}
+\caption{Per-ECU-type operation proportions on \textit{balanced\_8} ($200$ episodes/regime). FP3O-PPS and SePS exhibit strong $\chi^2$/JSD specialization, whereas IPPO remains type-invariant.}
+\label{fig:action_div}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_payload_and_shield.pdf}
+\caption{Mean fleet payload cost in KB (a) and supervisory shield intervention rate in \% (b) across balanced fleets, with unshielded $N=4$ crash rates annotated.}
+\label{fig:payload_shield}
+\end{figure}
 
 % ==============================================================================
 \section{Discussion, Limitations \& Conclusion}

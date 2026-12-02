@@ -233,7 +233,7 @@ Infotainment & 0.6 & 1.0 & 1.5\\
 Generic & 1.0 & 1.0 & 1.0\\
 \bottomrule
 \end{tabular}
-\caption{Operation-specific cost multipliers used to induce controlled qualitative policy conflict. Values below one reduce the relative cost of an operation for that ECU type.}
+\caption{Per-ECU operation cost multipliers ($\text{Copy}, \text{Modify}, \text{MB}$).}
 \label{tab:multipliers}
 \end{table}
 
@@ -386,7 +386,7 @@ MAPPO & Yes & Yes\\
 FP3O & Yes & Yes\\
 \bottomrule
 \end{tabular}
-\caption{Primary $2\times3$ factorial design. ``Blind'' removes the semantic ECU-type vector; ``Type-conditioned'' supplies the four-dimensional ECU-type representation.}
+\caption{Primary factorial conditioning design across parameter-sharing regimes.}
 \label{tab:matrix}
 \end{table}
 
@@ -430,7 +430,7 @@ FP3O & Blind & -213.64 & 69.75 & 64.68 & 131,782.3\\
 FP3O & Type & -102.20 & 113.58 & \textbf{13.82} & 106,121.9\\
 \bottomrule
 \end{tabular}
-\caption{Authoritative coupled-channel factorial benchmark: five seeds, 100,353 timesteps per seed, four agents, 16 blocks per agent, and a 25 Mbps shared gateway. CI values are half-widths. Higher return (less negative) is better; lower shield intervention and payload are better.}
+\caption{Coupled-channel benchmark ($N=4$, $10$ seeds, $25$\,Mbps gateway). Higher return and lower payload/shield rate are better.}
 \label{tab:coupled}
 \end{table}
 
@@ -523,7 +523,7 @@ FP3O Blind & $\approx16.71$\\
 FP3O Type-conditioned & $\approx16.71$\\
 \bottomrule
 \end{tabular}
-\caption{Long-horizon coupled-channel validation after 2,000,897 timesteps per configuration. Values indicate the empirical reward ceiling observed in the project runs.}
+\caption{Long-horizon coupled-channel validation ($2{,}000{,}897$ timesteps).}
 \label{tab:longhorizon}
 \end{table}
 
@@ -711,7 +711,7 @@ GAE $\lambda$ & 0.95\\
 Clip range & 0.2\\
 \bottomrule
 \end{tabular}
-\caption{Primary experimental configuration synthesized from the updated research manuscript and the maintained repository.}
+\caption{Primary experimental hyperparameters and environment configuration.}
 \label{tab:repro}
 \end{table}
 
