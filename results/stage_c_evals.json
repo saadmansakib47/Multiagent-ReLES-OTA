@@ -1,0 +1,138 @@
+{
+  "heuristics": {
+    "balanced_4": {
+      "random": {
+        "mean_return": -1901.13,
+        "std_return": 211.66,
+        "mean_payload_cost": 126598.5,
+        "shield_rate": 0.0056
+      },
+      "sequential": {
+        "mean_return": 16.71,
+        "std_return": 4.75,
+        "mean_payload_cost": 38335.4,
+        "shield_rate": 0.0
+      },
+      "greedy": {
+        "mean_return": -146.09,
+        "std_return": 6.74,
+        "mean_payload_cost": 132096.6,
+        "shield_rate": 0.3421
+      }
+    },
+    "balanced_8": {
+      "random": {
+        "mean_return": -3882.74,
+        "std_return": 244.15,
+        "mean_payload_cost": 258896.7,
+        "shield_rate": 0.0005
+      },
+      "sequential": {
+        "mean_return": 33.36,
+        "std_return": 6.2,
+        "mean_payload_cost": 76534.3,
+        "shield_rate": 0.0
+      },
+      "greedy": {
+        "mean_return": -296.63,
+        "std_return": 18.5,
+        "mean_payload_cost": 283303.3,
+        "shield_rate": 0.3145
+      }
+    },
+    "balanced_12": {
+      "random": {
+        "mean_return": -5779.14,
+        "std_return": 294.51,
+        "mean_payload_cost": 405303.9,
+        "shield_rate": 0.0001
+      },
+      "sequential": {
+        "mean_return": 49.33,
+        "std_return": 7.9,
+        "mean_payload_cost": 115182.5,
+        "shield_rate": 0.0
+      },
+      "greedy": {
+        "mean_return": -447.43,
+        "std_return": 19.63,
+        "mean_payload_cost": 438110.7,
+        "shield_rate": 0.2972
+      }
+    },
+    "safety_heavy_8": {
+      "random": {
+        "mean_return": -3868.63,
+        "std_return": 244.67,
+        "mean_payload_cost": 258896.7,
+        "shield_rate": 0.0005
+      },
+      "sequential": {
+        "mean_return": 29.77,
+        "std_return": 6.23,
+        "mean_payload_cost": 76534.3,
+        "shield_rate": 0.0
+      },
+      "greedy": {
+        "mean_return": -371.71,
+        "std_return": 12.33,
+        "mean_payload_cost": 293378.3,
+        "shield_rate": 0.5911
+      }
+    },
+    "infotainment_heavy_8": {
+      "random": {
+        "mean_return": -3906.85,
+        "std_return": 244.18,
+        "mean_payload_cost": 258896.7,
+        "shield_rate": 0.0005
+      },
+      "sequential": {
+        "mean_return": 41.16,
+        "std_return": 5.65,
+        "mean_payload_cost": 76534.3,
+        "shield_rate": 0.0
+      },
+      "greedy": {
+        "mean_return": -99.84,
+        "std_return": 8.5,
+        "mean_payload_cost": 189922.2,
+        "shield_rate": 0.0
+      }
+    }
+  },
+  "unshielded_crashes": {
+    "FP3O": {
+      "total_episodes": 200,
+      "crashed_episodes": 0,
+      "crash_rate": 0.0,
+      "mean_return": -34.29
+    },
+    "MAPPO": {
+      "total_episodes": 200,
+      "crashed_episodes": 20,
+      "crash_rate": 0.1,
+      "mean_return": -36.58
+    },
+    "IPPO": {
+      "total_episodes": 200,
+      "crashed_episodes": 0,
+      "crash_rate": 0.0,
+      "mean_return": -22.25
+    }
+  },
+  "shapley_timing": {
+    "balanced_4": {
+      "n_agents": 4,
+      "method": "exact_24_perms",
+      "steps": 490,
+      "ms_per_step": 0.565
+    },
+    "balanced_8": {
+      "n_agents": 8,
+      "method": "mc_10_perms",
+      "steps": 490,
+      "ms_per_step": 1.29
+    }
+  }
+}
