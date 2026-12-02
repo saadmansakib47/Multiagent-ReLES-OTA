@@ -1,0 +1,98 @@
+% !TeX program = pdflatex
+% ==============================================================================
+% AMI 2027 Manuscript Template (Springer LNCS / CCIS One-Column Format)
+% Target Venue: 1st International Conference on Autonomous Machine Intelligence
+% Page Limit  : 12–15 pages (full paper, inclusive of figures, tables & refs)
+% Review Mode : Double-blind (keep authors anonymized until camera-ready)
+% ==============================================================================
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Parameter Sharing vs. Specialization in Safety-Constrained Heterogeneous Automotive OTA Scheduling: An Empirical Study}
+\titlerunning{Parameter Sharing vs. Specialization in Automotive OTA}
+
+% Double-blind submission: keep anonymous for CMT review.
+% Camera-ready authors: Mahmudul Islam Mahin, Saadman Sakib, Mohtasim Dipto, Kamrul Hasan (IUT).
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous et al.}
+\institute{Anonymous Institution(s) \\
+\email{anonymous@example.edu}}
+
+\maketitle
+
+\begin{abstract}
+Automotive Over-the-Air (OTA) firmware updating is a constrained cyber-physical scheduling problem in which heterogeneous Electronic Control Units (ECUs) select firmware blocks and update operations (\textit{Copy}, \textit{Modify}, or \textit{Modify+Backup}) under strict memory budgets and a contested wireless gateway. We present MA-ReLES-OTA, a cooperative multi-agent reinforcement learning (MARL) benchmark modeling a 25\,Mbps coupled gateway, stochastic latency, death masking, Shapley credit assignment, and a projection-based supervisory safety shield. Across 41 configurations and 410 trained seeds ($10$ seeds each, $100{,}000$ steps/seed), we systematically evaluate five parameter-sharing regimes under an identical clipped-PPO update rule: fully shared decentralized IPPO, centralized-critic MAPPO, FP3O-style Partial Parameter Sharing (FP3O-PPS), type-isolated SePS, and completely unshared IPPO. By pairing a $2\times2$ factorial confound isolation at $N=4$ with non-bijective fleets ($N=8, 12$, \textit{safety-heavy}, \textit{infotainment-heavy}) and statistical rigor (IQM, $10{,}000$-sample bootstrap CIs, TOST, Clopper--Pearson bounds, and $\chi^2$/JSD action-divergence tests), we uncover a decisive sample-efficiency versus specialization trade-off. Although FP3O-PPS and SePS learn strongly divergent per-ECU-type policies ($\chi^2 = 985$--$7946, p \approx 0$), full-sharing IPPO outperforms FP3O-PPS across every non-bijective $N=8$ and $N=12$ fleet ($p \le 0.043$, Hedges' $|g| \in [0.93, 1.09]$) with $\sim 4\times$ lower shield intervention ($\approx 8\%$) and $35$--$42\%$ smaller payloads, while unshared IPPO collapses with scale ($-108.56 \to -446.49$). We further demonstrate zero-shot out-of-distribution transfer of IPPO and SePS, quantify a $10.0\%$ physical crash rate in unshielded MAPPO, and benchmark against non-learning heuristics.
+
+\keywords{Multi-Agent Reinforcement Learning \and Parameter Sharing \and Automotive Over-the-Air Updates \and Safety Shield \and Heterogeneous Agents.}
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+% TODO (Stage D): Align intro citations (REV-16), motivate SDV OTA scheduling,
+% state the 5-regime empirical question, and summarize balanced contributions.
+
+% ==============================================================================
+\section{Related Work}
+% ==============================================================================
+% TODO (Stage D):
+% - ReLES-OTA SARL baseline & automotive OTA scheduling (REV-09, REV-16)
+% - Parameter sharing & agent indication: Terry et al. nuanced framing (REV-03)
+% - Heterogeneous MARL: FP3O-PPS (REV-05), SePS (Christianos et al., 2021), MAPPO death masking (Yu et al., 2022) (REV-15)
+% - Safe RL & supervisory action projection (Alshiekh et al., 2018; drop informal CBF claims per REV-11)
+
+% ==============================================================================
+\section{MA-ReLES-OTA Environment \& Formalism}
+% ==============================================================================
+% TODO (Stage D):
+% - Formal Dec-POMDP tuple (S, {O_i}, {A_i}, P, R, gamma) (REV-09)
+% - Reconcile differences vs. single-agent ReLES-OTA (synthetic blocks, coupled 25 Mbps channel) (REV-09)
+% - Explicit base costs & per-ECU-type operation multipliers (REV-10)
+% - Projection-based supervisory safety shield & alpha=0.5 headroom rule (REV-11)
+% - Exact vs. Monte Carlo Shapley coalition value function v(S) (REV-12)
+
+% ==============================================================================
+\section{Five-Regime Parameter-Sharing Spectrum}
+% ==============================================================================
+% TODO (Stage D):
+% - IPPO, MAPPO, FP3O-PPS (stock SB3 PPO + shared backbone + type heads, REV-05),
+%   SePS (4 type-isolated backbones, REV-04), Unshared IPPO (N private networks, REV-04)
+% - Confound isolation: N=4 1:1 bijection vs. N=8,12 non-bijective fleets (REV-01, REV-02)
+
+% ==============================================================================
+\section{Experimental Protocol \& Statistical Battery}
+% ==============================================================================
+% TODO (Stage D):
+% - 41 configurations x 10 seeds = 410 seeds; VecNormalize(VecMonitor(env)) vs. raw eval return (REV-06, REV-08)
+% - IQM, 10k Bootstrap CIs, Welch's t / Mann-Whitney U / Holm-Bonferroni, TOST, Clopper-Pearson CIs (REV-07)
+% - Chi-square & Jensen-Shannon divergence for per-ECU-type specialization (REV-10)
+
+% ==============================================================================
+\section{Empirical Results \& Ablations}
+% ==============================================================================
+% TODO (Stage D Step 2+):
+% - Table 1: Batch 1 (2x2 factorial at N=4) + Batch 2 (N=8, N=12) IQM & Bootstrap CIs
+% - Figure 1: Raw learning curves & entropy diagnostics (REV-08, REV-13, REV-15)
+% - Figure 2: Per-ECU-type action distribution histograms & chi2/JSD proof (REV-10)
+% - Table 2: Stage C ablations — Heuristics (random, sequential, greedy), Zero-shot OOD, Unshielded crashes (REV-03, REV-08, REV-11, REV-12)
+
+% ==============================================================================
+\section{Discussion, Limitations \& Conclusion}
+% ==============================================================================
+% TODO (Stage D):
+% - Sample-efficiency vs. specialization trade-off under coupled congestion
+% - Honest comparison vs. Copy-only sequential scheduler & payload gap (REV-12, REV-14)
+% - Summary of practical takeaways for safety-constrained vehicular MARL
+
+\bibliographystyle{splncs04}
+\bibliography{citations}
+
+\end{document}

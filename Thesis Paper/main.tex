@@ -9,8 +9,8 @@
 \usepackage{graphicx}
 \emergencystretch=3em
 
-% Complete thesis title. Kept aligned with the approved IUT thesis title.
-\title{Beyond Naive Parameter Sharing : A Disentangled-Head MARL Architecture for Bandwidth Constrained Vehicular OTA Updates}
+% Complete thesis title. Calibrated to Stage B/C empirical findings (REV-14).
+\title{Parameter Sharing vs. Specialization in Safety-Constrained Heterogeneous Automotive OTA Scheduling: An Empirical Study}
 
 \addauthor{Mahmudul Islam Mahin}{210042140}
 \addauthor{Saadman Sakib}{210042165}
@@ -49,8 +49,11 @@
     \abbr{IPPO}{Independent Proximal Policy Optimization}
     \abbr{MAPPO}{Multi-Agent Proximal Policy Optimization}
     \abbr{FP3O}{FP3O-style Partial Parameter Sharing (Shared-Backbone Multi-Head PPO)}
+    \abbr{PPS}{Partial Parameter Sharing}
+    \abbr{SePS}{Selective Parameter Sharing}
     \abbr{CTDE}{Centralized Training, Decentralized Execution}
-    \abbr{CBF}{Control Barrier Function}
+    \abbr{IQM}{Interquartile Mean}
+    \abbr{TOST}{Two One-Sided Tests}
     \abbr{UDS}{Unified Diagnostic Services}
     \abbr{MB}{Modify+Backup / Multi-Base update operation}
     \abbr{KL}{Kullback--Leibler divergence}
@@ -67,11 +70,11 @@ Finally, we thank our families and friends for their continuous support througho
 \end{acknowledgement}
 
 \begin{abstract}
-Automotive Over-the-Air (OTA) firmware updating is a constrained scheduling problem in which heterogeneous Electronic Control Units (ECUs) must be updated without exceeding device-memory limits while sharing a communication gateway whose available bandwidth may fluctuate and become contested. This thesis extends the single-agent ReLES-OTA formulation into MA-ReLES-OTA, a cooperative multi-agent reinforcement learning (MARL) environment in which each ECU is an agent that selects both a firmware block and an update operation. The environment uses a PettingZoo Parallel API, invalid-action masking, stochastic channel latency, death masking, a rule-based safety shield inspired by safe reinforcement learning and Control Barrier Function principles, and Shapley-valued credit assignment.
+Automotive Over-the-Air (OTA) firmware updating is a constrained cyber-physical scheduling problem in which heterogeneous Electronic Control Units (ECUs) must select firmware blocks and update operations (\textit{Copy}, \textit{Modify}, or \textit{Modify+Backup}) without violating memory headroom while sharing a contested wireless gateway. Extending the single-agent ReLES-OTA framework, this work presents MA-ReLES-OTA, a PettingZoo Parallel multi-agent benchmark featuring stochastic channel latency, a 25\,Mbps coupled gateway bottleneck, death masking, Shapley-valued credit assignment, and a projection-based supervisory safety shield.
 
-The main research question is whether heterogeneous ECU roles require explicit policy specialization, or whether a shared policy conditioned on semantic ECU type is sufficient. The study progresses from a single-agent baseline through homogeneous and genuinely heterogeneous fleets, an agent-identity confound, and finally a coupled-channel benchmark in which all transmitting ECUs compete for a shared 25 Mbps gateway. The authoritative coupled-channel experiment evaluates IPPO, MAPPO, and FP3O in a $2\times3$ architecture-by-conditioning design using five seeds and 100,353 training timesteps per run. IPPO without type conditioning obtains the highest mean return ($-85.27\pm173.39$), while FP3O with type conditioning obtains $-102.20\pm113.58$ and the lowest safety-shield intervention rate (13.82\%). The return difference between these two configurations is not statistically significant at the reported sample size, so the result is not interpreted as proof of superiority. Instead, the principal observation is a directional architecture-by-conditioning interaction: type conditioning reduces the return of IPPO by 27.4 points and MAPPO by 52.2 points, but improves FP3O by 111.44 points. We call this behavioral pattern \emph{Representation Interference}, while explicitly noting that gradients are not directly measured and therefore a gradient-level mechanism is not established.
+Rather than assuming explicit policy specialization universally dominates, we conduct a 41-configuration, 410-seed empirical investigation ($10$ seeds per configuration, $100{,}000$ training timesteps per seed) across five parameter-sharing regimes trained under an identical clipped-PPO update rule: fully shared decentralized \abbr{IPPO}, fully shared centralized-critic \abbr{MAPPO}, \abbr{FP3O}-style Partial Parameter Sharing (\abbr{PPS}) with per-ECU-type actor heads, type-isolated \abbr{SePS}, and completely unshared \abbr{IPPO}. To eliminate the $N=4$ bijective confound between agent index and ECU type, we execute a $2\times2$ factorial design ($\{\text{Agent ID: On/Off}\} \times \{\text{Type: On/Off}\}$) at $N=4$ alongside non-bijective balanced ($N=8, 12$) and asymmetric (\textit{safety-heavy}, \textit{infotainment-heavy}) fleets, evaluated with Interquartile Mean (\abbr{IQM}), $10{,}000$-sample bootstrap confidence intervals, Two One-Sided Tests (\abbr{TOST}), and Clopper--Pearson collapse bounds.
 
-A complementary 2,000,897-timestep validation shows that all six coupled-channel configurations eventually approach an empirical reward ceiling near 16.71. Thus, the 100k experiment is interpreted primarily as an early-training and safety-behavior benchmark rather than as a claim about the final attainable return. The thesis also documents why a raw per-agent identifier is an invalid substitute for semantic role conditioning: it can let a nominally shared policy memorize individual agents. Overall, the evidence supports a qualified conclusion: semantic type conditioning is powerful in isolated settings, while explicit FP3O-style specialization becomes substantially more useful for reducing safety-shield dependence when heterogeneous agents interact through a genuinely shared communication bottleneck. Further seeds, gradient-level diagnostics, and higher-fidelity automotive traces are required before making deployment-level claims.
+Our results reveal a clear sample-efficiency versus specialization trade-off. Contingency $\chi^2$ and Jensen--Shannon divergence tests confirm that \abbr{FP3O-PPS} ($\chi^2 = 1278$--$4455, p \approx 0$) and \abbr{SePS} ($\chi^2 = 985$--$7946, p \approx 0$) learn strongly divergent per-ECU-type behaviors, whereas \abbr{IPPO} and \abbr{MAPPO} remain type-invariant ($\chi^2 < 3.7$). Yet under 25\,Mbps coupled congestion, full-sharing \abbr{IPPO} achieves the highest returns across all non-bijective $N=8$ and $N=12$ fleets ($-76.55$ vs.\ $-285.42$ for \abbr{FP3O-PPS} on \textit{balanced\_8}, Welch $p=0.023$, Hedges' $g=-1.06$; $-149.96$ vs.\ $-465.23$ on \textit{balanced\_12}, $p=0.021$, $g=-1.09$) with $\sim 4\times$ lower safety-shield intervention ($\approx 8\%$ vs.\ $26$--$36\%$) and $35$--$42\%$ smaller payloads. Fully unshared \abbr{IPPO} collapses with fleet scale ($-108.56 \to -446.49$), confirming that parameter sharing is essential, while \abbr{IPPO} and \abbr{SePS} transfer zero-shot to unseen asymmetric fleets ($-81.40$ and $-70.14$ for \abbr{IPPO}). Finally, we benchmark against non-learning heuristics (finding that a \textit{Copy}-only sequential rule achieves $+16.71$ to $+49.33$) and an unshielded ablation (exposing a $10.0\%$ physical crash rate in unshielded \abbr{MAPPO}), providing a calibrated foundation for safety-constrained automotive MARL design.
 \end{abstract}
 
 %-------------------------- MAIN BODY --------------------------%
