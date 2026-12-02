@@ -40,3 +40,14 @@ FP3O_balanced_12_Blind_Coupled_Safety_True,-425.96,257.53,0.0037,319648.6,0.4051
 MAPPO_balanced_12_Blind_Coupled_Safety_True,-406.75,262.2,0.0053,311949.7,0.4019,12,16,100353,10
 IPPO_balanced_12_Blind_Coupled_Safety_True,-304.02,248.13,0.0169,273782.9,0.2432,12,16,100353,10
 UNSHARED_IPPO_balanced_12_AgentID_Coupled_Safety_True,-446.49,128.92,0.0,379472.3,0.1771,12,16,100353,10
+FP3O_safety_heavy_8_Coupled_Safety_True,-234.09,109.67,0.0006,208245.2,0.1755,8,16,100353,10
+MAPPO_safety_heavy_8_Coupled_Safety_True,-261.0,126.61,0.0008,211889.1,0.2416,8,16,100353,10
+IPPO_safety_heavy_8_Coupled_Safety_True,-73.21,125.87,0.1405,124518.3,0.0813,8,16,100353,10
+SEPS_safety_heavy_8_Coupled_Safety_True,-221.33,139.46,0.0038,215456.5,0.2583,8,16,100353,10
+FP3O_infotainment_heavy_8_Coupled_Safety_True,-331.57,169.99,0.0012,239803.6,0.3575,8,16,100353,10
+MAPPO_infotainment_heavy_8_Coupled_Safety_True,-418.42,153.02,0.0001,255301.4,0.5629,8,16,100353,10
+IPPO_infotainment_heavy_8_Coupled_Safety_True,-116.41,136.34,0.0546,155020.2,0.0793,8,16,100353,10
+SEPS_infotainment_heavy_8_Coupled_Safety_True,-139.65,107.84,0.0095,183539.2,0.0607,8,16,100353,10
+FP3O_balanced_4_Coupled_Safety_False,-34.29,36.81,,70312.9,0.0,4,16,100353,10
+MAPPO_balanced_4_Coupled_Safety_False,-36.58,68.51,,60900.7,0.0,4,16,100353,10
+IPPO_balanced_4_Coupled_Safety_False,-22.25,44.88,,58689.4,0.0,4,16,100353,10
