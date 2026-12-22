@@ -25,6 +25,7 @@
 \usepackage{SCITEPRESS}
 
 \begin{document}
+\raggedbottom
 
 \title{Parameter Sharing vs.\ Specialization in Safety-Constrained Heterogeneous Automotive OTA Scheduling: An Empirical Study}
 
@@ -296,16 +297,17 @@ Unshielded (\texttt{balanced\_4}, $200$ eps) & IPPO / FP3O-PPS / MAPPO & $-22.3$
 \end{tabular}
 \end{table*}
 
-\FloatBarrier
 % ==============================================================================
 \section{\uppercase{Discussion, Limitations \& Conclusion}}
 % ==============================================================================
-Our 410-seed study establishes that \emph{behavioral specialization does not automatically yield superior system-level return} under coupled bandwidth constraints. Under 25\,Mbps contention and finite training budgets, full parameter sharing (IPPO) pools $N\times$ more experience into a compact, low-shield policy that achieves higher mean and IQM returns than both specialized heads (FP3O-PPS) and centralized critics (MAPPO) at $N \ge 8$ (though pairwise significance is tested only against FP3O-PPS in Table~\ref{tab:stats}), while unshared policies degrade sharply with scale.
+\noindent Our 410-seed study establishes that \emph{behavioral specialization does not automatically yield superior system-level return} under coupled bandwidth constraints. Under 25\,Mbps contention and finite training budgets, full parameter sharing (IPPO) pools $N\times$ more experience into a compact, low-shield policy that achieves higher mean and IQM returns than both specialized heads (FP3O-PPS) and centralized critics (MAPPO) at $N \ge 8$ (though pairwise significance is tested only against FP3O-PPS in Table~\ref{tab:stats}), while unshared policies degrade sharply with scale.
 
-\textbf{Limitations \& Scope.} Three boundaries bound our conclusions: (i) mean payloads ($59.8$--$383.7$\,KB) remain above idealized low-kilobyte deployment targets; (ii) a rule-based \textit{Copy}-only sequential baseline outperforms learned MARL when rollback is not strictly mandated by hard policy constraints; and (iii) MA-ReLES-OTA relies on synthetic blocks and Truncated-Gaussian channel models rather than hardware-in-the-loop CAN/Automotive Ethernet traces. Future work will evaluate real vehicular traces and distributed atomic commit protocols.
+\medskip
+\noindent\textbf{Limitations \& Scope.} Three boundaries bound our conclusions: (i) mean payloads ($59.8$--$383.7$\,KB) remain above idealized low-kilobyte deployment targets; (ii) a rule-based \textit{Copy}-only sequential baseline outperforms learned MARL when rollback is not strictly mandated by hard policy constraints; and (iii) MA-ReLES-OTA relies on synthetic blocks and Truncated-Gaussian channel models rather than hardware-in-the-loop CAN/Automotive Ethernet traces. Future work will evaluate real vehicular traces and distributed atomic commit protocols.
 
+\FloatBarrier
 \section*{\uppercase{Declaration of AI-Assisted Tools}}
-During manuscript preparation and code auditing, the authors used Google Antigravity (Gemini~3.8 Flash, Gemini Hydrogen, and Gemini Helium models) for LaTeX formatting, language editing, and automated test/script verification. All experiments, numerical results, interpretations, and scientific claims were produced and verified by the authors.
+\noindent During manuscript preparation and code auditing, the authors used Google Antigravity (Gemini~3.8 Flash, Gemini Hydrogen, and Gemini Helium models) for LaTeX formatting, language editing, and automated test/script verification. All experiments, numerical results, interpretations, and scientific claims were produced and verified by the authors.
 
 \bibliographystyle{apalike}
 {\small
