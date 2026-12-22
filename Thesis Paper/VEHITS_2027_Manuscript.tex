@@ -244,7 +244,7 @@ Fleet ($N$) & Algorithm & Mean Return $\pm$ SD & IQM [95\% Boot CI] & Payload (K
 Comparison (\texttt{Type=On, Safety=True}) & $\Delta$ Mean & Welch $p$ & $p_{\text{Holm}}$ & Hedges' $g$ & TOST $p$ & $\chi^2$ / max JSD (FP3O-PPS) \\
 \midrule
 \texttt{balanced\_4}: FP3O-PPS vs.\ MAPPO         & $-72.43$  & $0.0438$ & $0.1172$ & $-0.93$ & $0.977$ (NE) & $1860.0$ / $0.188$ \\
-\texttt{balanced\_8}: FP3O-PPS vs.\ IPPO          & $-208.87$ & $0.0231$ & $0.1026$ & $-1.06$ & $0.988$ (NE) & $4455.4$ / $0.262$ \\
+\texttt{balanced\_8}: FP3O-PPS vs.\ IPPO          & $-208.87$ & $0.0231$ & $0.1026$ & $-1.06$ & $0.988$ (NE) & $4455.4$ / $0.261$ \\
 \texttt{balanced\_12}: FP3O-PPS vs.\ IPPO         & $-315.27$ & $0.0205$ & $0.1026$ & $-1.09$ & $0.990$ (NE) & $1278.4$ / $0.039$ \\
 \texttt{safety\_heavy\_8}: FP3O-PPS vs.\ IPPO     & $-160.88$ & $0.0430$ & $0.1172$ & $-0.93$ & $0.978$ (NE) & $1997.3$ / $0.079$ \\
 \texttt{infotainment\_heavy\_8}: FP3O-PPS vs.\ IPPO & $-215.16$ & $0.0391$ & $0.1172$ & $-0.96$ & $0.980$ (NE) & $1608.7$ / $0.068$ \\
@@ -253,7 +253,7 @@ Comparison (\texttt{Type=On, Safety=True}) & $\Delta$ Mean & Welch $p$ & $p_{\te
 \end{table*}
 
 \subsection{Per-ECU-Type Specialization, Safety, \& Heuristics}
-Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}=0.262$) and SePS ($\chi^2=985.0, \text{max JSD}=0.034$) learn statistically distinct per-ECU-type operation distributions on \texttt{balanced\_8}, whereas IPPO stays type-invariant ($\chi^2=0.52, p=0.998$). However, this specialization accompanies higher overall fleet payload (Fig.~\ref{fig:payload_shield}a), greater 25\,Mbps congestion, and higher shield intervention in FP3O-PPS (Fig.~\ref{fig:payload_shield}b).
+Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}=0.261$) and SePS ($\chi^2=985.0, \text{max JSD}=0.034$) learn statistically distinct per-ECU-type operation distributions on \texttt{balanced\_8}, whereas IPPO stays type-invariant ($\chi^2=0.52, p=0.998$). However, this specialization accompanies higher overall fleet payload (Fig.~\ref{fig:payload_shield}a), greater 25\,Mbps congestion, and higher shield intervention in FP3O-PPS (Fig.~\ref{fig:payload_shield}b).
 
 \begin{figure*}[t]
 \centering
@@ -265,7 +265,7 @@ Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_payload_and_shield.pdf}
-\caption{Mean fleet payload cost in KB (a) and supervisory shield intervention rate in \% (b) across balanced fleets, with unshielded $N=4$ crash rates annotated.}
+\caption{Mean fleet payload cost in KB (a) and supervisory shield intervention rate in \% (b) across balanced fleets (\texttt{Type=On}), with unshielded $N=4$ crash rates annotated. Unshared IPPO is omitted because $N=4$ used \textit{Blind+ID}.}
 \label{fig:payload_shield}
 \end{figure*}
 

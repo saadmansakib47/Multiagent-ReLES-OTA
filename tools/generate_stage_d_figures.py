@@ -31,19 +31,19 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
-    "font.size": 9,
-    "axes.titlesize": 9.5,
+    "font.size": 10.5,
+    "axes.titlesize": 11.0,
     "axes.titleweight": "bold",
-    "axes.labelsize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 7.8,
+    "axes.labelsize": 10.5,
+    "xtick.labelsize": 9.5,
+    "ytick.labelsize": 9.5,
+    "legend.fontsize": 9.0,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
     "grid.alpha": 0.28,
     "grid.linestyle": "--",
-    "pdf.fonttype": 42,   # TrueType fonts in PDF (Springer/IEEE compliant)
+    "pdf.fonttype": 42,   # TrueType fonts in PDF (SCITEPRESS/Springer/IEEE compliant)
     "ps.fonttype": 42,
 })
 
@@ -61,12 +61,12 @@ def make_fig0_architecture() -> None:
     """Publication-grade system & 5-regime parameter-sharing diagram."""
     from matplotlib.patches import FancyBboxPatch
 
-    fig, ax = plt.subplots(figsize=(12.2, 4.9))
+    fig, ax = plt.subplots(figsize=(10.8, 4.9))
     ax.set_xlim(0, 12.2)
-    ax.set_ylim(0, 4.9)
+    ax.set_ylim(-0.55, 4.95)
     ax.axis("off")
 
-    def box(x, y, w, h, title, body, fc="#ffffff", ec="#111111", lw=1.3, title_col="#111111", body_fs=7.6):
+    def box(x, y, w, h, title, body, fc="#ffffff", ec="#111111", lw=1.5, title_col="#111111", body_fs=9.0):
         p = FancyBboxPatch(
             (x, y), w, h,
             boxstyle="round,pad=0.04,rounding_size=0.10",
@@ -74,16 +74,15 @@ def make_fig0_architecture() -> None:
         )
         ax.add_patch(p)
         ax.text(
-            x + w / 2, y + h - 0.20, title,
+            x + w / 2, y + h - 0.19, title,
             ha="center", va="top",
-            fontsize=8.6, fontweight="bold", color=title_col,
+            fontsize=10.2, fontweight="bold", color=title_col,
         )
-        # Subtle divider below title
-        ax.plot([x + 0.16, x + w - 0.16], [y + h - 0.45, y + h - 0.45],
-                color=ec, alpha=0.22, lw=0.8)
+        ax.plot([x + 0.14, x + w - 0.14], [y + h - 0.47, y + h - 0.47],
+                color=ec, alpha=0.25, lw=0.9)
         if body:
             ax.text(
-                x + w / 2, y + (h - 0.45) / 2, body,
+                x + w / 2, y + (h - 0.47) / 2, body,
                 ha="center", va="center",
                 fontsize=body_fs, color="#222222", linespacing=1.42,
             )
@@ -92,8 +91,8 @@ def make_fig0_architecture() -> None:
         ax.annotate(
             "", xy=(x2, y2), xytext=(x1, y1),
             arrowprops=dict(
-                arrowstyle="-|>,head_width=0.20,head_length=0.28",
-                color="#222222", lw=1.2,
+                arrowstyle="-|>,head_width=0.22,head_length=0.30",
+                color="#222222", lw=1.4,
             ),
             zorder=3,
         )
@@ -103,94 +102,98 @@ def make_fig0_architecture() -> None:
             ax.text(
                 tx, ty, lbl,
                 ha="center", va="center",
-                fontsize=7.6, color="#111111", fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="#ffffff", edgecolor="#cccccc", lw=0.6),
+                fontsize=8.6, color="#111111", fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#ffffff", edgecolor="#bbbbbb", lw=0.7),
                 zorder=4,
             )
 
-    # Column coordinates with generous internal padding and inter-box gaps
-    # Col 1: x=0.15, w=3.60 (right=3.75)
-    # Gap 1: 3.75 -> 4.45 (width=0.70)
-    # Col 2: x=4.45, w=3.55 (right=8.00)
-    # Gap 2: 8.00 -> 8.70 (width=0.70)
-    # Col 3: x=8.70, w=3.35 (right=12.05)
-    # Bottom row: y=0.20, h=1.80 (top=2.00)
-    # Vertical gap: 2.00 -> 2.85 (height=0.85)
-    # Top row: y=2.85, h=1.85 (top=4.70)
-
-    # Top-Left: Five-Regime Spectrum
+    # Top-Left: 5-Regime Parameter Sharing
     box(
-        0.15, 2.85, 3.60, 1.85,
+        0.15, 2.90, 3.60, 1.85,
         "5-Regime Parameter Sharing",
-        "1. IPPO: shared net, local critic $V$\n"
-        "2. MAPPO: shared net, global critic $V(s)$\n"
-        "3. FP3O-PPS: shared trunk, 4 type heads\n"
-        "4. SePS: 4 type-isolated networks\n"
-        "5. Unshared IPPO: $N$ private nets (agent ID)",
-        fc="#f4f8fc", ec="#0072B2", title_col="#0072B2", body_fs=7.5,
+        "IPPO / MAPPO (shared trunk + head)\n"
+        "FP3O-PPS (shared trunk, 4 heads)\n"
+        "SePS (4 type-isolated networks)\n"
+        "Unshared IPPO ($N$ private nets)",
+        fc="#f4f8fc", ec="#0072B2", title_col="#0072B2", body_fs=8.9,
     )
 
-    # Bottom-Left: Observations & Masking
+    # Bottom-Left: Observations
     box(
-        0.15, 0.20, 3.60, 1.80,
-        "PettingZoo Parallel Observations",
-        "• Block mask $m_i$ ($B=16$) + invalid-action mask\n"
-        "• Memory headroom & stochastic latency\n"
-        "• Death masking for finished ECUs\n"
-        "• Type one-hot $\\tau_i \\in \\mathbb{R}^4$ / ID $e_i \\in \\mathbb{R}^N$",
-        fc="#ffffff", ec="#333333", body_fs=7.5,
+        0.15, 0.30, 3.60, 1.75,
+        "PettingZoo Observations",
+        "Block mask $m_i$ ($B=16$)\n"
+        "Headroom & latency signals\n"
+        "Death masking (finished ECUs)\n"
+        "Type $\\tau_i \\in \\mathbb{R}^4$ / ID $e_i \\in \\mathbb{R}^N$",
+        fc="#ffffff", ec="#333333", body_fs=8.9,
     )
 
     # Top-Middle: Supervisory Safety Shield
     box(
-        4.45, 2.85, 3.55, 1.85,
+        4.45, 2.90, 3.55, 1.85,
         "Supervisory Safety Shield",
-        "Check $\\sum \\Delta M_i \\leq \\alpha(0.85\\,M_{\\mathrm{budget}} - M_{\\mathrm{curr}})$\n"
-        "Iteratively project highest-$\\Delta M$ ECUs\n"
-        "to safe fallback ($\\alpha=0.5$) $\\rightarrow$ shielded\n"
-        "(Unshielded $M > M_{\\mathrm{limit}} \\rightarrow$ crash, $-20$)",
-        fc="#fff7f0", ec="#D55E00", title_col="#D55E00", body_fs=7.4,
+        "$\\sum \\Delta M_i \\leq \\alpha(0.85\\,M_{\\mathrm{budget}} - M_{\\mathrm{curr}})$\n"
+        "Project highest-$\\Delta M$ ECUs ($\\alpha=0.5$)\n"
+        "Safe fallback $\\rightarrow$ shielded\n"
+        "Unshielded $M > M_{\\mathrm{limit}} \\rightarrow$ crash",
+        fc="#fff7f0", ec="#D55E00", title_col="#D55E00", body_fs=8.8,
     )
 
-    # Bottom-Middle: Coupled Gateway
+    # Bottom-Middle: 25 Mbps Coupled Gateway
     box(
-        4.45, 0.20, 3.55, 1.80,
+        4.45, 0.30, 3.55, 1.75,
         "25 Mbps Coupled Gateway",
-        "Shared downlink bandwidth contention\n"
-        "Effective TX scales with $\\sum\\,\\mathrm{bytes}(a_{i,t})$\n"
-        "Per-ECU cost multipliers $\\mu(\\tau_i, u_i)$:\n"
-        "Engine / Braking $\\rightarrow$ MB  |  Infotain $\\rightarrow$ Copy",
-        fc="#ffffff", ec="#333333", body_fs=7.5,
+        "Shared downlink contention\n"
+        "TX scales with $\\sum\\,\\mathrm{bytes}(a_{i,t})$\n"
+        "Multipliers $\\mu(\\tau_i, u_i)$:\n"
+        "Safety $\\rightarrow$ MB | Info $\\rightarrow$ Copy",
+        fc="#ffffff", ec="#333333", body_fs=8.9,
     )
 
     # Top-Right: Shapley Credit Assignment
     box(
-        8.70, 2.85, 3.35, 1.85,
+        8.70, 2.90, 3.35, 1.85,
         "Shapley Credit Assignment",
-        "Exact ($N\\leq4$, $4!=24$ perms, 0.565 ms)\n"
-        "MC ($N\\geq8$, $M=10$ perms, 1.290 ms)\n"
-        "Marginal $\\phi_i = \\mathbb{E}[v(S\\cup\\{i\\}) - v(S)]$\n"
-        "$\\rightarrow$ VecNormalize(VecMonitor)",
-        fc="#f2faf6", ec="#009E73", title_col="#009E73", body_fs=7.4,
+        "Exact ($N\\leq4$, $4!=24$ perms)\n"
+        "MC ($N\\geq8$, $M=10$ perms)\n"
+        "$\\phi_i = \\mathbb{E}[v(S\\cup\\{i\\}) - v(S)]$\n"
+        "VecNormalize(VecMonitor)",
+        fc="#f2faf6", ec="#009E73", title_col="#009E73", body_fs=8.9,
     )
 
-    # Bottom-Right: PPO Update & Eval Battery
+    # Bottom-Right: PPO Update & Eval
     box(
-        8.70, 0.20, 3.35, 1.80,
+        8.70, 0.30, 3.35, 1.75,
         "PPO Update & Eval Battery",
-        "Clipped PPO (lr=$3\\times10^{-4}$, 100k steps)\n"
-        "10 seeds/config (410 total runs)\n"
-        "IQM, 10k Boot CI, TOST, CP CI\n"
+        "Clipped PPO (lr=$3\\times10^{-4}$)\n"
+        "41 configs $\\times$ 10 seeds (410)\n"
+        "IQM, 10k Boot CI, TOST, CP\n"
         "$\\chi^2$ / JSD action divergence",
-        fc="#ffffff", ec="#333333", body_fs=7.5,
+        fc="#ffffff", ec="#333333", body_fs=8.9,
     )
 
-    # Arrows placed cleanly in inter-box whitespace with pill labels
-    arrow(1.95, 2.04, 1.95, 2.81, "$o_{i,t}$")
-    arrow(3.79, 3.77, 4.41, 3.77, "$a_{i,t}$")
-    arrow(6.22, 2.81, 6.22, 2.04, "safe $a'_{i,t}$")
-    arrow(8.04, 1.10, 8.66, 3.77, "costs", lx=8.35, ly=2.42)
-    arrow(10.37, 2.81, 10.37, 2.04, "$r_{i,t}$")
+    # Forward arrows
+    arrow(1.95, 2.09, 1.95, 2.86, "$o_{i,t}$")
+    arrow(3.79, 3.82, 4.41, 3.82, "$a_{i,t}$")
+    arrow(6.22, 2.86, 6.22, 2.09, "safe $a'_{i,t}$")
+    arrow(8.04, 1.18, 8.66, 3.82, "costs", lx=8.35, ly=2.48)
+    arrow(10.37, 2.86, 10.37, 2.09, "$r_{i,t}$")
+
+    # Closed-loop feedback path: PPO Update -> next step observations & policy weights
+    ax.plot([10.37, 10.37, 1.95, 1.95], [0.26, -0.28, -0.28, 0.26],
+            color="#0072B2", lw=1.4, linestyle="--", zorder=2)
+    ax.annotate(
+        "", xy=(1.95, 0.26), xytext=(1.95, -0.10),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.28", color="#0072B2", lw=1.4),
+        zorder=3,
+    )
+    ax.text(
+        6.16, -0.28, "Closed-loop feedback: updated policy $\\theta'$ & next state $s_{t+1}$",
+        ha="center", va="center", fontsize=8.8, fontweight="bold", color="#0072B2",
+        bbox=dict(boxstyle="round,pad=0.20", facecolor="#ffffff", edgecolor="#0072B2", lw=0.8),
+        zorder=4,
+    )
 
     _save_fig(fig, "fig0_architecture")
 
@@ -356,7 +359,7 @@ def make_fig2_scaling_and_factorial(stats_rep: dict) -> None:
     axes[1].set_xticklabels([p[0] for p in presets])
     axes[1].set_title("(b) Fleet Scaling & Composition (IQM ± 95% Boot CI)")
     axes[1].set_ylabel("Interquartile Mean Return (↑ better)")
-    axes[1].legend(frameon=False, loc="lower left", ncol=2)
+    axes[1].legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
 
     fig.tight_layout()
     _save_fig(fig, "fig2_scaling_and_factorial")
@@ -435,13 +438,13 @@ def make_fig4_payload_and_shield(reg_runs: List[dict], stage_c: dict) -> None:
     axes[1].set_ylabel("Shield Intervention Rate (%)")
     axes[1].set_title("(b) Supervisory Shield Intervention Rate (%)")
 
-    # Annotate unshielded MAPPO crash rate (REV-11)
+    # Annotate unshielded MAPPO crash rate in open upper-left space (above small N=4 bars)
     mappo_crash = stage_c["unshielded_crashes"]["MAPPO"]["crash_rate"] * 100.0
     axes[1].text(
-        0.97, 0.92,
+        0.03, 0.96,
         f"Unshielded N=4 Crash Rate:\nMAPPO: {mappo_crash:.1f}% | IPPO/FP3O: 0.0%",
-        transform=axes[1].transAxes, ha="right", va="top", fontsize=7.5,
-        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f5f5f5", "edgecolor": "#888888", "lw": 0.8},
+        transform=axes[1].transAxes, ha="left", va="top", fontsize=8.5,
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f5f5f5", "edgecolor": "#888888", "lw": 0.9},
     )
 
     fig.tight_layout()
