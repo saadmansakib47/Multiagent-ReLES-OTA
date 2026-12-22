@@ -29,7 +29,7 @@
 \title{Parameter Sharing vs.\ Specialization in Safety-Constrained Heterogeneous Automotive OTA Scheduling: An Empirical Study}
 
 % Double-blind submission: keep anonymous for review.
-% For camera-ready, restore authors from AMI_2027_Authors.tex.
+% For camera-ready, replace the line below with \input{VEHITS_2027_Authors}.
 \author{\authorname{Anonymous Author(s)}}
 
 \keywords{Multi-Agent Reinforcement Learning, Parameter Sharing, Automotive Over-the-Air Updates, Safety Shield, Heterogeneous Agents.}
@@ -106,7 +106,11 @@ Generic          & $1.0$ & $1.0$ & $1.0$ \\
 \subsection{Shapley Credit Assignment}
 For any active coalition $S \subseteq \mathcal{N}_t$, the coalition value $v(S)$ evaluates the shielded aggregate step utility:
 \begin{equation}
-v(S) = \sum_{i \in S \setminus S_{\text{shield}}} \Big[ -\big(c_{\text{enc},i} + c_{\text{tx},i}\big)\,\mu(\tau_i, u_i)\cdot 10^{-3} - 3\!\times\!10^{-4}\Delta M_i + 10\,\mathbb{I}(\text{done}_i) \Big],
+\begin{split}
+v(S) = \sum_{i \in S \setminus S_{\text{shield}}} \Big[
+  &-\big(c_{\text{enc},i} + c_{\text{tx},i}\big)\,\mu(\tau_i, u_i)\cdot 10^{-3} \\
+  &- 3\!\times\!10^{-4}\Delta M_i + 10\,\mathbb{I}(\text{done}_i) \Big],
+\end{split}
 \end{equation}
 or $-100.0$ if $S$ crashes unshielded. Each agent receives its Shapley marginal contribution $\phi_i = \frac{1}{|\Pi|} \sum_{\pi \in \Pi} [v(P_i^\pi \cup \{i\}) - v(P_i^\pi)]$, computed \emph{exactly} over all $4! = 24$ permutations for $N \le 4$ ($0.565$\,ms/step) and via $10$-permutation Monte Carlo sampling~\cite{castro2009shapley} for $N \ge 8$ ($1.290$\,ms/step).
 
