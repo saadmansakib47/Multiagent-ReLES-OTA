@@ -31,13 +31,13 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 mpl.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
-    "font.size": 10.5,
-    "axes.titlesize": 11.0,
+    "font.size": 11.0,
+    "axes.titlesize": 11.5,
     "axes.titleweight": "bold",
-    "axes.labelsize": 10.5,
-    "xtick.labelsize": 9.5,
-    "ytick.labelsize": 9.5,
-    "legend.fontsize": 9.0,
+    "axes.labelsize": 11.0,
+    "xtick.labelsize": 10.0,
+    "ytick.labelsize": 10.0,
+    "legend.fontsize": 9.5,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
@@ -180,7 +180,7 @@ def make_fig0_architecture() -> None:
     arrow(8.04, 1.18, 8.66, 3.82, "costs", lx=8.35, ly=2.48)
     arrow(10.37, 2.86, 10.37, 2.09, "$r_{i,t}$")
 
-    # Closed-loop feedback path: PPO Update -> next step observations & policy weights
+    # Closed-loop feedback path: PPO Update -> observations & policy box
     ax.plot([10.37, 10.37, 1.95, 1.95], [0.26, -0.28, -0.28, 0.26],
             color="#0072B2", lw=1.4, linestyle="--", zorder=2)
     ax.annotate(
@@ -188,6 +188,15 @@ def make_fig0_architecture() -> None:
         arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.28", color="#0072B2", lw=1.4),
         zorder=3,
     )
+    # Branch to policy box (left edge)
+    ax.plot([1.95, -0.18, -0.18, 0.11], [-0.28, -0.28, 3.82, 3.82],
+            color="#0072B2", lw=1.3, linestyle="--", zorder=2)
+    ax.annotate(
+        "", xy=(0.11, 3.82), xytext=(-0.10, 3.82),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.20,head_length=0.26", color="#0072B2", lw=1.3),
+        zorder=3,
+    )
+    ax.set_xlim(-0.35, 12.2)
     ax.text(
         6.16, -0.28, "Closed-loop feedback: updated policy $\\theta'$ & next state $s_{t+1}$",
         ha="center", va="center", fontsize=8.8, fontweight="bold", color="#0072B2",
@@ -311,9 +320,9 @@ def make_fig2_scaling_and_factorial(stats_rep: dict) -> None:
     axes[0].axhline(0.0, color="black", lw=0.7)
     axes[0].set_xticks(x)
     axes[0].set_xticklabels([c[0] for c in cells])
-    axes[0].set_title("(a) 2×2 Confound Isolation (N=4, IQM ± 95% Boot CI)")
-    axes[0].set_ylabel("Interquartile Mean Return (↑ better)")
-    axes[0].legend(frameon=False, loc="lower left")
+    axes[0].set_title("(a) 2×2 Confound (N=4, IQM ± 95% CI)")
+    axes[0].set_ylabel("IQM Return (↑)")
+    axes[0].legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
 
     # Panel (b): Fleet Scaling (N=4 -> 8 -> 12 + Asymmetric)
     presets = [
@@ -357,8 +366,8 @@ def make_fig2_scaling_and_factorial(stats_rep: dict) -> None:
 
     axes[1].set_xticks(xp)
     axes[1].set_xticklabels([p[0] for p in presets])
-    axes[1].set_title("(b) Fleet Scaling & Composition (IQM ± 95% Boot CI)")
-    axes[1].set_ylabel("Interquartile Mean Return (↑ better)")
+    axes[1].set_title("(b) Fleet Scaling (IQM ± 95% CI)")
+    axes[1].set_ylabel("IQM Return (↑)")
     axes[1].legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
 
     fig.tight_layout()
