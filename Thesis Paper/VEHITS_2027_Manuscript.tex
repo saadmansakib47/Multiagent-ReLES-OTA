@@ -21,6 +21,10 @@
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage{placeins}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \usepackage[hidelinks,pdfauthor={}]{hyperref}
 \usepackage{SCITEPRESS}
 
@@ -72,9 +76,9 @@ In this empirical study, we extend ReLES-OTA into \textbf{MA-ReLES-OTA} and cond
 \subsection{Dec-POMDP Formulation \& ReLES-OTA Grounding}
 We model coordinated $N$-ECU OTA scheduling as a finite-horizon cooperative Dec-POMDP $(\mathcal{S}, \{\mathcal{O}_i\}_{i=1}^N, \{\mathcal{A}_i\}_{i=1}^N, \mathcal{P}, R, \gamma)$ implemented via PettingZoo Parallel~\cite{terry2021pettingzoo} ($\gamma=0.99$, $B=16$ firmware blocks/ECU, block size $4{,}096$\,B). Unlike single-agent ReLES-OTA~\cite{bhattacharjee2025relesota} (which evaluates isolated Linux images with single-agent returns near $-175$), MA-ReLES-OTA models synthetic delta blocks under a shared $25$\,Mbps downlink gateway and fleet RAM budget.
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig0_architecture.pdf}
+\includegraphics[width=0.96\textwidth]{figures/fig0_architecture.pdf}
 \caption{MA-ReLES-OTA closed-loop architecture: five parameter-sharing regimes, projection-based supervisory safety shield, 25\,Mbps coupled gateway, and Shapley credit assignment.}
 \label{fig:architecture}
 \end{figure*}
@@ -153,16 +157,16 @@ Blocks / Headroom & $B=16$, $\alpha=0.5$ ($0.85\,M$) & Eval Protocol & $20$ det.
 % ==============================================================================
 \section{\uppercase{Empirical Results \& Ablations}}
 % ==============================================================================
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_raw_learning_and_entropy.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig1_raw_learning_and_entropy.pdf}
 \caption{Raw training episode return (a) and policy entropy decay in nats (b) on \textit{balanced\_8} ($10$ seeds, $95\%$ CI shaded).}
 \label{fig:learning_entropy}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_scaling_and_factorial.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig2_scaling_and_factorial.pdf}
 \caption{Interquartile Mean (IQM $\pm 95\%$ bootstrap CI) across the $2\times2$ confound factorial at $N=4$ (a) and fleet scaling across $N=4, 8, 12$ and asymmetric compositions (b).}
 \label{fig:scaling_factorial}
 \end{figure*}
@@ -261,16 +265,16 @@ Comparison (\texttt{Type=On, Safety=True}) & $\Delta$ Mean & Welch $p$ & $p_{\te
 \subsection{Per-ECU-Type Specialization, Safety, \& Heuristics}
 Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}=0.261$) and SePS ($\chi^2=985.0, \text{max JSD}=0.034$) learn statistically distinct per-ECU-type operation distributions on \texttt{balanced\_8} (across all five \texttt{Type=On} fleets, SePS $\chi^2$ spans $2918.5$ on \texttt{balanced\_4}, $985.0$ on \texttt{balanced\_8}, $7946.4$ on \texttt{balanced\_12}, $4292.8$ on \texttt{safety\_heavy\_8}, and $5966.0$ on \texttt{infotainment\_heavy\_8}), whereas IPPO stays type-invariant ($\chi^2=0.52, p=0.998$). However, this specialization accompanies higher overall fleet payload (Fig.~\ref{fig:payload_shield}a), greater 25\,Mbps congestion, and higher shield intervention in FP3O-PPS (Fig.~\ref{fig:payload_shield}b).
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_action_divergence.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig3_action_divergence.pdf}
 \caption{Per-ECU-type operation proportions on \textit{balanced\_8} ($200$ episodes/regime). FP3O-PPS and SePS exhibit strong $\chi^2$/JSD specialization, whereas IPPO remains type-invariant.}
 \label{fig:action_div}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig4_payload_and_shield.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig4_payload_and_shield.pdf}
 \caption{Mean fleet payload cost in KB (a) and supervisory shield intervention rate in \% (b) across balanced fleets (\texttt{Type=On}), with unshielded $N=4$ crash rates annotated. Unshared IPPO is omitted because $N=4$ ran \textit{Blind+ID} (its $N=8$ and $N=12$ values appear in Table~\ref{tab:scaling}).}
 \label{fig:payload_shield}
 \end{figure*}
@@ -311,7 +315,9 @@ Unshielded (\texttt{balanced\_4}, $200$ eps) & IPPO / FP3O-PPS / MAPPO & $-22.3$
 \noindent\textit{Declaration of AI-Assisted Tools.} During manuscript preparation and code auditing, the authors used Google Antigravity (Gemini~3.8 Flash, Gemini Hydrogen, and Gemini Helium models) for LaTeX formatting, language editing, and automated test/script verification. All experiments, numerical results, interpretations, and scientific claims were produced and verified by the authors.
 
 \bibliographystyle{apalike}
-{\small
+{\small\raggedright
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
 \bibliography{citations}}
 
 \end{document}
