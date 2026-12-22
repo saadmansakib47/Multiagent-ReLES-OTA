@@ -49,7 +49,7 @@ In this empirical study, we extend ReLES-OTA into \textbf{MA-ReLES-OTA} and cond
     \item \textbf{Confound Isolation \& Non-Bijective Scaling}: We isolate agent-index vs.\ semantic-type conditioning via a $2\times2$ factorial at $N=4$ and eliminate the $N=4$ type-to-identity bijection using balanced ($N=8, 12$) and asymmetric (\textit{safety-heavy}, \textit{infotainment-heavy}) fleets.
     \item \textbf{Behavioral Specialization vs.\ Throughput Trade-off}: Using $\chi^2$ and Jensen--Shannon divergence (JSD), we prove FP3O-PPS and SePS learn genuinely divergent per-ECU-type policies ($\chi^2 = 985$--$7946$), yet full-sharing IPPO achieves superior returns ($p \le 0.043$, $|g| \in [0.93, 1.09]$) under 25\,Mbps congestion and finite ($100\text{k}$-step) training budgets.
     \item \textbf{Safety Shielding \& Crash Quantification}: We formalize our projection-based supervisory shield and demonstrate via a 200-episode/algorithm unshielded ablation that removing the shield exposes a $10.0\%$ physical memory crash rate in MAPPO.
-    \item \textbf{Zero-Shot Transfer & Heuristic Grounding}: We verify zero-shot transfer of IPPO and SePS to unseen asymmetric fleets, and benchmark all MARL policies against \textit{random}, \textit{greedy}, and \textit{Copy-only sequential} heuristics.
+    \item \textbf{Zero-Shot Transfer \& Heuristic Grounding}: We verify zero-shot transfer of IPPO and SePS to unseen asymmetric fleets, and benchmark all MARL policies against \textit{random}, \textit{greedy}, and \textit{Copy-only sequential} heuristics.
 \end{enumerate}
 
 % ==============================================================================
@@ -57,9 +57,9 @@ In this empirical study, we extend ReLES-OTA into \textbf{MA-ReLES-OTA} and cond
 % ==============================================================================
 \textbf{Automotive OTA Scheduling.} Surveys by Halder et al.~\cite{halder2020survey} and Ghosal et al.~\cite{ghosal2022stride} identify wireless bandwidth contention, rollback safety, and ECU memory limits as primary deployment bottlenecks, while ScalOTA~\cite{shoker2023scalota} investigates fleet-level update orchestration. At the binary-delta level, ReLES-OTA~\cite{bhattacharjee2025relesota} applies single-agent PPO to select block-wise update operations (\textit{Copy}, \textit{Modify}, or \textit{Modify+Backup}) on Alpine Linux images. MA-ReLES-OTA extends this single-device formulation to a coupled multi-ECU cyber-physical scheduling benchmark with shared gateway contention and fleet memory constraints.
 
-\textbf{Parameter Sharing & Agent Indication.} Full parameter sharing improves sample efficiency by pooling trajectories across agents~\cite{yu2022surprising,fu2022revisiting}. Terry et al.~\cite{terry2020revisiting} prove theoretically that supplying agent identifiers allows a shared policy to represent arbitrary heterogeneous behaviors. However, empirical studies~\cite{yu2022surprising,fu2022revisiting} show that agent-ID conditioning can impede out-of-distribution generalization to unseen fleet sizes and compositions, and can confound benchmarks when $N$ equals the number of agent types. Our $2\times2$ factorial and zero-shot asymmetric evaluations test this trade-off directly.
+\textbf{Parameter Sharing \& Agent Indication.} Full parameter sharing improves sample efficiency by pooling trajectories across agents~\cite{yu2022surprising,fu2022revisiting}. Terry et al.~\cite{terry2020revisiting} prove theoretically that supplying agent identifiers allows a shared policy to represent arbitrary heterogeneous behaviors. However, empirical studies~\cite{yu2022surprising,fu2022revisiting} show that agent-ID conditioning can impede out-of-distribution generalization to unseen fleet sizes and compositions, and can confound benchmarks when $N$ equals the number of agent types. Our $2\times2$ factorial and zero-shot asymmetric evaluations test this trade-off directly.
 
-\textbf{Heterogeneous MARL & Safe Shielding.} Partial parameter sharing in FP3O~\cite{feng2023fp3o} pairs a shared representation backbone with role-specific actor heads; we isolate this architectural inductive bias (\textbf{FP3O-PPS}) from FP3O's separate trust-region optimization pipeline. Selective Parameter Sharing (SePS)~\cite{christianos2021seps} partitions agents into type-isolated networks with no cross-type weight sharing. To handle variable episode termination, invalid blocks, and value scale shifts, we adopt invalid-action masking~\cite{huang2022masking}, death masking for finished agents~\cite{yu2022surprising}, PopArt-style value normalization~\cite{hessel2019popart}, and a projection-based supervisory action shield~\cite{alshiekh2018shielding} (avoiding informal Control Barrier Function terminology where formal barrier invariance is not proven).
+\textbf{Heterogeneous MARL \& Safe Shielding.} Partial parameter sharing in FP3O~\cite{feng2023fp3o} pairs a shared representation backbone with role-specific actor heads; we isolate this architectural inductive bias (\textbf{FP3O-PPS}) from FP3O's separate trust-region optimization pipeline. Selective Parameter Sharing (SePS)~\cite{christianos2021seps} partitions agents into type-isolated networks with no cross-type weight sharing. To handle variable episode termination, invalid blocks, and value scale shifts, we adopt invalid-action masking~\cite{huang2022masking}, death masking for finished agents~\cite{yu2022surprising}, PopArt-style value normalization~\cite{hessel2019popart}, and a projection-based supervisory action shield~\cite{alshiekh2018shielding} (avoiding informal Control Barrier Function terminology where formal barrier invariance is not proven).
 
 % ==============================================================================
 \section{MA-ReLES-OTA Environment \& Formalism}
@@ -76,7 +76,7 @@ We model coordinated $N$-ECU OTA scheduling as a finite-horizon cooperative Dec-
 
 As illustrated in Fig.~\ref{fig:architecture}, at step $t$, each active agent $i \in \{1,\dots,N\}$ observes $\mathbf{o}_{i,t}$ containing its remaining block mask $\mathbf{m}_{i,t} \in \{0,1\}^B$, normalized memory headroom, stochastic channel latency signals, and optionally a semantic ECU-type one-hot $\boldsymbol{\tau}_i \in \{0,1\}^4$ (\textit{engine, braking, infotainment, generic}) and/or agent-ID one-hot $\mathbf{e}_i \in \{0,1\}^N$. Agents that finish all $B$ blocks early receive zeroed observations (death masking~\cite{yu2022surprising}). Each agent selects a masked MultiDiscrete action $a_{i,t} = (b_{i,t}, u_{i,t}) \in \{0,\dots,B-1\} \times \{0,1,2\}$, choosing block $b_{i,t}$ and operation $u_{i,t} \in \{\text{Copy}, \text{Modify}, \text{Modify+Backup (MB)}\}$. Here \textit{MB} strictly denotes \textit{Modify+Backup}, matching ReLES-OTA~\cite{bhattacharjee2025relesota}.
 
-\subsection{Coupled Channel, Cost Multipliers, & Supervisory Shield}
+\subsection{Coupled Channel, Cost Multipliers, \& Supervisory Shield}
 Let $c_{\text{enc}}(b,u)$, $c_{\text{tx}}(b,u)$, and $\Delta M(b,u)$ denote the base encoding cost, transmission cost under Truncated-Gaussian vehicular latency, and memory delta. Under coupled-channel contention ($\text{BW}=25$\,Mbps), total step payload $\sum_i \text{bytes}(a_{i,t})$ scales effective transmission time across all concurrently transmitting ECUs. To induce qualitative policy conflict across ECU classes, each type $\tau_i$ applies operation multipliers $\mu(\tau_i, u)$ given in Table~\ref{tab:multipliers}: safety-critical ECUs (\textit{engine, braking}) favor rollback-safe \textit{Modify+Backup} ($\mu=0.6, 0.8$), whereas \textit{infotainment} favors lightweight \textit{Copy} ($\mu=0.6$).
 
 \begin{table}[t]
@@ -156,13 +156,15 @@ Blocks / Headroom & $B=16$, $\alpha=0.5$ ($0.85\,M$) & Eval Protocol & $20$ det.
 \end{figure}
 
 \subsection{Batch 1: $2\times2$ Factorial Confound Isolation ($N=4$)}
-Table~\ref{tab:factorial} and Fig.~\ref{fig:scaling_factorial}a report all 14 runs on the legacy bijective fleet (`balanced_4`, 1 ECU/type). With `Type=On, ID=Off`, MAPPO achieves the highest mean return ($-23.78 \pm 65.34$, IQM $-4.93$, $0.00\%$ shield), outperforming FP3O-PPS ($-96.22 \pm 82.49$, Welch $p=0.044$, $g=-0.93$), while SePS achieves the tightest variance ($\text{SD}=52.69$, $1.23\%$ shield). Removing type conditioning (`Blind`) makes IPPO, MAPPO, and FP3O statistically indistinguishable ($p_W > 0.84$, $\text{max JSD} \le 0.0003$). Crucially, adding raw `agent_id` without semantic types destabilizes MAPPO (`MAPPO_Blind` $-72.34 \to -125.25$, shield $21.96\% \to 39.41\%$), whereas IPPO remains invariant ($-60.34$ vs.\ $-60.51$). Unshared IPPO (`Blind+ID`) yields $-108.56$ with $10/10$ collapse rate and the highest payload ($103.2$\,KB).
+Table~\ref{tab:factorial} and Fig.~\ref{fig:scaling_factorial}a report all 14 runs on the legacy bijective fleet (\texttt{balanced\_4}, 1 ECU/type). With \texttt{Type=On, ID=Off}, MAPPO achieves the highest mean return ($-23.78 \pm 65.34$, IQM $-4.93$, $0.00\%$ shield), outperforming FP3O-PPS ($-96.22 \pm 82.49$, Welch $p=0.044$, $g=-0.93$), while SePS achieves the tightest variance ($\text{SD}=52.69$, $1.23\%$ shield). Removing type conditioning (\textit{Blind}) makes IPPO, MAPPO, and FP3O statistically indistinguishable ($p_W > 0.84$, $\text{max JSD} \le 0.0003$). Crucially, adding raw \texttt{agent\_id} without semantic types destabilizes MAPPO (\texttt{MAPPO\_Blind}: $-72.34 \to -125.25$, shield $21.96\% \to 39.41\%$), whereas IPPO remains invariant ($-60.34$ vs.\ $-60.51$). Unshared IPPO (\textit{Blind+ID}) yields $-108.56$ with $10/10$ collapse rate and the highest payload ($103.2$\,KB).
 
 \begin{table}[t]
 \centering
 \caption{Batch 1 ($N=4$): $2\times2$ factorial confound isolation ($10$ seeds/config, $25$\,Mbps).}
 \label{tab:factorial}
 \scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccrrrr}
 \toprule
 Algorithm & Type & ID & Safety & Mean $\pm$ SD & IQM [95\% Boot CI] & Fail [95\% CP CI] & Shield (\%) \\
@@ -185,44 +187,48 @@ MAPPO         & On  & On  & On  & $-23.78 \pm 65.34$ & $-4.93$ $[-69.9, 16.7]$ &
 IPPO          & On  & On  & On  & $-36.46 \pm 91.60$ & $-4.94$ $[-77.6, 16.7]$ & $3/10$ $[6.7, 65.2]$ & $8.15$ \\
 FP3O-PPS      & On  & On  & On  & $-91.94 \pm 83.09$ & $-71.37$ $[-145.7, -34.9]$ & $10/10$ $[69.2, 100.0]$ & $12.55$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-\subsection{Batches 2 \& 3: Non-Bijective Fleet Scaling ($N=8, 12$ & Asymmetric)}
-Across \emph{all} non-bijective fleets (Table~\ref{tab:scaling}, Fig.~\ref{fig:learning_entropy}, Fig.~\ref{fig:scaling_factorial}b), decentralized full-sharing \textbf{IPPO} significantly outperforms FP3O-PPS ($p_W \in [0.021, 0.043]$, Hedges' $|g| \in [0.93, 1.09]$; Table~\ref{tab:stats}) with $\sim 4\times$ lower shield intervention ($\approx 8\%$ vs.\ $26$--$36\%$) and $35$--$42\%$ smaller payloads. Meanwhile, centralized MAPPO degrades as global state dimensionality grows ($-207.98$ at $N=8$, $-503.42$ at $N=12$, $-418.42$ on `infotain_heavy_8`), and Unshared IPPO collapses ($-283.86 \to -446.49$). Note that raw training curves (Fig.~\ref{fig:learning_entropy}a) and entropy decay (Fig.~\ref{fig:learning_entropy}b) align consistently with these evaluation rankings.
+\subsection{Batches 2 \& 3: Non-Bijective Fleet Scaling ($N=8, 12$ \& Asymmetric)}
+Across \emph{all} non-bijective fleets (Table~\ref{tab:scaling}, Fig.~\ref{fig:learning_entropy}, Fig.~\ref{fig:scaling_factorial}b), decentralized full-sharing \textbf{IPPO} significantly outperforms FP3O-PPS ($p_W \in [0.021, 0.043]$, Hedges' $|g| \in [0.93, 1.09]$; Table~\ref{tab:stats}) with $\sim 4\times$ lower shield intervention ($\approx 8\%$ vs.\ $26$--$36\%$) and $35$--$42\%$ smaller payloads. Meanwhile, centralized MAPPO degrades as global state dimensionality grows ($-207.98$ at $N=8$, $-503.42$ at $N=12$, $-418.42$ on \texttt{infotain\_heavy\_8}), and Unshared IPPO collapses ($-283.86 \to -446.49$). Note that raw training curves (Fig.~\ref{fig:learning_entropy}a) and entropy decay (Fig.~\ref{fig:learning_entropy}b) align consistently with these evaluation rankings.
 
 \begin{table}[t]
 \centering
-\caption{Scaled and asymmetric fleet benchmark ($10$ seeds/config, $25$\,Mbps, `Type=On`).}
+\caption{Scaled and asymmetric fleet benchmark ($10$ seeds/config, $25$\,Mbps, \texttt{Type=On}).}
 \label{tab:scaling}
 \scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrr}
 \toprule
 Fleet ($N$) & Algorithm & Mean Return $\pm$ SD & IQM [95\% Boot CI] & Payload (KB) & Shield (\%) \\
 \midrule
-`balanced_8` ($8$)  & \textbf{IPPO}  & $\mathbf{-76.55 \pm 181.64}$ & $\mathbf{-18.16}$ $[-187.6, 33.4]$ & $\mathbf{128.7}$ & $7.98$ \\
-`balanced_8` ($8$)  & SePS           & $-151.55 \pm 167.54$ & $-129.48$ $[-258.7, -23.1]$ & $182.5$ & $\mathbf{6.01}$ \\
-`balanced_8` ($8$)  & MAPPO          & $-207.98 \pm 231.25$ & $-192.92$ $[-405.7, -11.3]$ & $186.0$ & $24.06$ \\
-`balanced_8` ($8$)  & FP3O-PPS       & $-285.42 \pm 194.09$ & $-286.35$ $[-433.2, -151.7]$ & $237.4$ & $26.14$ \\
-`balanced_8` ($8$)  & Unshared IPPO  & $-283.86 \pm 164.96$ & $-308.13$ $[-406.3, -177.7]$ & $243.3$ & $22.53$ \\
+\texttt{balanced\_8} ($8$)  & \textbf{IPPO}  & $\mathbf{-76.55 \pm 181.64}$ & $\mathbf{-18.16}$ $[-187.6, 33.4]$ & $\mathbf{128.7}$ & $7.98$ \\
+\texttt{balanced\_8} ($8$)  & SePS           & $-151.55 \pm 167.54$ & $-129.48$ $[-258.7, -23.1]$ & $182.5$ & $\mathbf{6.01}$ \\
+\texttt{balanced\_8} ($8$)  & MAPPO          & $-207.98 \pm 231.25$ & $-192.92$ $[-405.7, -11.3]$ & $186.0$ & $24.06$ \\
+\texttt{balanced\_8} ($8$)  & FP3O-PPS       & $-285.42 \pm 194.09$ & $-286.35$ $[-433.2, -151.7]$ & $237.4$ & $26.14$ \\
+\texttt{balanced\_8} ($8$)  & Unshared IPPO  & $-283.86 \pm 164.96$ & $-308.13$ $[-406.3, -177.7]$ & $243.3$ & $22.53$ \\
 \midrule
-`balanced_12` ($12$) & \textbf{IPPO} & $\mathbf{-149.96 \pm 276.82}$ & $\mathbf{-84.44}$ $[-335.4, 49.3]$ & $\mathbf{211.5}$ & $\mathbf{8.11}$ \\
-`balanced_12` ($12$) & Unshared IPPO & $-446.49 \pm 180.22$ & $-433.84$ $[-569.7, -323.5]$ & $379.5$ & $17.71$ \\
-`balanced_12` ($12$) & FP3O-PPS      & $-465.23 \pm 278.25$ & $-505.94$ $[-688.5, -260.6]$ & $367.0$ & $33.46$ \\
-`balanced_12` ($12$) & SePS          & $-473.77 \pm 281.11$ & $-499.27$ $[-687.4, -259.2]$ & $383.7$ & $31.12$ \\
-`balanced_12` ($12$) & MAPPO         & $-503.42 \pm 334.50$ & $-606.59$ $[-742.9, -275.9]$ & $351.4$ & $48.20$ \\
+\texttt{balanced\_12} ($12$) & \textbf{IPPO} & $\mathbf{-149.96 \pm 276.82}$ & $\mathbf{-84.44}$ $[-335.4, 49.3]$ & $\mathbf{211.5}$ & $\mathbf{8.11}$ \\
+\texttt{balanced\_12} ($12$) & Unshared IPPO & $-446.49 \pm 180.22$ & $-433.84$ $[-569.7, -323.5]$ & $379.5$ & $17.71$ \\
+\texttt{balanced\_12} ($12$) & FP3O-PPS      & $-465.23 \pm 278.25$ & $-505.94$ $[-688.5, -260.6]$ & $367.0$ & $33.46$ \\
+\texttt{balanced\_12} ($12$) & SePS          & $-473.77 \pm 281.11$ & $-499.27$ $[-687.4, -259.2]$ & $383.7$ & $31.12$ \\
+\texttt{balanced\_12} ($12$) & MAPPO         & $-503.42 \pm 334.50$ & $-606.59$ $[-742.9, -275.9]$ & $351.4$ & $48.20$ \\
 \midrule
-`safety_heavy_8` ($8$) & \textbf{IPPO} & $\mathbf{-73.21 \pm 175.95}$ & $\mathbf{-12.45}$ $[-174.4, 29.8]$ & $\mathbf{124.5}$ & $\mathbf{8.13}$ \\
-`safety_heavy_8` ($8$) & SePS          & $-221.33 \pm 194.95$ & $-228.03$ $[-375.3, -55.6]$ & $215.5$ & $25.83$ \\
-`safety_heavy_8` ($8$) & FP3O-PPS      & $-234.09 \pm 153.31$ & $-232.77$ $[-354.4, -116.1]$ & $208.2$ & $17.55$ \\
-`safety_heavy_8` ($8$) & MAPPO         & $-261.00 \pm 176.98$ & $-293.08$ $[-390.1, -115.6]$ & $211.9$ & $24.16$ \\
+\texttt{safety\_heavy\_8} ($8$) & \textbf{IPPO} & $\mathbf{-73.21 \pm 175.95}$ & $\mathbf{-12.45}$ $[-174.4, 29.8]$ & $\mathbf{124.5}$ & $\mathbf{8.13}$ \\
+\texttt{safety\_heavy\_8} ($8$) & SePS          & $-221.33 \pm 194.95$ & $-228.03$ $[-375.3, -55.6]$ & $215.5$ & $25.83$ \\
+\texttt{safety\_heavy\_8} ($8$) & FP3O-PPS      & $-234.09 \pm 153.31$ & $-232.77$ $[-354.4, -116.1]$ & $208.2$ & $17.55$ \\
+\texttt{safety\_heavy\_8} ($8$) & MAPPO         & $-261.00 \pm 176.98$ & $-293.08$ $[-390.1, -115.6]$ & $211.9$ & $24.16$ \\
 \midrule
-`infotain_heavy_8` ($8$) & \textbf{IPPO} & $\mathbf{-116.41 \pm 190.59}$ & $\mathbf{-83.51}$ $[-220.9, 38.0]$ & $\mathbf{155.0}$ & $7.93$ \\
-`infotain_heavy_8` ($8$) & SePS         & $-139.65 \pm 150.75$ & $-129.56$ $[-232.0, -28.1]$ & $183.5$ & $\mathbf{6.07}$ \\
-`infotain_heavy_8` ($8$) & FP3O-PPS     & $-331.57 \pm 237.63$ & $-349.64$ $[-545.5, -133.7]$ & $239.8$ & $35.75$ \\
-`infotain_heavy_8` ($8$) & MAPPO        & $-418.42 \pm 213.90$ & $-487.53$ $[-545.1, -318.5]$ & $255.3$ & $56.29$ \\
+\texttt{infotain\_heavy\_8} ($8$) & \textbf{IPPO} & $\mathbf{-116.41 \pm 190.59}$ & $\mathbf{-83.51}$ $[-220.9, 38.0]$ & $\mathbf{155.0}$ & $7.93$ \\
+\texttt{infotain\_heavy\_8} ($8$) & SePS         & $-139.65 \pm 150.75$ & $-129.56$ $[-232.0, -28.1]$ & $183.5$ & $\mathbf{6.07}$ \\
+\texttt{infotain\_heavy\_8} ($8$) & FP3O-PPS     & $-331.57 \pm 237.63$ & $-349.64$ $[-545.5, -133.7]$ & $239.8$ & $35.75$ \\
+\texttt{infotain\_heavy\_8} ($8$) & MAPPO        & $-418.42 \pm 213.90$ & $-487.53$ $[-545.1, -318.5]$ & $255.3$ & $56.29$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[t]
@@ -230,21 +236,24 @@ Fleet ($N$) & Algorithm & Mean Return $\pm$ SD & IQM [95\% Boot CI] & Payload (K
 \caption{Pairwise FP3O-PPS comparisons: Welch's $t$, Hedges' $g$, TOST ($\varepsilon=1.0$), and $\chi^2$/JSD.}
 \label{tab:stats}
 \scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
-Comparison (`Type=On, Safety=True`) & $\Delta$ Mean & Welch $p$ & Hedges' $g$ & TOST $p$ & $\chi^2$ / max JSD (FP3O) \\
+Comparison (\texttt{Type=On, Safety=True}) & $\Delta$ Mean & Welch $p$ & Hedges' $g$ & TOST $p$ & $\chi^2$ / max JSD (FP3O) \\
 \midrule
-`balanced_4`: FP3O vs.\ MAPPO   & $-72.43$  & $0.0438$ & $-0.93$ & $0.977$ (NE) & $1860.0$ / $0.188$ \\
-`balanced_8`: FP3O vs.\ IPPO    & $-208.87$ & $0.0231$ & $-1.06$ & $0.988$ (NE) & $4455.4$ / $0.262$ \\
-`balanced_12`: FP3O vs.\ IPPO   & $-315.27$ & $0.0205$ & $-1.09$ & $0.990$ (NE) & $1278.4$ / $0.039$ \\
-`safety_heavy_8`: FP3O vs.\ IPPO & $-160.88$ & $0.0430$ & $-0.93$ & $0.978$ (NE) & $1997.3$ / $0.079$ \\
-`infotain_heavy_8`: FP3O vs.\ IPPO & $-215.16$ & $0.0391$ & $-0.96$ & $0.980$ (NE) & $1608.7$ / $0.068$ \\
+\texttt{balanced\_4}: FP3O vs.\ MAPPO   & $-72.43$  & $0.0438$ & $-0.93$ & $0.977$ (NE) & $1860.0$ / $0.188$ \\
+\texttt{balanced\_8}: FP3O vs.\ IPPO    & $-208.87$ & $0.0231$ & $-1.06$ & $0.988$ (NE) & $4455.4$ / $0.262$ \\
+\texttt{balanced\_12}: FP3O vs.\ IPPO   & $-315.27$ & $0.0205$ & $-1.09$ & $0.990$ (NE) & $1278.4$ / $0.039$ \\
+\texttt{safety\_heavy\_8}: FP3O vs.\ IPPO & $-160.88$ & $0.0430$ & $-0.93$ & $0.978$ (NE) & $1997.3$ / $0.079$ \\
+\texttt{infotain\_heavy\_8}: FP3O vs.\ IPPO & $-215.16$ & $0.0391$ & $-0.96$ & $0.980$ (NE) & $1608.7$ / $0.068$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-\subsection{Per-ECU-Type Specialization, Safety, & Heuristics}
-Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}=0.262$) and SePS ($\chi^2=985.0, \text{max JSD}=0.034$) learn statistically distinct per-ECU-type behaviors on `balanced_8`, whereas IPPO stays type-invariant ($\chi^2=0.52, p=0.998$). However, specialization shifts safety-critical ECUs toward heavier `Modify+Backup` payloads (Fig.~\ref{fig:payload_shield}a), amplifying 25\,Mbps congestion and shield overrides (Fig.~\ref{fig:payload_shield}b).
+\subsection{Per-ECU-Type Specialization, Safety, \& Heuristics}
+Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}=0.262$) and SePS ($\chi^2=985.0, \text{max JSD}=0.034$) learn statistically distinct per-ECU-type behaviors on \texttt{balanced\_8}, whereas IPPO stays type-invariant ($\chi^2=0.52, p=0.998$). However, specialization shifts safety-critical ECUs toward heavier \textit{Modify+Backup} payloads (Fig.~\ref{fig:payload_shield}a), amplifying 25\,Mbps congestion and shield overrides (Fig.~\ref{fig:payload_shield}b).
 
 \begin{figure}[t]
 \centering
@@ -260,25 +269,28 @@ Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}
 \label{fig:payload_shield}
 \end{figure}
 
-Table~\ref{tab:stagec} summarizes our Stage C ablations: (1) disabling the shield exposes a **$10.0\%$ physical crash rate** in MAPPO ($20/200$ episodes), whereas FP3O-PPS ($-34.29$) and IPPO ($-22.25$) achieve $0.0\%$ crashes, revealing that the $\alpha=0.5$ shield is conservatively tighter than $M_{\text{limit}}$; (2) IPPO and SePS trained on `balanced_8` transfer zero-shot to `safety_heavy_8` ($-81.40$, $-156.53$) and `infotainment_heavy_8` ($-70.14$, $-136.78$) without retraining; and (3) a deterministic `Copy`-only \textit{sequential} heuristic achieves $+16.71$ ($N=4$) to $+49.33$ ($N=12$) by minimizing payload, whereas type-preferred \textit{greedy} suffers congestion ($-146.09$ to $-447.43$).
+Table~\ref{tab:stagec} summarizes our Stage C ablations: (1) disabling the shield exposes a \textbf{$10.0\%$ physical crash rate} in MAPPO ($20/200$ episodes), whereas FP3O-PPS ($-34.29$) and IPPO ($-22.25$) achieve $0.0\%$ crashes, revealing that the $\alpha=0.5$ shield is conservatively tighter than $M_{\text{limit}}$; (2) IPPO and SePS trained on \texttt{balanced\_8} transfer zero-shot to \texttt{safety\_heavy\_8} ($-81.40$, $-156.53$) and \texttt{infotainment\_heavy\_8} ($-70.14$, $-136.78$) without retraining; and (3) a deterministic \textit{Copy}-only \textit{sequential} heuristic achieves $+16.71$ ($N=4$) to $+49.33$ ($N=12$) by minimizing payload, whereas type-preferred \textit{greedy} suffers congestion ($-146.09$ to $-447.43$).
 
 \begin{table}[t]
 \centering
 \caption{Stage C ablations: heuristics, zero-shot OOD transfer, and unshielded crashes.}
 \label{tab:stagec}
 \scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llrr}
 \toprule
 Evaluation Suite & Configuration / Target & Return & Key Metric \\
 \midrule
-Heuristics (`balanced_4`) & Random / Greedy / \textbf{Sequential} & $-1901.1$ / $-146.1$ / $\mathbf{+16.7}$ & Shield: $0.6\%$ / $34.2\%$ / $0.0\%$ \\
-Heuristics (`balanced_8`) & Random / Greedy / \textbf{Sequential} & $-3882.7$ / $-296.6$ / $\mathbf{+33.4}$ & Shield: $0.1\%$ / $31.5\%$ / $0.0\%$ \\
-Heuristics (`balanced_12`) & Random / Greedy / \textbf{Sequential} & $-5779.1$ / $-447.4$ / $\mathbf{+49.3}$ & Shield: $0.0\%$ / $29.7\%$ / $0.0\%$ \\
-Zero-Shot OOD (`balanced_8`$\to$`safety`) & \textbf{IPPO} / SePS / MAPPO / FP3O & $\mathbf{-81.4}$ / $-156.5$ / $-207.0$ / $-295.9$ & Shield: $8.0\%$ / $5.0\%$ / $24.1\%$ / $25.0\%$ \\
-Zero-Shot OOD (`balanced_8`$\to$`info`) & \textbf{IPPO} / SePS / MAPPO / FP3O & $\mathbf{-70.1}$ / $-136.8$ / $-213.2$ / $-262.4$ & Shield: $8.0\%$ / $7.1\%$ / $24.1\%$ / $24.1\%$ \\
-Unshielded (`balanced_4`, $200$ eps) & IPPO / FP3O / MAPPO & $-22.3$ / $-34.3$ / $-36.6$ & Crash: $0.0\%$ / $0.0\%$ / $\mathbf{10.0\%}$ \\
+Heuristics (\texttt{balanced\_4}) & Random / Greedy / \textbf{Sequential} & $-1901.1$ / $-146.1$ / $\mathbf{+16.7}$ & Shield: $0.6\%$ / $34.2\%$ / $0.0\%$ \\
+Heuristics (\texttt{balanced\_8}) & Random / Greedy / \textbf{Sequential} & $-3882.7$ / $-296.6$ / $\mathbf{+33.4}$ & Shield: $0.1\%$ / $31.5\%$ / $0.0\%$ \\
+Heuristics (\texttt{balanced\_12}) & Random / Greedy / \textbf{Sequential} & $-5779.1$ / $-447.4$ / $\mathbf{+49.3}$ & Shield: $0.0\%$ / $29.7\%$ / $0.0\%$ \\
+OOD (\texttt{balanced\_8}$\to$\texttt{safety}) & \textbf{IPPO} / SePS / MAPPO / FP3O & $\mathbf{-81.4}$ / $-156.5$ / $-207.0$ / $-295.9$ & Shield: $8.0\%$ / $5.0\%$ / $24.1\%$ / $25.0\%$ \\
+OOD (\texttt{balanced\_8}$\to$\texttt{info}) & \textbf{IPPO} / SePS / MAPPO / FP3O & $\mathbf{-70.1}$ / $-136.8$ / $-213.2$ / $-262.4$ & Shield: $8.0\%$ / $7.1\%$ / $24.1\%$ / $24.1\%$ \\
+Unshielded (\texttt{balanced\_4}, $200$ eps) & IPPO / FP3O / MAPPO & $-22.3$ / $-34.3$ / $-36.6$ & Crash: $0.0\%$ / $0.0\%$ / $\mathbf{10.0\%}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 % ==============================================================================
@@ -286,7 +298,7 @@ Unshielded (`balanced_4`, $200$ eps) & IPPO / FP3O / MAPPO & $-22.3$ / $-34.3$ /
 % ==============================================================================
 Our 410-seed study establishes that \emph{behavioral specialization does not automatically yield superior system-level return} under coupled bandwidth constraints. Under 25\,Mbps contention and finite training budgets, full parameter sharing (IPPO) pools $N\times$ more experience into a compact, low-shield policy that outperforms both specialized heads (FP3O-PPS) and centralized critics (MAPPO) at $N \ge 8$, while unshared policies collapse with scale.
 
-\textbf{Limitations & Scope.} Three boundaries bound our conclusions: (i) mean payloads ($59.8$--$383.7$\,KB) remain above idealized $<5$\,KB deployment targets; (ii) a rule-based `Copy`-only sequential baseline outperforms learned MARL when rollback is not strictly mandated by hard policy constraints; and (iii) MA-ReLES-OTA relies on synthetic blocks and Truncated-Gaussian channel models rather than hardware-in-the-loop CAN/Automotive Ethernet traces. Future work will evaluate real vehicular traces and distributed atomic commit protocols.
+\textbf{Limitations \& Scope.} Three boundaries bound our conclusions: (i) mean payloads ($59.8$--$383.7$\,KB) remain above idealized $<5$\,KB deployment targets; (ii) a rule-based \textit{Copy}-only sequential baseline outperforms learned MARL when rollback is not strictly mandated by hard policy constraints; and (iii) MA-ReLES-OTA relies on synthetic blocks and Truncated-Gaussian channel models rather than hardware-in-the-loop CAN/Automotive Ethernet traces. Future work will evaluate real vehicular traces and distributed atomic commit protocols.
 
 \bibliographystyle{splncs04}
 \bibliography{citations}
