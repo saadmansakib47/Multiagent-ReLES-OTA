@@ -26,6 +26,13 @@
 \setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+\makeatother
 \usepackage[hidelinks,pdfauthor={}]{hyperref}
 \usepackage{SCITEPRESS}
 
@@ -282,7 +289,7 @@ Fig.~\ref{fig:action_div} confirms that FP3O-PPS ($\chi^2=4455.4, \text{max JSD}
 
 Table~\ref{tab:stagec} summarizes our additional ablations: (1) disabling the shield exposes a \textbf{$10.0\%$ physical crash rate} in MAPPO ($20/200$ episodes), whereas FP3O-PPS ($-34.29$) and IPPO ($-22.25$) achieve $0.0\%$ crashes, revealing that the $\alpha=0.5$ shield is conservatively tighter than $M_{\text{limit}}$; (2) IPPO and SePS trained on \texttt{balanced\_8} transfer zero-shot to \texttt{safety\_heavy\_8} ($-81.40$, $-156.53$) and \texttt{infotainment\_heavy\_8} ($-70.14$, $-136.78$) without retraining---notably, zero-shot IPPO on \texttt{infotainment\_heavy\_8} ($-70.14$, $128.7$\,KB, matching \texttt{balanced\_8} since IPPO is type-invariant) exceeds natively trained IPPO ($-116.41$, $155.0$\,KB), which we hypothesize reflects reduced class-frequency skew during balanced pretraining; and (3) a deterministic \textit{Copy}-only \textit{sequential} heuristic achieves $+16.71$ ($N=4$) to $+49.33$ ($N=12$) by minimizing payload, whereas type-preferred \textit{greedy} suffers congestion ($-146.09$ to $-447.43$).
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering
 \caption{Additional ablations: non-learning heuristics, zero-shot OOD transfer, and unshielded physical crash rates. Bold marks the best return per heuristic/OOD row.}
 \label{tab:stagec}
