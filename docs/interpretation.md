@@ -1,6 +1,6 @@
 # MA-ReLES-OTA Research Pipeline — Interpretation & Developer Guide
 
-> **Audience:** Researchers and contributors working on the MA-ReLES-OTA codebase, Stage B–D evaluation, and AMI 2027 / ICCIT manuscript preparation.  
+> **Audience:** Researchers and contributors working on the MA-ReLES-OTA codebase, Stage B–D evaluation, and VEHITS 2027 / ICCIT manuscript preparation.  
 > **Last updated:** 2026-12-02 (Post-Stage B 41-Run / 410-Seed Audit)
 
 ---

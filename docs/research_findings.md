@@ -1,6 +1,6 @@
 # Research Findings — MA-ReLES-OTA Multi-Agent Experiments
 
-*Comprehensive empirical findings from Phase 4 (historical confound discovery) through Phase 10 / Stage B (41-run, 410-seed ICCIT/AMI 2027 remediation sweep).*
+*Comprehensive empirical findings from Phase 4 (historical confound discovery) through Phase 10 / Stage B (41-run, 410-seed ICCIT/VEHITS 2027 remediation sweep).*
 
 ---
 

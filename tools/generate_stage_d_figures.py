@@ -1,5 +1,5 @@
 """
-tools/generate_stage_d_figures.py — Publication-Grade Figures (Stage D / AMI 2027)
+tools/generate_stage_d_figures.py — Publication-Grade Figures (Stage D / VEHITS 2027)
 ===================================================================================
 Generates 4 vector PDF figures (plus 300 DPI PNGs) in `Thesis Paper/figures/`:
   1. fig1_raw_learning_and_entropy.pdf : Raw TensorBoard returns & entropy (N=8, 10 seeds)

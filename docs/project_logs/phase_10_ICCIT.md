@@ -204,4 +204,4 @@ To address every single reviewer critique with undeniable empirical and theoreti
   - Unshielded crash tally (`200` eps/algo on `balanced_4`: `MAPPO` `10.0%` crash rate vs. `FP3O`/`IPPO` `0.0%`).
   - Shapley timing (`balanced_4` exact $4!=24$: `0.565 ms/step`; `balanced_8` MC $M=10$: `1.290 ms/step`).
 - **Research Website (`website/`)**: Synced `41/41` runs via `tools/export_website_data.py` (`tests/test_website.py` **5/5 OK**), added `.github/workflows/deploy-website.yml` for GitHub Pages.
-- **Updated Synthesis**: Rewrote `docs/research_findings.md` and `docs/interpretation.md` around the 410-seed empirical findings. **Ready for Stage D (Publication Figures & AMI 2027 Manuscript Overhaul).**
+- **Updated Synthesis**: Rewrote `docs/research_findings.md` and `docs/interpretation.md` around the 410-seed empirical findings. **Ready for Stage D (Publication Figures & VEHITS 2027 Manuscript Overhaul).**
