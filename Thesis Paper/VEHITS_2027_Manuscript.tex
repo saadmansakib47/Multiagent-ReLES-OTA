@@ -20,7 +20,8 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{microtype}
-\usepackage{placeins}
+\usepackage{etoolbox}
+\patchcmd{\thebibliography}{\clubpenalty4000}{\clubpenalty4000\itemsep 1pt\parsep 0pt}{}{}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
@@ -310,14 +311,15 @@ Unshielded (\texttt{balanced\_4}, $200$ eps) & IPPO / FP3O-PPS / MAPPO & $-22.3$
 \medskip
 \noindent\textbf{Limitations \& Scope.} Four boundaries bound our conclusions: (i) IPPO uses a decentralized local critic while MAPPO and FP3O-PPS use a centralized critic, so IPPO vs.\ FP3O-PPS varies both actor-head sharing and critic observability; (ii) mean payloads ($59.8$--$383.7$\,KB) remain above idealized low-kilobyte deployment targets; (iii) a rule-based \textit{Copy}-only sequential baseline outperforms learned MARL when rollback is not strictly mandated by hard policy constraints; and (iv) MA-ReLES-OTA relies on synthetic blocks and Truncated-Gaussian channel models rather than hardware-in-the-loop CAN/Automotive Ethernet traces. Future work will evaluate real vehicular traces, matched-critic ablations, and distributed atomic commit protocols.
 
-\FloatBarrier
+\clearpage
+\onecolumn
+\begin{multicols}{2}
 \section*{\uppercase{Acknowledgements}}
 \noindent\textit{Declaration of AI-Assisted Tools.} During manuscript preparation and code auditing, the authors used Google Antigravity (Gemini~3.8 Flash, Gemini Hydrogen, and Gemini Helium models) for LaTeX formatting, language editing, and automated test/script verification. All experiments, numerical results, interpretations, and scientific claims were produced and verified by the authors.
 
 \bibliographystyle{apalike}
-{\small\raggedright
-\setlength{\itemsep}{1pt}
-\setlength{\parsep}{0pt}
+{\small\raggedright\sloppy
 \bibliography{citations}}
+\end{multicols}
 
 \end{document}
